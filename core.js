@@ -4,11 +4,152 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Uniform soft light-gray background for every project card & hover preview
-export const PROJECT_CARD_BG = "#E3E3E3";
+// Theme-aware matte background for every project card & hover preview
+export const PROJECT_CARD_BG = "var(--color-card-matte)";
 
 export function getMatteColor() {
   return PROJECT_CARD_BG;
+}
+
+const THEME_STORAGE_KEY = "faiz-theme";
+
+export function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {}
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function updateThemeToggleButtons(theme) {
+  const isDark = theme === "dark";
+  const lang = document.documentElement.lang === "id" ? "id" : "en";
+  const label = isDark
+    ? lang === "id"
+      ? "Ganti ke mode terang"
+      : "Switch to light mode"
+    : lang === "id"
+      ? "Ganti ke mode gelap"
+      : "Switch to dark mode";
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(isDark));
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  });
+}
+
+export function applyTheme(theme, { animate = false } = {}) {
+  const next = theme === "dark" ? "dark" : "light";
+  const root = document.documentElement;
+
+  if (animate) {
+    root.classList.add("theme-transitioning");
+    window.clearTimeout(window.__themeTransitionTimer);
+    window.__themeTransitionTimer = window.setTimeout(() => {
+      root.classList.remove("theme-transitioning");
+    }, 380);
+  }
+
+  root.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {}
+  updateThemeToggleButtons(next);
+  window.dispatchEvent(new CustomEvent("themeChanged", { detail: { theme: next } }));
+}
+
+function runCircularThemeTransition(nextTheme, triggerEl) {
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Compute exact center of the circular toggle button (fallback to top-right if missing)
+  let x = window.innerWidth - 48;
+  let y = 40;
+  if (triggerEl && typeof triggerEl.getBoundingClientRect === "function") {
+    const rect = triggerEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+  }
+
+  const maxRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // Primary path: buttery 60fps native View Transition circular clip-path reveal
+  if (!prefersReduced && typeof document.startViewTransition === "function") {
+    document.documentElement.classList.remove("theme-transitioning");
+    const transition = document.startViewTransition(() => {
+      applyTheme(nextTheme, { animate: false });
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 780,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {});
+    return;
+  }
+
+  // Fallback for browsers without View Transitions API: expanding circular veil
+  if (!prefersReduced) {
+    const veil = document.createElement("div");
+    veil.className = "theme-ripple-fallback";
+    veil.style.left = `${x}px`;
+    veil.style.top = `${y}px`;
+    veil.style.backgroundColor = nextTheme === "dark" ? "#0a0a0c" : "#ffffff";
+    document.body.appendChild(veil);
+
+    const targetScale = (maxRadius * 2.1) / 20;
+    const anim = veil.animate(
+      [
+        { transform: "translate(-50%, -50%) scale(0)", opacity: 0.96 },
+        { transform: `translate(-50%, -50%) scale(${targetScale})`, opacity: 0.96, offset: 0.72 },
+        { transform: `translate(-50%, -50%) scale(${targetScale})`, opacity: 0 },
+      ],
+      { duration: 720, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+    );
+
+    window.setTimeout(() => applyTheme(nextTheme, { animate: false }), 320);
+    anim.onfinish = () => veil.remove();
+    return;
+  }
+
+  applyTheme(nextTheme, { animate: false });
+}
+
+export function initThemeToggle() {
+  const initial = getSavedTheme();
+  applyTheme(initial, { animate: false });
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    if (btn.dataset.themeBound === "true") return;
+    btn.dataset.themeBound = "true";
+    btn.addEventListener("click", () => {
+      const current = getSavedTheme();
+      const next = current === "dark" ? "light" : "dark";
+      runCircularThemeTransition(next, btn);
+    });
+  });
+
+  window.addEventListener("languageChanged", () => {
+    updateThemeToggleButtons(getSavedTheme());
+  });
 }
 
 /**

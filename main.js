@@ -10,6 +10,7 @@ import {
 } from "./i18n.js";
 import {
   getMatteColor,
+  initThemeToggle,
   initSmoothScroll,
   initMagneticButtons,
   initNavigationDrawer,
@@ -25,8 +26,9 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Multi-Language Initialization
+  // 1. Multi-Language & Theme Initialization
   initI18n();
+  initThemeToggle();
 
   // 2. Smooth Scroll (Lenis + GSAP ScrollTrigger)
   const lenis = initSmoothScroll();

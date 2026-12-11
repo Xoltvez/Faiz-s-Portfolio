@@ -12,6 +12,7 @@
   --color-blue-dark: #155e75;
   --color-gray: #999d9e;
   --color-lightgray: #e9eaeb;
+  --color-card-matte: #e3e3e3;
   --color-border: rgba(28, 29, 32, 0.175);
   --color-border-solid: #d2d2d2;
   --color-border-light: rgba(255, 255, 255, 0.2);
@@ -614,19 +615,93 @@ html.page-entering .loading-screen {
   transform: translateX(-50%) scale(1);
 }
 
-/* Subtle Language Switcher inside Navbar */
+/* Subtle Language + Theme Switcher inside Navbar */
 .nav-lang-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 0.28em;
+  gap: 0.65em;
   margin-left: 0.75em;
   padding-left: 0.85em;
   border-left: 1px solid rgba(255, 255, 255, 0.28);
-  height: 1.25em;
+  height: 1.5em;
 }
 
 .nav-bar.nav-light .nav-lang-wrap {
   border-left-color: var(--color-border);
+}
+
+.nav-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.theme-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15em;
+  height: 2.15em;
+  border-radius: 50%;
+  color: inherit;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--color-blue);
+  background-color: rgba(14, 116, 144, 0.08);
+  color: var(--color-blue);
+}
+
+.fixed-nav .theme-toggle-btn {
+  border-color: var(--color-border-light);
+  color: var(--color-white);
+}
+
+.fixed-nav .theme-toggle-btn:hover {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+}
+
+.theme-toggle-btn .theme-icon {
+  position: absolute;
+  width: 0.95em;
+  height: 0.95em;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  pointer-events: none;
+}
+
+/* Light mode: show Moon icon (switch to Dark); hide Sun icon */
+.theme-toggle-btn .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle-btn .icon-sun {
+  opacity: 0;
+  transform: rotate(-75deg) scale(0.55);
+}
+
+/* Dark mode: show Sun icon (switch to Light); hide Moon icon */
+html[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  opacity: 0;
+  transform: rotate(75deg) scale(0.55);
+}
+
+html[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.nav-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 0.55em;
 }
 
 .lang-toggle-btn {
@@ -3371,6 +3446,10 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
     display: none;
   }
 
+  .nav-mobile-actions {
+    display: inline-flex;
+  }
+
   .nav-mobile-trigger {
     display: inline-flex;
   }
@@ -3664,4 +3743,509 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+/* ==========================================================================
+   DARK & LIGHT MODE THEME SYSTEM (html[data-theme="dark"])
+   Editorial Obsidian-Slate Surface + Crisp Cyan-Teal (#0E7490 / #38BDF8)
+   ========================================================================== */
+/* Native View Transition API: Circular Ripple Reveal from Toggle Button Center */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback circular ripple veil for browsers without View Transitions API */
+.theme-ripple-fallback {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(0);
+  will-change: transform, opacity;
+}
+
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning section,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning .home-header,
+html.theme-transitioning .museum-stage,
+html.theme-transitioning .museum-exhibit-frame,
+html.theme-transitioning .hero-skill-pill,
+html.theme-transitioning .btn-click,
+html.theme-transitioning .about-modal-card {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-card-matte: #161d26;
+  --color-border: rgba(241, 245, 249, 0.14);
+  --color-border-solid: #26303d;
+  --color-lightgray: #171e27;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html[data-theme="dark"] {
+    scrollbar-color: #38bdf8 #0a0a0c;
+  }
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #0a0a0c;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(56, 189, 248, 0.38);
+  border: 2px solid #0a0a0c;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background-color: #38bdf8;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-corner {
+  background: #0a0a0c;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0a0a0c;
+  color: #f4f4f5;
+}
+
+/* Navbar in Dark Mode */
+html[data-theme="dark"] .nav-bar.nav-light {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+  border-color: rgba(241, 245, 249, 0.22);
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+/* Buttons in Dark Mode */
+html[data-theme="dark"] .btn-normal .btn-text-inner {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .btn-normal .btn-click:hover .btn-text-inner {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-normal.active .btn-click {
+  background-color: var(--color-blue);
+  box-shadow: inset 0 0 0 1px var(--color-blue);
+}
+
+html[data-theme="dark"] .btn-normal.active .btn-text-inner {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-round .btn-click {
+  background-color: #19222d;
+  box-shadow: inset 0 0 0 1px rgba(241, 245, 249, 0.14);
+}
+
+html[data-theme="dark"] .btn-round.btn-blue .btn-click {
+  background-color: var(--color-blue);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .btn-circle .btn-click {
+  color: #f1f5f9;
+  box-shadow: inset 0 0 0 1px rgba(241, 245, 249, 0.2);
+}
+
+html[data-theme="dark"] .btn-circle.active .btn-click {
+  background-color: var(--color-blue);
+  box-shadow: inset 0 0 0 1px var(--color-blue);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-hamburger .btn-click {
+  background-color: #161d26;
+  box-shadow: inset 0 0 0 1px rgba(241, 245, 249, 0.2);
+}
+
+/* Hero Section in Dark Mode (Pure Deep Editorial Black Studio) */
+html[data-theme="dark"] .home-header {
+  background-color: #08080a;
+  background-image: radial-gradient(ellipse 80% 70% at 50% 42%,
+      #141417 0%,
+      #0b0b0d 54%,
+      #060608 100%);
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .hero-studio-aura {
+  background:
+    radial-gradient(circle at 80% 22%, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at 18% 76%, rgba(255, 255, 255, 0.024) 0%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.035) 0%, rgba(8, 8, 10, 0) 54%);
+}
+
+html[data-theme="dark"] .hero-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .hero-arch-rings .arch-ring {
+  border-color: rgba(255, 255, 255, 0.065);
+}
+
+html[data-theme="dark"] .hero-arch-rings .ring-inner {
+  border-color: rgba(255, 255, 255, 0.085);
+}
+
+html[data-theme="dark"] .hero-arch-rings .arch-cross {
+  color: rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme="dark"] .hero-rim-glow {
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(0, 0, 0, 0) 74%);
+}
+
+html[data-theme="dark"] .hero-spotlight {
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 44%,
+      rgba(0, 0, 0, 0) 75%);
+}
+
+html[data-theme="dark"] .hero-grain {
+  opacity: 0.04;
+  mix-blend-mode: screen;
+}
+
+html[data-theme="dark"] .hero-portrait {
+  filter: brightness(0.98) contrast(1.04) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.72));
+}
+
+html[data-theme="dark"] .hero-vignette {
+  background: linear-gradient(to bottom,
+      rgba(10, 10, 12, 0) 0%,
+      rgba(10, 10, 12, 0) 74%,
+      rgba(10, 10, 12, 0.96) 100%);
+}
+
+html[data-theme="dark"] .hero-skill-pill {
+  background: rgba(18, 18, 21, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+html[data-theme="dark"] .hanger {
+  background-color: #161619;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: none;
+}
+
+html[data-theme="dark"] .hero-role-block,
+html[data-theme="dark"] .hero-role-block h4 {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .hero-arrow {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .big-name h1 {
+  color: #ffffff;
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .big-name .spacer {
+  background-color: #ffffff;
+}
+
+/* Home Intro, Recent Work, Showcase & GitHub Sections in Dark Mode */
+html[data-theme="dark"] .home-intro,
+html[data-theme="dark"] .work-section,
+html[data-theme="dark"] .center-grid-btn,
+html[data-theme="dark"] .horizontal-showcase,
+html[data-theme="dark"] .github-activity-section,
+html[data-theme="dark"] .work-page-hero,
+html[data-theme="dark"] .work-catalog-section,
+html[data-theme="dark"] .case-hero,
+html[data-theme="dark"] .case-banner-section,
+html[data-theme="dark"] .case-gallery-section {
+  background-color: #0a0a0c;
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .home-intro-left h4,
+html[data-theme="dark"] .home-intro-right p,
+html[data-theme="dark"] .work-row-title,
+html[data-theme="dark"] .work-row-role,
+html[data-theme="dark"] .work-catalog-list .work-row-year,
+html[data-theme="dark"] .work-tile-title,
+html[data-theme="dark"] .work-hero-title,
+html[data-theme="dark"] .github-contrib-heading,
+html[data-theme="dark"] .case-title,
+html[data-theme="dark"] .case-meta-col p {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .work-row-year,
+html[data-theme="dark"] .work-tile-meta,
+html[data-theme="dark"] .github-contrib-sub,
+html[data-theme="dark"] .github-calendar-loader,
+html[data-theme="dark"] .github-live-tag,
+html[data-theme="dark"] .legend-label {
+  color: rgba(241, 245, 249, 0.62);
+}
+
+html[data-theme="dark"] .github-live-tag:hover,
+html[data-theme="dark"] .gh-count-num {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .gh-day-label,
+html[data-theme="dark"] .gh-month-label {
+  fill: rgba(241, 245, 249, 0.5);
+}
+
+html[data-theme="dark"] .gh-day-cell:hover {
+  stroke: #f8fafc;
+}
+
+html[data-theme="dark"] .gh-day-cell.level-0,
+html[data-theme="dark"] .legend-cell.level-0 {
+  fill: #161d26;
+  background-color: #161d26;
+}
+
+html[data-theme="dark"] .gh-day-cell.level-1,
+html[data-theme="dark"] .legend-cell.level-1 {
+  fill: #0d3a49;
+  background-color: #0d3a49;
+}
+
+html[data-theme="dark"] .gh-day-cell.level-2,
+html[data-theme="dark"] .legend-cell.level-2 {
+  fill: #0e6078;
+  background-color: #0e6078;
+}
+
+html[data-theme="dark"] .gh-day-cell.level-3,
+html[data-theme="dark"] .legend-cell.level-3 {
+  fill: #1794b8;
+  background-color: #1794b8;
+}
+
+html[data-theme="dark"] .gh-day-cell.level-4,
+html[data-theme="dark"] .legend-cell.level-4 {
+  fill: #38bdf8;
+  background-color: #38bdf8;
+}
+
+html[data-theme="dark"] .gh-tooltip {
+  background: #f1f5f9;
+  color: #0c1015;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .mouse-pos-list-image,
+html[data-theme="dark"] .work-row-mobile-thumb,
+html[data-theme="dark"] .showcase-tile,
+html[data-theme="dark"] .museum-artwork-box,
+html[data-theme="dark"] .work-tile-thumb-wrap,
+html[data-theme="dark"] .case-banner-frame,
+html[data-theme="dark"] .case-matte-stage,
+html[data-theme="dark"] .case-matte-stage.dark-stage {
+  background-color: var(--color-card-matte);
+}
+
+html[data-theme="dark"] .mouse-pos-list-image {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* About Detail Modal in Dark Mode */
+html[data-theme="dark"] .about-modal-backdrop {
+  background: rgba(5, 7, 10, 0.72);
+}
+
+html[data-theme="dark"] .about-modal-card {
+  background: #141a22;
+  color: #f1f5f9;
+  border: 1px solid rgba(241, 245, 249, 0.12);
+}
+
+html[data-theme="dark"] .about-modal-body p {
+  color: rgba(241, 245, 249, 0.76);
+}
+
+html[data-theme="dark"] .about-skill-tag {
+  color: #f1f5f9;
+  border-color: rgba(241, 245, 249, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="dark"] .about-modal-close {
+  background: #232d3a;
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .about-modal-close:hover {
+  background: var(--color-blue);
+  color: #ffffff;
+}
+
+/* 3D Museum Exhibition Hall in Dark Mode (Seamless Deep Black Gallery) */
+html[data-theme="dark"] .museum-wrapper,
+html[data-theme="dark"] .museum-stage,
+html[data-theme="dark"] .museum-wall-bg {
+  background: #0a0a0c;
+}
+
+html[data-theme="dark"] .museum-wall-ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(241, 245, 249, 0.035) 0px,
+    rgba(241, 245, 249, 0.035) 1px,
+    transparent 1px,
+    transparent 200px
+  );
+}
+
+html[data-theme="dark"] .museum-floor-plane {
+  background-image:
+    linear-gradient(to right, rgba(241, 245, 249, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 245, 249, 0.04) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .museum-side-vignette {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 12, 0.95) 0%,
+    rgba(10, 10, 12, 0) 14%,
+    rgba(10, 10, 12, 0) 86%,
+    rgba(10, 10, 12, 0.95) 100%
+  );
+}
+
+html[data-theme="dark"] .museum-exhibit-frame {
+  background: #141b24;
+  border-color: rgba(241, 245, 249, 0.1);
+  box-shadow:
+    0 32px 68px rgba(0, 0, 0, 0.55),
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.07) inset;
+}
+
+html[data-theme="dark"] .museum-exhibit.is-focused .museum-exhibit-frame {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 42px 92px rgba(14, 116, 144, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+}
+
+html[data-theme="dark"] .museum-exhibit.is-focused .museum-exhibit-frame::before {
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+}
+
+html[data-theme="dark"] .museum-plaque-num,
+html[data-theme="dark"] .museum-caption-num {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .museum-plaque-title,
+html[data-theme="dark"] .museum-caption-title {
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .museum-plaque-role,
+html[data-theme="dark"] .museum-caption-meta,
+html[data-theme="dark"] .museum-scroll-hint {
+  color: rgba(241, 245, 249, 0.58);
+}
+
+html[data-theme="dark"] .museum-caption-desc {
+  color: rgba(241, 245, 249, 0.72);
+}
+
+html[data-theme="dark"] .museum-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 74%);
+}
+
+html[data-theme="dark"] .museum-exhibit.is-focused .museum-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28) 0%, rgba(0, 0, 0, 0) 74%);
+}
+
+html[data-theme="dark"] .museum-step-btn {
+  border-color: rgba(241, 245, 249, 0.2);
+  background: rgba(20, 27, 36, 0.88);
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .museum-step-btn:hover {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .museum-dot {
+  background: rgba(241, 245, 249, 0.24);
+}
+
+html[data-theme="dark"] .museum-dot.active {
+  background: #38bdf8;
+}
+
+/* Curved Footer Divider & Footer Contrast in Dark Mode */
+html[data-theme="dark"] .footer-rounded-div,
+html[data-theme="dark"] .footer-rounded-div .rounded-div-wrap,
+html[data-theme="dark"] .footer-wrap {
+  background-color: #040405;
+}
+
+html[data-theme="dark"] .footer-rounded-div .rounded-div {
+  background-color: #0a0a0c;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .footer-wrap .btn-normal .btn-click {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Fixed Slide-Out Drawer Surface in Dark Mode */
+html[data-theme="dark"] .fixed-nav,
+html[data-theme="dark"] .fixed-nav-rounded-div .rounded-div {
+  background: #10151c;
 }

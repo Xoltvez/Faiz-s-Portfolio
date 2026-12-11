@@ -41,11 +41,19 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <!-- Synchronous Preloader Skip Check -->
+  <!-- Synchronous Preloader Skip & Saved Theme Check (Zero FOUC) -->
   <script>
-    if (window.location.search.includes("skip=1")) {
-      document.documentElement.classList.add("page-entering");
-    }
+    (function () {
+      try {
+        var saved = localStorage.getItem("faiz-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+      if (window.location.search.includes("skip=1")) {
+        document.documentElement.classList.add("page-entering");
+      }
+    })();
   </script>
 
   <!-- Structured Data (JSON-LD) -->
@@ -77,9 +85,9 @@
         ]
       }
     </script>
-  <script type="module" crossorigin src="/assets/main-LkQhblMQ.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/core-DjTbvtTK.js">
-  <link rel="stylesheet" crossorigin href="/assets/core-DBwmsmE_.css">
+  <script type="module" crossorigin src="/assets/main-fvKebZfM.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/core-eC1NMPTi.js">
+  <link rel="stylesheet" crossorigin href="/assets/core-HSbiD08P.css">
 </head>
 
 <body class="is-loading">
@@ -139,11 +147,22 @@
       <div>
         <div class="nav-header">
           <h5 class="micro-label" data-i18n="nav.navigation">Navigation</h5>
-          <button class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
-            <span class="lang-opt lang-en active">EN</span>
-            <span class="lang-sep">/</span>
-            <span class="lang-opt lang-id">ID</span>
-          </button>
+          <div class="nav-header-controls">
+            <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle Theme">
+              <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+            <button class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+              <span class="lang-opt lang-en active">EN</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-id">ID</span>
+            </button>
+          </div>
         </div>
         <ul class="fixed-nav-links">
           <li class="active">
@@ -214,7 +233,7 @@
           </a>
         </div>
 
-        <!-- Subtle EN/ID Switcher -->
+        <!-- Subtle EN/ID + Dark/Light Switcher -->
         <div class="nav-lang-wrap">
           <button class="lang-toggle-btn magnetic" data-lang-toggle data-strength="16" data-strength-text="8"
             aria-label="Toggle Language" title="Change Language">
@@ -222,13 +241,41 @@
             <span class="lang-sep">/</span>
             <span class="lang-opt lang-id">ID</span>
           </button>
+          <button type="button" class="theme-toggle-btn magnetic" data-theme-toggle data-strength="16"
+            data-strength-text="8" aria-label="Toggle dark or light theme" title="Toggle Theme">
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
         </div>
       </nav>
 
-      <button class="nav-mobile-trigger" id="nav-mobile-trigger" aria-label="Open Menu">
-        <span class="dot"></span>
-        <span data-i18n="nav.menu">Menu</span>
-      </button>
+      <div class="nav-mobile-actions">
+        <button type="button" class="theme-toggle-btn theme-toggle-mobile" data-theme-toggle
+          aria-label="Toggle dark or light theme" title="Toggle Theme">
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button class="nav-mobile-trigger" id="nav-mobile-trigger" aria-label="Open Menu">
+          <span class="dot"></span>
+          <span data-i18n="nav.menu">Menu</span>
+        </button>
+      </div>
     </header>
 
     <!-- =================================================================
@@ -442,21 +489,16 @@
             </div>
 
             <div class="btn btn-normal">
-              <a
-                href="https://github.com/Xoltvez"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-click magnetic"
-                data-strength="25"
-                data-strength-text="12"
-                title="View GitHub Profile"
-              >
+              <a href="https://github.com/Xoltvez" target="_blank" rel="noopener noreferrer" class="btn-click magnetic"
+                data-strength="25" data-strength-text="12" title="View GitHub Profile">
                 <div class="btn-fill"></div>
                 <span class="btn-text">
                   <span class="btn-text-inner">
                     <span>@Xoltvez</span>
-                    <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                    <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true">
+                      <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.35"
+                        stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </span>
                 </span>
@@ -478,15 +520,12 @@
           <div class="stripe"></div>
 
           <div class="github-contrib-footer">
-            <a
-              href="https://github.com/Xoltvez"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="github-live-tag"
-            >
+            <a href="https://github.com/Xoltvez" target="_blank" rel="noopener noreferrer" class="github-live-tag">
               <span data-i18n="github.view_activity">Live GitHub Activity</span>
-              <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </a>
             <div class="github-legend-wrap">
@@ -640,8 +679,10 @@
               <span class="btn-text">
                 <span class="btn-text-inner">
                   <span data-i18n="footer.linkedin">LinkedIn</span>
-                  <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.35"
+                      stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </span>
               </span>

@@ -38,9 +38,19 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/project-eTdDszPL.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/core-DjTbvtTK.js">
-    <link rel="stylesheet" crossorigin href="/assets/core-DBwmsmE_.css">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("faiz-theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/project-DtDV5e_M.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/core-eC1NMPTi.js">
+    <link rel="stylesheet" crossorigin href="/assets/core-HSbiD08P.css">
   </head>
   <body class="is-loading">
     <!-- Curved Page Transition Curtain (#141517) -->
@@ -88,11 +98,22 @@
         <div>
           <div class="nav-header">
             <h5 class="micro-label" data-i18n="nav.navigation">Navigation</h5>
-            <button class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
-              <span class="lang-opt lang-en active">EN</span>
-              <span class="lang-sep">/</span>
-              <span class="lang-opt lang-id">ID</span>
-            </button>
+            <div class="nav-header-controls">
+              <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle dark or light theme" title="Toggle Theme">
+                <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              </button>
+              <button class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+                <span class="lang-opt lang-en active">EN</span>
+                <span class="lang-sep">/</span>
+                <span class="lang-opt lang-id">ID</span>
+              </button>
+            </div>
           </div>
           <ul class="fixed-nav-links">
             <li>
@@ -218,13 +239,47 @@
               <span class="lang-sep">/</span>
               <span class="lang-opt lang-id">ID</span>
             </button>
+            <button
+              type="button"
+              class="theme-toggle-btn magnetic"
+              data-theme-toggle
+              data-strength="16"
+              data-strength-text="8"
+              aria-label="Toggle dark or light theme"
+              title="Toggle Theme"
+            >
+              <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
           </div>
         </nav>
 
-        <button class="nav-mobile-trigger" id="nav-mobile-trigger" aria-label="Open Menu">
-          <span class="dot"></span>
-          <span data-i18n="nav.menu">Menu</span>
-        </button>
+        <div class="nav-mobile-actions">
+          <button
+            type="button"
+            class="theme-toggle-btn theme-toggle-mobile"
+            data-theme-toggle
+            aria-label="Toggle dark or light theme"
+            title="Toggle Theme"
+          >
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <button class="nav-mobile-trigger" id="nav-mobile-trigger" aria-label="Open Menu">
+            <span class="dot"></span>
+            <span data-i18n="nav.menu">Menu</span>
+          </button>
+        </div>
       </header>
 
       <!-- Case Study Hero -->

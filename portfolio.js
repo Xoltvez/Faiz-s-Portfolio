@@ -11,6 +11,7 @@ import {
 } from "./i18n.js";
 import {
   getMatteColor,
+  initThemeToggle,
   initSmoothScroll,
   initMagneticButtons,
   initNavigationDrawer,
@@ -27,6 +28,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener("DOMContentLoaded", () => {
   initI18n();
+  initThemeToggle();
   const lenis = initSmoothScroll();
   initMagneticButtons();
   initNavigationDrawer(lenis, { triggerOffset: 140 });
