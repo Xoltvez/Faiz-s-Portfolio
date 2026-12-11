@@ -73,6 +73,7 @@ body {
   overflow-x: clip;
 }
 
+html.is-loading,
 body.is-loading,
 body.nav-active,
 body.modal-open {
@@ -940,11 +941,11 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   width: 100%;
   height: 100vh;
   min-height: 620px;
-  background-color: #f6f9fc;
-  background-image: radial-gradient(ellipse 78% 68% at 50% 40%,
+  background-color: #fbfdfe;
+  background-image: radial-gradient(ellipse 84% 74% at 50% 42%,
       #ffffff 0%,
-      #f3f7fb 58%,
-      #e8f0f6 100%);
+      #fafcfd 54%,
+      #f2f7fa 100%);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -961,15 +962,15 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   overflow: hidden;
 }
 
-/* Airy Cyan-Teal (#0E7490) Ambient Daylight Wash */
+/* Whisper-Smooth Cyan-Teal (#0E7490) Ambient Daylight Mist */
 .hero-studio-aura {
   position: absolute;
-  inset: -12%;
+  inset: -16%;
   background:
-    radial-gradient(circle at 82% 20%, rgba(14, 116, 144, 0.09) 0%, rgba(14, 116, 144, 0) 46%),
-    radial-gradient(circle at 14% 78%, rgba(6, 182, 212, 0.07) 0%, rgba(6, 182, 212, 0) 44%),
-    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 48%);
-  filter: blur(28px);
+    radial-gradient(circle at 80% 22%, rgba(14, 116, 144, 0.038) 0%, rgba(14, 116, 144, 0.014) 36%, rgba(14, 116, 144, 0) 68%),
+    radial-gradient(circle at 16% 76%, rgba(6, 182, 212, 0.028) 0%, rgba(6, 182, 212, 0.01) 34%, rgba(6, 182, 212, 0) 65%),
+    radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 56%);
+  filter: blur(64px);
 }
 
 /* Precision Architectural Grid (Crisp Subtle Ink Masked to Center) */
@@ -1009,7 +1010,7 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
 .hero-arch-rings .ring-inner {
   width: min(46vw, 560px);
   height: min(46vw, 560px);
-  border-color: rgba(14, 116, 144, 0.085);
+  border-color: rgba(14, 116, 144, 0.055);
   box-shadow: none;
 }
 
@@ -1047,15 +1048,15 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(50vw, 640px);
-  height: min(50vw, 640px);
+  width: min(56vw, 720px);
+  height: min(56vw, 720px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(14, 116, 144, 0.045) 48%,
-      rgba(14, 116, 144, 0) 74%);
-  filter: blur(26px);
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(14, 116, 144, 0.022) 48%,
+      rgba(14, 116, 144, 0) 76%);
+  filter: blur(48px);
 }
 
 /* Interactive Cursor-Following Daylight Teal Spotlight */
@@ -1063,16 +1064,16 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 640px;
-  height: 640px;
+  width: 780px;
+  height: 780px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle,
-      rgba(14, 116, 144, 0.085) 0%,
-      rgba(6, 182, 212, 0.035) 42%,
-      rgba(14, 116, 144, 0) 72%);
-  filter: blur(28px);
-  opacity: 0.85;
+      rgba(14, 116, 144, 0.04) 0%,
+      rgba(6, 182, 212, 0.016) 44%,
+      rgba(14, 116, 144, 0) 75%);
+  filter: blur(54px);
+  opacity: 0.78;
   will-change: transform;
 }
 
@@ -2280,6 +2281,138 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
 }
 
 /* ==========================================================================
+   WORK PAGE CINEMA SHOWREEL INTRO OVERLAY (Reveals Smoothly After "• Work")
+   ========================================================================== */
+.work-showreel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background-color: #060a0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.work-showreel-overlay.is-hidden {
+  display: none;
+  pointer-events: none;
+}
+
+.work-showreel-overlay .rounded-div-wrap.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: translateY(99%);
+  width: 100%;
+  height: 10vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.work-showreel-overlay .rounded-div-wrap.bottom .rounded-div {
+  width: 150%;
+  height: 750%;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -86.666%);
+  border-radius: 50%;
+  background: #060a0f;
+}
+
+.work-showreel-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #060a0f;
+}
+
+.work-showreel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.045);
+  will-change: transform, opacity;
+}
+
+@media (max-aspect-ratio: 16/10) {
+  .work-showreel-video {
+    object-fit: contain;
+  }
+}
+
+.work-showreel-controls {
+  position: absolute;
+  right: clamp(1.25em, 3vw, 2.6em);
+  bottom: clamp(1.5em, 3.6vh, 2.6em);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: transform, opacity;
+}
+
+.showreel-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.72em 1.3em;
+  border-radius: 999px;
+  background: rgba(12, 18, 26, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  font-size: 0.84em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.showreel-pill-btn:hover {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  transform: translateY(-2px);
+}
+
+.showreel-skip-btn {
+  background: rgba(14, 116, 144, 0.85);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.showreel-skip-btn:hover {
+  background: var(--color-blue-dark);
+  border-color: var(--color-blue-dark);
+}
+
+.work-showreel-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 12;
+}
+
+.work-showreel-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-blue), #38bdf8);
+  transition: width 0.12s linear;
+}
+
+/* ==========================================================================
    PORTFOLIO / WORK PAGE (portfolio.html)
    ========================================================================== */
 .work-page-hero {
@@ -2323,6 +2456,441 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   background-color: var(--color-white);
   color: var(--color-dark);
   padding-bottom: clamp(4em, 10vh, 8em);
+}
+
+/* ==========================================================================
+   3D MUSEUM EXHIBITION GALLERY (Seamless Pure-White Curved Rotunda)
+   ========================================================================== */
+.museum-wrapper {
+  position: relative;
+  width: 100%;
+  background: var(--color-white);
+  border: none;
+}
+
+.museum-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 620px;
+  max-height: 1040px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-white);
+  user-select: none;
+}
+
+/* Seamless Pure-White Architectural Gallery Backdrop */
+.museum-architecture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.museum-wall-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+}
+
+/* Ultra-Subtle Parallax Gallery Lines (Blends Seamlessly into White) */
+.museum-wall-ribs {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(28, 29, 32, 0.022) 0px,
+    rgba(28, 29, 32, 0.022) 1px,
+    transparent 1px,
+    transparent 200px
+  );
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse 72% 60% at 50% 48%, black 10%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 60% at 50% 48%, black 10%, transparent 82%);
+}
+
+/* Whisper-Soft White Studio Center Illumination (Zero Hard Edges) */
+.museum-ceiling-lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.museum-spot {
+  display: none;
+}
+
+/* Seamless Infinite White Floor (No Border / No Cutoff Band) */
+.museum-floor-wrap {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -6%;
+  height: 40%;
+  perspective: 760px;
+  overflow: hidden;
+  border-top: none;
+  background: transparent;
+}
+
+.museum-floor-plane {
+  position: absolute;
+  inset: -20% -20% 0 -20%;
+  transform: rotateX(76deg);
+  transform-origin: 50% 0%;
+  background-image:
+    linear-gradient(to right, rgba(28, 29, 32, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 29, 32, 0.026) 1px, transparent 1px);
+  background-size: 140px 140px;
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse 56% 62% at 50% 18%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 50% 18%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
+}
+
+/* Soft Pure-White Peripheral Depth Fade */
+.museum-side-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0) 14%,
+    rgba(255, 255, 255, 0) 86%,
+    rgba(255, 255, 255, 0.94) 100%
+  );
+  z-index: 4;
+}
+
+/* Top Exhibition HUD (Hidden for Ultra-Clean Pure White Gallery) */
+.museum-hud-top {
+  display: none !important;
+}
+
+.museum-hud-label {
+  display: none !important;
+}
+
+.museum-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-blue);
+  box-shadow: 0 0 0 4px rgba(14, 116, 144, 0.15);
+}
+
+.museum-counter {
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: rgba(14, 116, 144, 0.1);
+  color: var(--color-blue);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.museum-hud-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15em;
+}
+
+.museum-scroll-hint {
+  font-size: 0.76em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(28, 29, 32, 0.52);
+  transition: opacity 0.4s ease;
+}
+
+.museum-scroll-hint.is-dimmed {
+  opacity: 0.35;
+}
+
+.museum-step-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.museum-step-btn {
+  width: 2.45em;
+  height: 2.45em;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 29, 32, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--color-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.museum-step-btn:hover {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: var(--color-white);
+  transform: scale(1.06);
+}
+
+/* 3D Perspective Viewport & Curved Rotunda */
+.museum-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+  z-index: 10;
+  overflow: visible;
+}
+
+.museum-camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.museum-rotunda {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Individual Framed Museum Exhibit */
+.museum-exhibit {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: clamp(290px, 35vw, 520px);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.museum-exhibit-frame {
+  position: relative;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(28, 29, 32, 0.09);
+  box-shadow:
+    0 32px 68px rgba(18, 28, 40, 0.14),
+    0 8px 20px rgba(18, 28, 40, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Subtle Overhead Gallery Light Sheen on Frame */
+.museum-exhibit-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(14, 116, 144, 0), transparent);
+  transition: background 0.4s ease;
+}
+
+.museum-exhibit.is-focused .museum-exhibit-frame {
+  border-color: rgba(14, 116, 144, 0.28);
+  box-shadow:
+    0 42px 92px rgba(14, 116, 144, 0.16),
+    0 18px 40px rgba(18, 28, 40, 0.14),
+    0 1px 0 rgba(255, 255, 255, 1) inset;
+}
+
+.museum-exhibit.is-focused .museum-exhibit-frame::before {
+  background: linear-gradient(90deg, transparent, var(--color-blue), transparent);
+}
+
+.museum-exhibit:hover .museum-exhibit-frame {
+  transform: translateY(-6px);
+}
+
+.museum-artwork-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.museum-artwork-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.museum-exhibit:hover .museum-artwork-box img {
+  transform: scale(1.045);
+}
+
+/* Museum Wall Plaque Under Each Artwork */
+.museum-plaque {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75em;
+  padding-top: 12px;
+}
+
+.museum-plaque-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  min-width: 0;
+}
+
+.museum-plaque-num {
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--color-blue);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.museum-plaque-title {
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--color-dark);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.museum-plaque-role {
+  font-size: 0.72em;
+  font-weight: 450;
+  color: rgba(28, 29, 32, 0.55);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Soft Floor Cast Shadow Directly Below Floating Exhibit */
+.museum-floor-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -36px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(18, 28, 40, 0.24) 0%, rgba(18, 28, 40, 0) 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.museum-exhibit.is-focused .museum-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(14, 116, 144, 0.24) 0%, rgba(18, 28, 40, 0) 74%);
+  transform: scaleX(1.06);
+}
+
+/* Bottom Curatorial Caption & Compass Bar */
+.museum-hud-bottom {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2em;
+  padding: 0 var(--container-padding) clamp(1.35em, 3vh, 2.2em);
+}
+
+.museum-active-caption {
+  max-width: 36em;
+  min-width: 0;
+}
+
+.museum-caption-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(28, 29, 32, 0.55);
+  margin-bottom: 0.35em;
+}
+
+.museum-caption-num {
+  color: var(--color-blue);
+}
+
+.museum-caption-title {
+  font-size: clamp(1.45em, 2.3vw, 2.1em);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--color-dark);
+  margin-bottom: 0.3em;
+}
+
+.museum-caption-desc {
+  font-size: 0.88em;
+  line-height: 1.48;
+  color: rgba(28, 29, 32, 0.68);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.museum-compass-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75em;
+  flex-shrink: 0;
+}
+
+.museum-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.museum-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(28, 29, 32, 0.2);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.museum-dot:hover {
+  background: rgba(14, 116, 144, 0.6);
+}
+
+.museum-dot.active {
+  width: 26px;
+  background: var(--color-blue);
+}
+
+.museum-progress-bar,
+.museum-open-link {
+  display: none !important;
 }
 
 /* List View Table Header */
@@ -2928,6 +3496,50 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   }
 
   .portfolio-views {
+    display: flex;
+  }
+
+  .museum-stage {
+    height: 100svh;
+    min-height: 540px;
+  }
+
+  .museum-hud-top {
+    padding: 1.15em 5.2em 0 var(--gap-padding);
+  }
+
+  .museum-scroll-hint {
+    display: none;
+  }
+
+  .museum-exhibit {
+    width: 74vw;
+    top: 46%;
+  }
+
+  .museum-exhibit-frame {
+    padding: 10px 10px 12px;
+  }
+
+  .museum-hud-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+    padding: 0 var(--gap-padding) 1.35em;
+  }
+
+  .museum-caption-desc {
+    display: none;
+  }
+
+  .museum-compass-wrap {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .museum-progress-bar {
     display: none;
   }
 

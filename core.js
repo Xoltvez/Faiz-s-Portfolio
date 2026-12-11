@@ -268,6 +268,7 @@ export function runSubpageEntryCurtain(lenis, onReveal) {
       document.documentElement.classList.remove("page-entering", "skip-preloader");
       document.body.classList.remove("is-loading");
       if (lenis) lenis.start();
+      ScrollTrigger.refresh();
       if (onReveal) onReveal();
     },
   });
@@ -310,6 +311,7 @@ export function runSubpageEntryCurtain(lenis, onReveal) {
         duration: 1.05,
         stagger: 0.06,
         ease: "expo.out",
+        clearProps: "transform",
       },
       "-=0.55"
     );
@@ -530,7 +532,7 @@ export function createProjectHoverPreview() {
 
   function bindTiles(container) {
     if (!container || isTouch) return;
-    container.querySelectorAll(".work-tile-card").forEach((tile) => {
+    container.querySelectorAll(".work-tile-card, .museum-exhibit").forEach((tile) => {
       tile.addEventListener("mouseenter", () => showModal(false));
       tile.addEventListener("mouseleave", hideModal);
     });
