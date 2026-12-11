@@ -680,72 +680,156 @@ function runWorkShowreelIntro(lenis) {
     }
   });
 
-  // Entry Sequence: "• Work" fades in -> fades out -> smooth dissolve into Showreel video
+  // Entry Sequence: Smooth sequential per-letter bouncy "• Work" while video buffers -> smooth dissolve into Showreel
   if (screen) {
     gsap.set(screen, { y: "0%", opacity: 1 });
   }
 
-  const introTl = gsap.timeline();
+  let bounceTl = null;
+  let dotTween = null;
+  let bounceChars = [];
 
   if (wordsWrap) {
-    introTl.fromTo(
+    const labelSpan = wordsWrap.querySelector('span[data-i18n="nav.work"]');
+    const dotEl = wordsWrap.querySelector(".dot");
+    if (labelSpan) {
+      const wordText = (labelSpan.textContent || "Work").trim();
+      labelSpan.innerHTML = Array.from(wordText)
+        .map((ch) => `<span class="work-bounce-char">${ch === " " ? "&nbsp;" : ch}</span>`)
+        .join("");
+      bounceChars = Array.from(labelSpan.querySelectorAll(".work-bounce-char"));
+    }
+
+    gsap.fromTo(
       wordsWrap,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }
     );
-    introTl.to(wordsWrap, {
-      opacity: 0,
-      y: -14,
-      duration: 0.38,
-      ease: "power2.in",
-      delay: 0.28,
-    });
+
+    if (bounceChars.length) {
+      bounceTl = gsap.timeline({ repeat: -1, repeatDelay: 0.22, delay: 0.14 });
+      bounceTl.to(bounceChars, {
+        keyframes: [
+          { y: -18, scaleY: 1.08, scaleX: 0.96, duration: 0.28, ease: "power2.out" },
+          { y: 3, scaleY: 0.94, scaleX: 1.04, duration: 0.23, ease: "power2.in" },
+          { y: -4, scaleY: 1.02, scaleX: 0.99, duration: 0.15, ease: "power1.out" },
+          { y: 0, scaleY: 1, scaleX: 1, duration: 0.18, ease: "power2.out" },
+        ],
+        stagger: 0.085,
+      });
+    }
+
+    if (dotEl) {
+      dotTween = gsap.to(dotEl, {
+        scale: 1.35,
+        opacity: 0.65,
+        duration: 0.55,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+      });
+    }
   }
 
-  // Trigger video playback right as "• Work" completes fade out
-  introTl.add(() => {
-    startPlayback();
+  // Wait for both minimum bounce showcase (1.15s) AND video ready to play smoothly (max 5s safety)
+  const minShowcasePromise = new Promise((res) => setTimeout(res, 1150));
+  const videoReadyPromise = new Promise((res) => {
+    if (video.readyState >= 3) {
+      res();
+      return;
+    }
+    let resolved = false;
+    const done = () => {
+      if (resolved) return;
+      resolved = true;
+      video.removeEventListener("canplay", done);
+      video.removeEventListener("canplaythrough", done);
+      video.removeEventListener("loadeddata", done);
+      res();
+    };
+    video.addEventListener("canplay", done, { once: true });
+    video.addEventListener("canplaythrough", done, { once: true });
+    video.addEventListener("loadeddata", done, { once: true });
+    setTimeout(done, 5000);
   });
 
-  // Smoothly crossfade dark curtain away while video glides & fades in smoothly
-  if (screen) {
-    const screenBottomCurve = screen.querySelector(".rounded-div-wrap.bottom");
-    if (screenBottomCurve) gsap.set(screenBottomCurve, { height: "0vh" });
-    introTl.to(
-      screen,
-      {
+  Promise.all([minShowcasePromise, videoReadyPromise]).then(() => {
+    if (hasExited) return;
+
+    if (bounceTl) bounceTl.kill();
+    if (dotTween) dotTween.kill();
+
+    const revealTl = gsap.timeline();
+
+    // Smooth staggered exit of bouncy letters + dot
+    if (bounceChars.length) {
+      revealTl.to(bounceChars, {
+        y: -18,
+        scaleY: 1,
+        scaleX: 1,
         opacity: 0,
-        duration: 0.65,
-        ease: "power2.inOut",
-        onComplete: () => {
-          gsap.set(screen, { y: "-125%", opacity: 1 });
+        duration: 0.36,
+        stagger: 0.04,
+        ease: "power2.in",
+      });
+    }
+    if (wordsWrap) {
+      revealTl.to(
+        wordsWrap,
+        {
+          opacity: 0,
+          duration: 0.28,
+          ease: "power2.in",
         },
-      },
-      "+=0.04"
-    );
-  }
+        bounceChars.length ? "-=0.22" : 0
+      );
+    }
 
-  introTl.to(
-    video,
-    {
-      opacity: 1,
-      scale: 1,
-      duration: 0.95,
-      ease: "power3.out",
-    },
-    "<0.05"
-  );
+    // Trigger video playback right as "• Work" completes fade out
+    revealTl.add(() => {
+      startPlayback();
+    });
 
-  if (controls) {
-    introTl.to(
-      controls,
+    // Smoothly crossfade dark curtain away while video glides & fades in smoothly
+    if (screen) {
+      const screenBottomCurve = screen.querySelector(".rounded-div-wrap.bottom");
+      if (screenBottomCurve) gsap.set(screenBottomCurve, { height: "0vh" });
+      revealTl.to(
+        screen,
+        {
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.inOut",
+          onComplete: () => {
+            gsap.set(screen, { y: "-125%", opacity: 1 });
+          },
+        },
+        "+=0.02"
+      );
+    }
+
+    revealTl.to(
+      video,
       {
         opacity: 1,
-        y: 0,
-        duration: 0.65,
+        scale: 1,
+        duration: 0.95,
         ease: "power3.out",
       },
-      "-=0.45"
+      "<0.05"
     );
-  }
+
+    if (controls) {
+      revealTl.to(
+        controls,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power3.out",
+        },
+        "-=0.45"
+      );
+    }
+  });
 }

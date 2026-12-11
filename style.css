@@ -2280,6 +2280,12 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   gap: 0.85em;
 }
 
+.work-bounce-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
 /* ==========================================================================
    WORK PAGE CINEMA SHOWREEL INTRO OVERLAY (Reveals Smoothly After "• Work")
    ========================================================================== */
