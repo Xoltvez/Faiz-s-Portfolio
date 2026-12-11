@@ -1037,15 +1037,14 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   overflow: hidden;
 }
 
-/* Whisper-Smooth Cyan-Teal (#0E7490) Ambient Daylight Mist */
+/* Whisper-Smooth Cyan-Teal (#0E7490) Ambient Daylight Mist (Pure GPU Radial Gradient — Zero Blur Stall) */
 .hero-studio-aura {
   position: absolute;
-  inset: -16%;
+  inset: -10%;
   background:
-    radial-gradient(circle at 80% 22%, rgba(14, 116, 144, 0.038) 0%, rgba(14, 116, 144, 0.014) 36%, rgba(14, 116, 144, 0) 68%),
-    radial-gradient(circle at 16% 76%, rgba(6, 182, 212, 0.028) 0%, rgba(6, 182, 212, 0.01) 34%, rgba(6, 182, 212, 0) 65%),
-    radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 56%);
-  filter: blur(64px);
+    radial-gradient(circle at 80% 22%, rgba(14, 116, 144, 0.045) 0%, rgba(14, 116, 144, 0.015) 36%, rgba(14, 116, 144, 0) 68%),
+    radial-gradient(circle at 16% 76%, rgba(6, 182, 212, 0.032) 0%, rgba(6, 182, 212, 0.01) 34%, rgba(6, 182, 212, 0) 65%),
+    radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 58%);
 }
 
 /* Precision Architectural Grid (Crisp Subtle Ink Masked to Center) */
@@ -1118,36 +1117,34 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
   right: 6%;
 }
 
-/* Soft Luminous Daylight Halo directly behind Faiz's silhouette */
+/* Soft Luminous Daylight Halo directly behind Faiz's silhouette (Pure Radial Gradient) */
 .hero-rim-glow {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(56vw, 720px);
-  height: min(56vw, 720px);
+  width: min(64vw, 820px);
+  height: min(64vw, 820px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle,
       rgba(255, 255, 255, 0.9) 0%,
-      rgba(14, 116, 144, 0.022) 48%,
-      rgba(14, 116, 144, 0) 76%);
-  filter: blur(48px);
+      rgba(14, 116, 144, 0.022) 44%,
+      rgba(14, 116, 144, 0) 72%);
 }
 
-/* Interactive Cursor-Following Daylight Teal Spotlight */
+/* Interactive Cursor-Following Daylight Teal Spotlight (Pure Radial Gradient) */
 .hero-spotlight {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 780px;
-  height: 780px;
+  width: 860px;
+  height: 860px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle,
-      rgba(14, 116, 144, 0.04) 0%,
-      rgba(6, 182, 212, 0.016) 44%,
-      rgba(14, 116, 144, 0) 75%);
-  filter: blur(54px);
+      rgba(14, 116, 144, 0.042) 0%,
+      rgba(6, 182, 212, 0.016) 42%,
+      rgba(14, 116, 144, 0) 70%);
   opacity: 0.78;
   will-change: transform;
 }
@@ -3749,7 +3746,11 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
    DARK & LIGHT MODE THEME SYSTEM (html[data-theme="dark"])
    Editorial Obsidian-Slate Surface + Crisp Cyan-Teal (#0E7490 / #38BDF8)
    ========================================================================== */
-/* Native View Transition API: Circular Ripple Reveal from Toggle Button Center */
+/* Native View Transition API: Buttery 60fps Circular Ripple Reveal from Toggle Button Center */
+::view-transition-group(root) {
+  animation-duration: 0s;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -3763,6 +3764,19 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
 
 ::view-transition-new(root) {
   z-index: 9999;
+  will-change: clip-path;
+}
+
+/* Isolate heavy sections so theme toggling recalculates paint cleanly without full-document stalls */
+.home-header,
+.horizontal-showcase,
+.github-activity-section {
+  contain: layout style paint;
+}
+
+/* Temporarily pause SVG noise rasterization during the 620ms theme wipe for instant snapshot capture */
+html.is-theme-switching .hero-grain {
+  opacity: 0 !important;
 }
 
 /* Fallback circular ripple veil for browsers without View Transitions API */

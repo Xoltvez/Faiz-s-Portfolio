@@ -59,6 +59,8 @@ export function applyTheme(theme, { animate = false } = {}) {
   window.dispatchEvent(new CustomEvent("themeChanged", { detail: { theme: next } }));
 }
 
+let activeThemeTransition = null;
+
 function runCircularThemeTransition(nextTheme, triggerEl) {
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,14 +83,27 @@ function runCircularThemeTransition(nextTheme, triggerEl) {
 
   // Primary path: buttery 60fps native View Transition circular clip-path reveal
   if (!prefersReduced && typeof document.startViewTransition === "function") {
-    document.documentElement.classList.remove("theme-transitioning");
+    if (activeThemeTransition) {
+      try { activeThemeTransition.skipTransition(); } catch {}
+    }
+
+    const root = document.documentElement;
+    root.classList.remove("theme-transitioning");
+    root.classList.add("is-theme-switching");
+
+    // Pause continuous GSAP marquees during the 620ms wipe so GPU & main thread stay 100% dedicated to the circle
+    gsap.globalTimeline.pause();
+
     const transition = document.startViewTransition(() => {
-      applyTheme(nextTheme, { animate: false });
+      // Ultra-minimal synchronous DOM flip so snapshot capture takes < 2ms
+      root.setAttribute("data-theme", nextTheme);
     });
+    activeThemeTransition = transition;
 
     transition.ready
       .then(() => {
-        document.documentElement.animate(
+        // Start the GPU compositor animation FIRST (zero forced reflow before clip-path starts!)
+        const anim = document.documentElement.animate(
           {
             clipPath: [
               `circle(0px at ${x}px ${y}px)`,
@@ -96,13 +111,27 @@ function runCircularThemeTransition(nextTheme, triggerEl) {
             ],
           },
           {
-            duration: 780,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            duration: 620,
+            easing: "cubic-bezier(0.32, 0.72, 0, 1)",
             pseudoElement: "::view-transition-new(root)",
           }
         );
+        return anim.finished.catch(() => {});
       })
-      .catch(() => {});
+      .catch(() => {
+        applyTheme(nextTheme, { animate: false });
+      });
+
+    transition.finished.finally(() => {
+      if (activeThemeTransition === transition) {
+        activeThemeTransition = null;
+        root.classList.remove("is-theme-switching");
+        try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch {}
+        updateThemeToggleButtons(nextTheme);
+        window.dispatchEvent(new CustomEvent("themeChanged", { detail: { theme: nextTheme } }));
+        gsap.globalTimeline.resume();
+      }
+    });
     return;
   }
 
@@ -122,10 +151,10 @@ function runCircularThemeTransition(nextTheme, triggerEl) {
         { transform: `translate(-50%, -50%) scale(${targetScale})`, opacity: 0.96, offset: 0.72 },
         { transform: `translate(-50%, -50%) scale(${targetScale})`, opacity: 0 },
       ],
-      { duration: 720, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      { duration: 600, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" }
     );
 
-    window.setTimeout(() => applyTheme(nextTheme, { animate: false }), 320);
+    window.setTimeout(() => applyTheme(nextTheme, { animate: false }), 260);
     anim.onfinish = () => veil.remove();
     return;
   }
