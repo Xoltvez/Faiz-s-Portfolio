@@ -1,155 +1,357 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Primary SEO Metadata -->
-    <title>Project Details - Faiz Az-Zahra</title>
-    <meta name="description" id="meta-desc" content="Detail view of design and development projects by Faiz Az-Zahra Winanto Putra, showcasing UI/UX research, wireframing, frontend development, and final products." />
-    <meta name="keywords" content="Faiz Az-Zahra, UI/UX case study, frontend project details, web application design" />
+    <title>Project — Faiz Az-Zahra</title>
+    <meta
+      name="description"
+      id="meta-desc"
+      content="Case study and project details by Faiz Az-Zahra Winanto Putra."
+    />
     <meta name="author" content="Faiz Az-Zahra" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" id="canonical-link" href="https://faizazzahra.com/project" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" id="og-url" content="https://faizazzahra.com/project" />
-    <meta property="og:title" id="og-title" content="Project Details - Faiz Az-Zahra" />
-    <meta property="og:description" id="og-desc" content="Detail view of design and development projects by Faiz Az-Zahra Winanto Putra, showcasing UI/UX research, wireframing, frontend development, and final products." />
+    <meta property="og:title" id="og-title" content="Project — Faiz Az-Zahra" />
+    <meta property="og:description" id="og-desc" content="Case study by Faiz Az-Zahra Winanto Putra." />
     <meta property="og:image" id="og-img" content="https://faizazzahra.com/profile.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" id="twitter-url" content="https://faizazzahra.com/project" />
-    <meta property="twitter:title" id="twitter-title" content="Project Details - Faiz Az-Zahra" />
-    <meta property="twitter:description" id="twitter-desc" content="Detail view of design and development projects by Faiz Az-Zahra Winanto Putra, showcasing UI/UX research, wireframing, frontend development, and final products." />
+    <meta property="twitter:title" id="twitter-title" content="Project — Faiz Az-Zahra" />
+    <meta property="twitter:description" id="twitter-desc" content="Case study by Faiz Az-Zahra Winanto Putra." />
     <meta property="twitter:image" id="twitter-img" content="https://faizazzahra.com/profile.png" />
 
     <link rel="icon" type="image/png" href="/logo faiz.png" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-    />
-    <!-- FontAwesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="/style.css" />
-    <!-- Synchronous Theme Initialization -->
-    <script>
-      const savedTheme = localStorage.getItem("theme") || "dark";
-      document.documentElement.setAttribute("data-theme", savedTheme);
-    </script>
   </head>
-  <body>
-    <!-- Custom Cursor -->
-    <div class="cursor-wrapper">
-      <div class="cursor"></div>
+  <body class="is-loading">
+    <!-- Curved Page Transition Curtain (#141517) -->
+    <div class="loading-container">
+      <div class="loading-screen" id="loading-screen">
+        <div class="rounded-div-wrap top">
+          <div class="rounded-div"></div>
+        </div>
+        <div class="loading-words" id="loading-words">
+          <h2 class="active"><span class="dot"></span><span id="loading-case-name">Project</span></h2>
+        </div>
+        <div class="rounded-div-wrap bottom">
+          <div class="rounded-div"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="project-page" id="project-page">
-      <div class="project-modal-content">
-        <!-- Floating Navigation -->
-        <div class="pm-nav">
-          <div class="pm-nav-brand">FAIZ AZZAHRA.</div>
-          <div class="pm-nav-actions" style="display: flex; align-items: center; gap: 0.75rem;">
-            <button
-              id="lang-toggle"
-              class="lang-btn hover-target"
-              aria-label="Toggle Language"
-              title="Change Language"
-            >
-              <span class="lang-opt lang-en active">EN</span>
-              <span class="lang-divider">/</span>
-              <span class="lang-opt lang-id">ID</span>
-            </button>
-            <button class="pm-close hover-target" id="pm-close" data-i18n="project_detail.back">
-              BACK TO HOME ↗
-            </button>
+    <!-- Floating Magnetic Hamburger Button -->
+    <div class="btn btn-hamburger" id="btn-hamburger">
+      <button
+        class="btn-click magnetic"
+        data-strength="50"
+        data-strength-text="25"
+        aria-label="Toggle Navigation"
+      >
+        <div class="btn-fill"></div>
+        <div class="btn-text">
+          <div class="btn-bars">
+            <span></span>
+            <span></span>
           </div>
         </div>
-        
-        <!-- Dennis Snellenberg Hero Banner Frame with Parallax -->
-        <div class="pm-header-banner">
-          <div class="pm-banner-bg-wrapper">
-            <div class="pm-banner-bg" id="pm-banner-bg"></div>
+      </button>
+    </div>
+
+    <!-- Curved Slide-Out Navigation Drawer -->
+    <div class="fixed-nav-back" id="fixed-nav-back"></div>
+    <aside class="fixed-nav theme-dark" id="fixed-nav" aria-label="Slide-out navigation">
+      <div class="fixed-nav-rounded-div">
+        <div class="rounded-div-wrap">
+          <div class="rounded-div"></div>
+        </div>
+      </div>
+      <div class="fixed-nav-inner">
+        <div>
+          <div class="nav-header">
+            <h5 class="micro-label" data-i18n="nav.navigation">Navigation</h5>
+            <button class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+              <span class="lang-opt lang-en active">EN</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-id">ID</span>
+            </button>
           </div>
-          <div class="pm-banner-overlay"></div>
-          
-          <h1 class="pm-banner-title" id="pm-banner-title">Project Title</h1>
-          
-          <!-- Metagrid inside the banner -->
-          <div class="pm-banner-meta">
-            <div class="pm-meta-grid">
-              <div class="pm-meta-item">
-                <span class="pm-col-label" data-i18n="project_detail.role">Role</span>
-                <span class="pm-col-value" id="pm-role">Frontend development</span>
+          <ul class="fixed-nav-links">
+            <li>
+              <a
+                href="/?skip=1"
+                class="magnetic transition-link"
+                data-transition-label="Home"
+                data-strength="24"
+                data-strength-text="12"
+              >
+                <span class="btn-text" data-i18n="nav.home">Home</span>
+              </a>
+            </li>
+            <li class="active">
+              <a
+                href="/portfolio"
+                class="magnetic transition-link"
+                data-transition-label="Work"
+                data-strength="24"
+                data-strength-text="12"
+              >
+                <span class="btn-text" data-i18n="nav.work">Work</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/?skip=1#about"
+                class="magnetic transition-link"
+                data-transition-label="About"
+                data-strength="24"
+                data-strength-text="12"
+              >
+                <span class="btn-text" data-i18n="nav.about">About</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/?skip=1#contact"
+                class="magnetic transition-link"
+                data-transition-label="Contact"
+                data-strength="24"
+                data-strength-text="12"
+              >
+                <span class="btn-text" data-i18n="nav.contact">Contact</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="fixed-nav-footer">
+          <h5 class="micro-label" data-i18n="footer.socials">Socials</h5>
+          <div class="fixed-nav-socials">
+            <a href="https://linkedin.com/in/faizazzahrawinantoputra" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Xoltvez" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/portofolio%20letter/Portofolio%20Letter%20Faiz%20Azzahra%20Winanto%20Putra-compressed%20(1).pdf" target="_blank" rel="noopener noreferrer" data-i18n="footer.other">Other Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Page Wrapper -->
+    <main id="main-wrapper">
+      <!-- Top Light Navigation Bar -->
+      <header class="nav-bar nav-light">
+        <div class="credits-top">
+          <a
+            href="/?skip=1"
+            class="magnetic transition-link"
+            data-transition-label="Home"
+            data-strength="20"
+            data-strength-text="10"
+          >
+            <span class="credit-copy">&copy;</span>
+            <span class="cbd">
+              <span class="cbd-default"><span data-i18n="nav.code_by">Code by</span> Faiz</span>
+              <span class="cbd-hover">Faiz Az-Zahra</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="nav-links-wrap" aria-label="Main navigation">
+          <div class="nav-link-item active">
+            <a
+              href="/portfolio"
+              class="nav-link-btn magnetic transition-link"
+              data-transition-label="Work"
+              data-strength="22"
+              data-strength-text="11"
+            >
+              <span class="btn-text" data-i18n="nav.work">Work</span>
+            </a>
+          </div>
+          <div class="nav-link-item">
+            <a
+              href="/?skip=1#about"
+              class="nav-link-btn magnetic transition-link"
+              data-transition-label="About"
+              data-strength="22"
+              data-strength-text="11"
+            >
+              <span class="btn-text" data-i18n="nav.about">About</span>
+            </a>
+          </div>
+          <div class="nav-link-item">
+            <a
+              href="/?skip=1#contact"
+              class="nav-link-btn magnetic transition-link"
+              data-transition-label="Contact"
+              data-strength="22"
+              data-strength-text="11"
+            >
+              <span class="btn-text" data-i18n="nav.contact">Contact</span>
+            </a>
+          </div>
+          <div class="nav-lang-wrap">
+            <button
+              class="lang-toggle-btn magnetic"
+              data-lang-toggle
+              data-strength="16"
+              data-strength-text="8"
+              aria-label="Toggle Language"
+            >
+              <span class="lang-opt lang-en active">EN</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-id">ID</span>
+            </button>
+          </div>
+        </nav>
+
+        <button class="nav-mobile-trigger" id="nav-mobile-trigger" aria-label="Open Menu">
+          <span class="dot"></span>
+          <span data-i18n="nav.menu">Menu</span>
+        </button>
+      </header>
+
+      <!-- Case Study Hero -->
+      <section class="case-hero">
+        <div class="container medium">
+          <h1 class="case-title once-in" id="pm-banner-title">Project Title</h1>
+
+          <div class="case-meta-grid once-in">
+            <div class="case-meta-col">
+              <h5 class="micro-label" data-i18n="project_detail.role">Role / Services</h5>
+              <p id="pm-role">Design &amp; Development</p>
+            </div>
+            <div class="case-meta-col">
+              <h5 class="micro-label" data-i18n="project_detail.desc">Overview</h5>
+              <p id="pm-desc">Project overview description.</p>
+            </div>
+            <div class="case-meta-col">
+              <h5 class="micro-label" data-i18n="project_detail.year">Year</h5>
+              <p id="pm-year">2026</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Width Parallax Banner Frame + Overlapping Magnetic Blue "Live site" Circle -->
+      <section class="case-banner-section once-in">
+        <div class="container">
+          <div style="position: relative;">
+            <div class="case-live-circle-wrap" id="case-live-circle-wrap">
+              <div class="btn btn-round btn-blue">
+                <a
+                  href="#"
+                  id="pm-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-click magnetic"
+                  data-strength="85"
+                  data-strength-text="42"
+                >
+                  <div class="btn-fill"></div>
+                  <span class="btn-text">
+                    <span class="btn-text-inner" data-i18n="project_detail.live_cta">Live site ↗</span>
+                  </span>
+                </a>
               </div>
-              <div class="pm-meta-item">
-                <span class="pm-col-label" data-i18n="project_detail.year">Year</span>
-                <span class="pm-col-value" id="pm-year">2025</span>
-              </div>
-              <div class="pm-meta-item pm-meta-desc">
-                <span class="pm-col-label" data-i18n="project_detail.desc">Description</span>
-                <span class="pm-col-value" id="pm-desc">A website that celebrates the stars.</span>
-              </div>
-              <div class="pm-meta-item pm-meta-link">
-                <span class="pm-col-label" data-i18n="project_detail.live">Live Site</span>
-                <a href="#" class="see-portfolio-btn hover-target" id="pm-link" target="_blank" rel="noopener noreferrer" data-i18n="project_detail.see">See Portfolio ↗</a>
-              </div>
+            </div>
+
+            <div class="case-banner-frame">
+              <div class="case-banner-bg" id="pm-banner-bg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mockups & Case Gallery -->
+      <section class="case-gallery-section">
+        <div class="container">
+          <div class="case-gallery-stack" id="pm-image-wrapper">
+            <!-- Dynamically injected via project.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Curved White-to-Dark Divider -->
+      <div class="footer-rounded-div" aria-hidden="true">
+        <div class="rounded-div-wrap">
+          <div class="rounded-div"></div>
+        </div>
+      </div>
+
+      <!-- Next Case Dark Footer -->
+      <footer class="next-case-footer theme-dark">
+        <div class="container medium">
+          <a href="#" class="next-case-trigger transition-link" id="next-case-btn">
+            <h5 class="micro-label" data-i18n="project_detail.next_label">Next case</h5>
+            <h2 class="next-case-title" id="next-case-title">Next Project</h2>
+            <div class="next-case-preview-box">
+              <img src="" alt="Next project preview" id="next-case-img" />
+            </div>
+          </a>
+
+          <div class="stripe light"></div>
+
+          <div class="next-case-all-btn">
+            <div class="btn btn-normal btn-dark-surface">
+              <a
+                href="/portfolio"
+                class="btn-click magnetic transition-link"
+                data-transition-label="Work"
+                data-strength="30"
+                data-strength-text="15"
+              >
+                <div class="btn-fill"></div>
+                <span class="btn-text">
+                  <span class="btn-text-inner">
+                    <span data-i18n="project_detail.all_work">All work</span>
+                    <sup class="btn-count" id="all-work-count">12</sup>
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div class="pm-image-wrapper" id="pm-image-wrapper">
-          <!-- Dynamic images will be inserted here -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Next Project Footer -->
-    <footer class="project-footer section">
-      <div class="next-case-wrapper hover-target" id="next-case-btn">
-        <span class="next-case-label" data-i18n="project_detail.next_label">Next portfolio</span>
-        <h1 class="next-case-title" id="next-case-title">Next Project</h1>
-        <div class="next-case-image-reveal">
-          <div class="next-case-img" id="next-case-img"></div>
-        </div>
-      </div>
-      
-      <div class="footer-divider"></div>
-      
-      <div class="all-work-btn-wrapper">
-        <a href="/portfolio" class="all-work-pill hover-target"><span data-i18n="project_detail.all_work">All work</span> <sup>12</sup></a>
-      </div>
-      
-      <div class="project-footer-bottom">
-        <div class="footer-col">
-          <span class="footer-col-label">VERSION</span>
-          <span class="footer-col-value">2026 &copy; Edition</span>
-        </div>
-        <div class="footer-col socials-col">
-          <span class="footer-col-label">SOCIALS</span>
-          <div class="socials-links">
-            <a href="https://linkedin.com/in/faizazzahrawinantoputra" class="hover-target" target="_blank">LinkedIn</a>
-            <a href="https://github.com/Xoltvez" class="hover-target" target="_blank">Github</a>
-            <a href="/portofolio%20letter/Portofolio%20Letter%20Faiz%20Azzahra%20Winanto%20Putra-compressed%20(1).pdf" class="hover-target" target="_blank">Other Portfolio</a>
+        <div class="container large">
+          <div class="bottom-footer">
+            <div class="bottom-footer-left">
+              <div class="footer-meta-col">
+                <h5 class="micro-label" data-i18n="footer.version">Version</h5>
+                <p>2026 &copy; Edition</p>
+              </div>
+              <div class="footer-meta-col">
+                <h5 class="micro-label" data-i18n="footer.local_time">Local time</h5>
+                <p class="local-time-clock">--:-- WIB</p>
+              </div>
+            </div>
+            <div class="bottom-footer-right">
+              <h5 class="micro-label" data-i18n="footer.socials">Socials</h5>
+              <div class="footer-socials-list">
+                <a href="https://linkedin.com/in/faizazzahrawinantoputra" target="_blank" rel="noopener noreferrer" class="footer-social-link magnetic" data-strength="18" data-strength-text="9">LinkedIn</a>
+                <a href="https://github.com/Xoltvez" target="_blank" rel="noopener noreferrer" class="footer-social-link magnetic" data-strength="18" data-strength-text="9">GitHub</a>
+                <a href="/portofolio%20letter/Portofolio%20Letter%20Faiz%20Azzahra%20Winanto%20Putra-compressed%20(1).pdf" target="_blank" rel="noopener noreferrer" class="footer-social-link magnetic" data-strength="18" data-strength-text="9" data-i18n="footer.other">Other Portfolio</a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </main>
 
-    <!-- Page Transition Overlay -->
-    <div class="page-transition page-transition--covered" id="page-transition">
-      <div class="pt-panel"></div>
-    </div>
-
-    <!-- Scripts -->
     <script type="module" src="/project.js"></script>
   </body>
 </html>
