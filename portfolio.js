@@ -680,59 +680,36 @@ function runWorkShowreelIntro(lenis) {
     }
   });
 
-  // Entry Sequence: Smooth sequential per-letter bouncy "• Work" while video buffers -> smooth dissolve into Showreel
+  // Entry Sequence: Smooth sequential per-letter CSS bouncy "• Work" while video buffers -> smooth dissolve into Showreel
   if (screen) {
     gsap.set(screen, { y: "0%", opacity: 1 });
   }
 
-  let bounceTl = null;
-  let dotTween = null;
   let bounceChars = [];
 
   if (wordsWrap) {
     const labelSpan = wordsWrap.querySelector('span[data-i18n="nav.work"]');
-    const dotEl = wordsWrap.querySelector(".dot");
     if (labelSpan) {
       const wordText = (labelSpan.textContent || "Work").trim();
       labelSpan.innerHTML = Array.from(wordText)
-        .map((ch) => `<span class="work-bounce-char">${ch === " " ? "&nbsp;" : ch}</span>`)
+        .map(
+          (ch, idx) =>
+            `<span class="work-bounce-char" style="--char-i:${idx}">${ch === " " ? "&nbsp;" : ch}</span>`
+        )
         .join("");
       bounceChars = Array.from(labelSpan.querySelectorAll(".work-bounce-char"));
     }
 
+    wordsWrap.classList.add("is-bouncing");
     gsap.fromTo(
       wordsWrap,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }
+      { opacity: 0 },
+      { opacity: 1, duration: 0.28, ease: "power2.out" }
     );
-
-    if (bounceChars.length) {
-      bounceTl = gsap.timeline({ repeat: -1, repeatDelay: 0.22, delay: 0.14 });
-      bounceTl.to(bounceChars, {
-        keyframes: [
-          { y: -18, scaleY: 1.08, scaleX: 0.96, duration: 0.28, ease: "power2.out" },
-          { y: 3, scaleY: 0.94, scaleX: 1.04, duration: 0.23, ease: "power2.in" },
-          { y: -4, scaleY: 1.02, scaleX: 0.99, duration: 0.15, ease: "power1.out" },
-          { y: 0, scaleY: 1, scaleX: 1, duration: 0.18, ease: "power2.out" },
-        ],
-        stagger: 0.085,
-      });
-    }
-
-    if (dotEl) {
-      dotTween = gsap.to(dotEl, {
-        scale: 1.35,
-        opacity: 0.65,
-        duration: 0.55,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-      });
-    }
   }
 
-  // Wait for both minimum bounce showcase (1.15s) AND video ready to play smoothly (max 5s safety)
-  const minShowcasePromise = new Promise((res) => setTimeout(res, 1150));
+  // Wait for both minimum bounce showcase (1.65s so user clearly sees smooth per-letter bounce) AND video ready
+  const minShowcasePromise = new Promise((res) => setTimeout(res, 1650));
   const videoReadyPromise = new Promise((res) => {
     if (video.readyState >= 3) {
       res();
@@ -756,19 +733,20 @@ function runWorkShowreelIntro(lenis) {
   Promise.all([minShowcasePromise, videoReadyPromise]).then(() => {
     if (hasExited) return;
 
-    if (bounceTl) bounceTl.kill();
-    if (dotTween) dotTween.kill();
-
     const revealTl = gsap.timeline();
 
-    // Smooth staggered exit of bouncy letters + dot
+    // Smoothly stop CSS bounce and glide letters out sequentially
+    if (wordsWrap) {
+      wordsWrap.classList.remove("is-bouncing");
+    }
     if (bounceChars.length) {
+      bounceChars.forEach((ch) => {
+        ch.style.animation = "none";
+      });
       revealTl.to(bounceChars, {
         y: -18,
-        scaleY: 1,
-        scaleX: 1,
         opacity: 0,
-        duration: 0.36,
+        duration: 0.34,
         stagger: 0.04,
         ease: "power2.in",
       });
@@ -778,10 +756,10 @@ function runWorkShowreelIntro(lenis) {
         wordsWrap,
         {
           opacity: 0,
-          duration: 0.28,
+          duration: 0.26,
           ease: "power2.in",
         },
-        bounceChars.length ? "-=0.22" : 0
+        bounceChars.length ? "-=0.2" : 0
       );
     }
 

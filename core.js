@@ -197,9 +197,22 @@ export function navigateWithTransition(url, label = "") {
     return;
   }
 
-  // Show destination page title inside curtain
+  // Show destination page title inside curtain (with smooth per-letter bounce for Work)
   if (wordsWrap && label) {
-    wordsWrap.innerHTML = `<h2 class="active"><span class="dot"></span><span>${label}</span></h2>`;
+    const isWorkDest = url.includes("/portfolio") && !url.includes("/portfolio/");
+    if (isWorkDest) {
+      const charSpans = Array.from(label.trim())
+        .map(
+          (ch, idx) =>
+            `<span class="work-bounce-char" style="--char-i:${idx}">${ch === " " ? "&nbsp;" : ch}</span>`
+        )
+        .join("");
+      wordsWrap.classList.add("is-bouncing");
+      wordsWrap.innerHTML = `<h2 class="active"><span class="dot"></span><span>${charSpans}</span></h2>`;
+    } else {
+      wordsWrap.classList.remove("is-bouncing");
+      wordsWrap.innerHTML = `<h2 class="active"><span class="dot"></span><span>${label}</span></h2>`;
+    }
   }
 
   const tl = gsap.timeline({
