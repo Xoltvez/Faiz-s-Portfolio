@@ -3380,7 +3380,38 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
     right: 1.15em;
   }
 
-  /* Hero Mobile Layout (Clean Typographic Editorial — No Portrait) */
+  /* Mobile Slide-Out Menu Drawer (Balanced, Compact, Safe Left & Bottom Margins) */
+  .fixed-nav {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .fixed-nav-inner {
+    justify-content: center;
+    gap: 2.6em;
+    padding: 5.5em 2.25em calc(3.25em + env(safe-area-inset-bottom, 0px)) 2.75em;
+  }
+
+  .fixed-nav .nav-header {
+    padding-bottom: 1.1em;
+    margin-bottom: 1.35em;
+  }
+
+  .fixed-nav-links {
+    gap: 0.15em;
+  }
+
+  .fixed-nav-links a {
+    font-size: 2.35em;
+    line-height: 1.32;
+  }
+
+  .fixed-nav-footer {
+    padding-top: 1.5em;
+  }
+
+  /* Hero Mobile Layout (Clean Typographic Editorial — No Portrait, Grid Only) */
   .home-header {
     height: 100vh;
     height: 100svh;
@@ -3389,6 +3420,7 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
     padding-bottom: 1.5em;
   }
 
+  .hero-arch-rings .arch-ring,
   .hero-portrait-wrap,
   .hero-portrait-hitbox,
   .hero-skills-stage,

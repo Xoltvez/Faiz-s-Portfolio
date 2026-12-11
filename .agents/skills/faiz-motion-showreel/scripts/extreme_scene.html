@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faiz Extreme Pro Showreel Renderer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0b0e;
+      font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0b0e;
+    }
+
+    /* Master Camera Rig (Shake, Punch-Zoom, Whip-Pan Blur) */
+    #camera-rig {
+      position: absolute;
+      inset: 0;
+      perspective: 1800px;
+      transform-style: preserve-3d;
+      will-change: transform, filter;
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    .scene-layer.active {
+      display: block;
+    }
+    /* Keep #layer-wall mounted (never display:none) so Chromium NEVER evicts its 18 tile GPU textures */
+    #layer-wall {
+      display: block !important;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform-style: flat !important;
+    }
+    #layer-wall.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Common Cinema Overlays */
+    .cinema-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 88;
+      background: radial-gradient(ellipse 84% 80% at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.42) 100%);
+    }
+
+    /* Subtle Anamorphic Cinema Bars (Dynamic Open/Close) */
+    .letterbox-top, .letterbox-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: #060709;
+      z-index: 95;
+      pointer-events: none;
+    }
+    .letterbox-top { top: 0; transform-origin: top; }
+    .letterbox-bot { bottom: 0; transform-origin: bottom; }
+
+    /* Beat Flash & Chromatic Aberration Glitch Overlay */
+    #impact-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 92;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.95) 0%, rgba(14,116,144,0.45) 55%, transparent 100%);
+      mix-blend-mode: screen;
+    }
+    #rgb-red, #rgb-cyan {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 91;
+      opacity: 0;
+      mix-blend-mode: screen;
+    }
+    #rgb-red { background: linear-gradient(90deg, rgba(255,35,80,0.38) 0%, transparent 22%, transparent 78%, rgba(255,35,80,0.38) 100%); }
+    #rgb-cyan { background: linear-gradient(90deg, rgba(0,235,255,0.38) 0%, transparent 22%, transparent 78%, rgba(0,235,255,0.38) 100%); }
+
+    /* Persistent Minimal Timecode HUD */
+    .pro-hud {
+      position: absolute;
+      left: 68px;
+      right: 68px;
+      z-index: 96;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      mix-blend-mode: difference;
+    }
+    .pro-hud.top { top: 18px; }
+    .pro-hud.bot { bottom: 18px; }
+    .rec-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      margin-right: 10px;
+      box-shadow: 0 0 12px #0ea5e9;
+    }
+
+    /* =========================================================================
+       ACT 1A: STROBE COLD OPEN
+       ========================================================================= */
+    .strobe-bg {
+      position: absolute;
+      inset: -60px;
+      background-size: cover;
+      background-position: center;
+      filter: contrast(1.18) saturate(1.15);
+    }
+    .strobe-tint {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 18, 0.56);
+    }
+    .strobe-word {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 230px;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 24px 80px rgba(0,0,0,0.65);
+    }
+    .strobe-stroke {
+      -webkit-text-stroke: 3px rgba(255,255,255,0.92);
+      color: transparent;
+    }
+
+    /* =========================================================================
+       ACT 1B: EXPLOSIVE 3D TITLE
+       ========================================================================= */
+    .title-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 72% at 50% 48%, #10202b 0%, #0a1017 58%, #05070a 100%);
+    }
+    .title-grid {
+      position: absolute;
+      inset: -200px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 90px 90px;
+      transform: perspective(900px) rotateX(62deg) translateY(140px);
+      mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 65% 65% at 50% 50%, black 20%, transparent 80%);
+    }
+    .shock-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-title-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-kicker {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-main-word {
+      font-size: 162px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+      color: #ffffff;
+    }
+    .hero-sub-word {
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.72);
+      margin-top: 16px;
+    }
+
+    /* =========================================================================
+       ACT 2: PROJECT STAGE ENGINE (HIGH-ENERGY 3D KINETIC SHOWCASE)
+       ========================================================================= */
+    .proj-bg { position: absolute; inset: 0; }
+    .proj-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+    }
+    .proj-kinetic-bg {
+      position: absolute;
+      left: -120px;
+      right: -120px;
+      top: 50%;
+      font-size: 260px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      line-height: 0.9;
+      user-select: none;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+    .proj-grid {
+      position: absolute;
+      inset: 0;
+      background-size: 72px 72px;
+    }
+
+    /* Left Bold Kinetic Info Overlay */
+    .proj-meta {
+      position: absolute;
+      left: 84px;
+      top: 50%;
+      z-index: 40;
+      max-width: 530px;
+    }
+    .proj-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .proj-title {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    }
+    .proj-role {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 16px;
+      line-height: 1.4;
+      opacity: 0.85;
+    }
+
+    /* 3D Showcase Frame */
+    .fx-card {
+      position: absolute;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow:
+        0 55px 130px rgba(0, 0, 0, 0.42),
+        0 14px 36px rgba(0, 0, 0, 0.22);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .fx-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fx-sheen {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(112deg, transparent 40%, rgba(255,255,255,0.42) 50%, transparent 60%);
+      pointer-events: none;
+    }
+    .fx-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #ffffff, #38bdf8, transparent);
+      box-shadow: 0 0 36px 8px rgba(56, 189, 248, 0.7);
+      pointer-events: none;
+    }
+
+    /* Sleek iPhone 15 Pro 3D Frame */
+    .fx-phone {
+      position: absolute;
+      width: 340px;
+      height: 726px;
+      border-radius: 52px;
+      padding: 13px;
+      background: linear-gradient(145deg, #2b2e35, #101114);
+      box-shadow:
+        0 60px 120px rgba(0, 0, 0, 0.48),
+        0 0 0 1.5px rgba(255, 255, 255, 0.22) inset;
+      will-change: transform, opacity;
+    }
+    .fx-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .fx-phone-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 24px;
+      border-radius: 99px;
+      background: #090a0c;
+      z-index: 6;
+    }
+    .fx-phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Figma Bounding Overlay */
+    .fx-figma-box {
+      position: absolute;
+      border: 3px solid #0ea5e9;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .fx-figma-handle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border: 3px solid #0ea5e9;
+    }
+    .fx-figma-pill {
+      position: absolute;
+      bottom: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0ea5e9;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Shutter Blades (Jeruji) */
+    .fx-shutters {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .fx-shutter-bar {
+      flex: 1;
+      height: 100%;
+      transform-origin: top;
+    }
+
+    /* =========================================================================
+       ACT 3: CLIMAX — 3D CINEMA WALL OF ALL 12 PROJECTS
+       ========================================================================= */
+    .wall-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, #102430 0%, #091017 58%, #05070a 100%);
+    }
+    .wall-perspective-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      perspective: 1800px;
+      overflow: hidden;
+    }
+    .wall-3d-plane {
+      position: absolute;
+      left: -340px;
+      right: -340px;
+      top: -180px;
+      bottom: -180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 34px;
+      will-change: transform;
+    }
+    .wall-row {
+      display: flex;
+      gap: 34px;
+      will-change: transform;
+    }
+    .wall-tile {
+      width: 470px;
+      height: 330px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      background: #141820;
+    }
+    .wall-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wall-center-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      text-align: center;
+      pointer-events: none;
+    }
+    .wall-center-badge h2 {
+      font-size: 136px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+      text-shadow: 0 18px 65px rgba(0, 0, 0, 0.85), 0 0 40px rgba(14, 116, 144, 0.6);
+    }
+    .wall-center-badge p {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: #38bdf8;
+      text-transform: uppercase;
+      background: rgba(6, 10, 16, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 12px 30px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      margin-top: 12px;
+    }
+
+    /* =========================================================================
+       ACT 4: FINALE OUTRO
+       ========================================================================= */
+    .outro-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 78% 70% at 50% 46%, #18232c 0%, #0f1216 62%, #08090c 100%);
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="camera-rig">
+      <!-- Layer 0: Strobe Cold Open -->
+      <div class="scene-layer" id="layer-strobe">
+        <div class="strobe-bg" id="strobe-bg"></div>
+        <div class="strobe-tint"></div>
+        <div class="strobe-word" id="strobe-word">DESIGN</div>
+      </div>
+
+      <!-- Layer 1: Explosive 3D Title -->
+      <div class="scene-layer" id="layer-title">
+        <div class="title-bg"></div>
+        <div class="title-grid" id="title-grid"></div>
+        <div class="shock-ring" id="shock-1" style="width:320px;height:320px;"></div>
+        <div class="shock-ring" id="shock-2" style="width:520px;height:520px;"></div>
+        <div class="hero-title-center" id="hero-title-center">
+          <div class="hero-kicker" id="ht-kicker">CREATIVE DESIGNER &amp; DEVELOPER</div>
+          <div class="hero-main-word" id="ht-main">FAIZ AZ-ZAHRA</div>
+          <div class="hero-sub-word" id="ht-sub">PORTFOLIO 2026</div>
+        </div>
+      </div>
+
+      <!-- Layer 2: Dynamic Project Showcase Stage (Swaps cleanly per beat segment) -->
+      <div class="scene-layer" id="layer-project"></div>
+
+      <!-- Layer 3: Climax 3D Wall of All 12 Projects -->
+      <div class="scene-layer" id="layer-wall" style="transform-style: flat;">
+        <div class="wall-bg"></div>
+        <div class="wall-perspective-wrap">
+          <div class="wall-3d-plane" id="wall-plane"></div>
+        </div>
+        <div class="wall-center-badge" id="wall-badge">
+          <h2>12 PROJECTS</h2>
+          <p>DESIGN &bull; ENGINEERING &bull; MOTION</p>
+        </div>
+      </div>
+
+      <!-- Layer 4: Finale Outro -->
+      <div class="scene-layer" id="layer-outro">
+        <div class="outro-bg"></div>
+        <div class="shock-ring" id="outro-ring" style="width:760px;height:760px;border-color:rgba(14,116,144,0.35);"></div>
+        <div class="hero-title-center" id="outro-center">
+          <div class="hero-kicker" style="color:#38bdf8;">READY TO COLLABORATE</div>
+          <div class="hero-main-word" style="font-size:138px;">LET'S WORK</div>
+          <div class="hero-main-word" style="font-size:138px;color:#38bdf8;">TOGETHER.</div>
+          <div style="margin-top:30px;font-size:24px;font-weight:600;letter-spacing:0.14em;color:rgba(255,255,255,0.72);">
+            FAIZAZZAHRA88@GMAIL.COM &nbsp;&bull;&nbsp; GITHUB.COM/XOLTVEZ
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinema FX Layers (Clean Full-Bleed 16:9) -->
+    <div id="rgb-red"></div>
+    <div id="rgb-cyan"></div>
+    <div id="impact-flash"></div>
+    <div class="cinema-vignette"></div>
+    <div class="cinema-grain"></div>
+    <div id="outro-black-fade" style="position:absolute;inset:0;background:#000000;opacity:0;pointer-events:none;z-index:98;"></div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const inv = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+    const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    const easeInExpo = (t) => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10));
+    const easeOutBack = (t) => { const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+    const easeInOutQuint = (t) => (t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2);
+
+    // 128 BPM Beat Constants (1 beat = 0.46875s, 1 bar = 1.875s)
+    const BEAT = 60 / 128; // 0.46875s
+    const TOTAL_DURATION = 41.25; // 88 beats = 22 bars exact!
+
+    const ALL_IMAGES = [
+      "/macabae/macabae.png",
+      "/hematcuy/hematcuy1.png",
+      "/taksibarang/taksibarang.png",
+      "/thriftspace/thriftspace.png",
+      "/akurapartyplanner/akurapartyplanner.png",
+      "/nextdesign/nextdesign.png",
+      "/jerujiinspirasi/jerujiinspirasi.png",
+      "/humic/humic.png",
+      "/blindpix/blindpix.png",
+      "/reesen/reesen.png",
+      "/makaronilestari/makaronilestari.png",
+      "/wedoraerawaluyo/wedoraerawaluyo.png",
+      "/macabae/macabae1.png",
+      "/hematcuy/hematcuy2.png",
+      "/taksibarang/taksibarang1.png",
+      "/taksibarang/taksibarang2.png",
+      "/taksibarang/taksibarang3.png",
+      "/thriftspace/Onboarding.png",
+      "/thriftspace/Detail Produk.png",
+      "/thriftspace/Payment.png",
+    ];
+
+    // Unified Brand Theme for ALL 12 Projects (Faiz Studio Obsidian + #0E7490 Cyan-Teal)
+    const UNIFIED_THEME = {
+      dark: true,
+      accent: "#38BDF8",
+      accent2: "#0E7490",
+      bg: "radial-gradient(ellipse 80% 70% at 62% 45%, #112430 0%, #0a141c 58%, #060a0f 100%)",
+    };
+
+    // Exact Beat-Synced Project Segments (Every cut lands on an exact 128 BPM beat!)
+    const SEGMENTS = [
+      {
+        id: "macabae", num: "01", title: "MACABAE", role: "UI/UX & Backend Dev • Digital Library",
+        start: 4.6875, end: 7.500, mode: "dual-snap", ...UNIFIED_THEME,
+        images: ["/macabae/macabae.png", "/macabae/macabae1.png"],
+        kinetic: "MACABAE LIBRARY",
+      },
+      {
+        id: "hematcuy", num: "02", title: "HEMATCUY", role: "Fullstack Laravel • Personal Finance",
+        start: 7.500, end: 10.3125, mode: "dual-scan", ...UNIFIED_THEME,
+        images: ["/hematcuy/hematcuy1.png", "/hematcuy/hematcuy2.png"],
+        kinetic: "FINTECH DASHBOARD",
+      },
+      {
+        id: "taksi", num: "03", title: "TAKSI BARANG", role: "UI/UX & QA • Cargo Logistics App",
+        start: 10.3125, end: 13.59375, mode: "phones-slam", ...UNIFIED_THEME,
+        phones: ["/taksibarang/taksibarang1.png", "/taksibarang/taksibarang2.png", "/taksibarang/taksibarang3.png"],
+        kinetic: "TAKSI BARANG LOGISTICS",
+      },
+      {
+        id: "thrift", num: "04", title: "THRIFT SPACE", role: "UI/UX Designer • Fashion Marketplace",
+        start: 13.59375, end: 16.875, mode: "phones-orbit", ...UNIFIED_THEME,
+        phones: ["/thriftspace/Onboarding.png", "/thriftspace/Detail Produk.png", "/thriftspace/Payment.png"],
+        kinetic: "THRIFT SPACE FASHION",
+      },
+      {
+        id: "akura", num: "05", title: "AKURA PARTY PLANNER", role: "Graphic Designer • Visual Identity",
+        start: 16.875, end: 19.21875, mode: "single-whip-r", ...UNIFIED_THEME,
+        images: ["/akurapartyplanner/akurapartyplanner.png"],
+        kinetic: "AKURA EVENTS",
+      },
+      {
+        id: "nextdesign", num: "06", title: "NEXT DESIGN", role: "Graphic Designer • Figma Systems",
+        start: 19.21875, end: 21.5625, mode: "figma-snap", ...UNIFIED_THEME,
+        images: ["/nextdesign/nextdesign.png"],
+        kinetic: "FIGMA COMPONENTS",
+      },
+      {
+        id: "jeruji", num: "07", title: "JERUJI INSPIRASI", role: "Graphic Designer • PR Campaign UNSOED",
+        start: 21.5625, end: 23.90625, mode: "shutter-slice", ...UNIFIED_THEME,
+        images: ["/jerujiinspirasi/jerujiinspirasi.png"],
+        kinetic: "JERUJI CAMPAIGN",
+      },
+      {
+        id: "humic", num: "08", title: "HUMIC ENGINEERING", role: "Multimedia Designer • Internship",
+        start: 23.90625, end: 26.250, mode: "single-whip-l", ...UNIFIED_THEME,
+        images: ["/humic/humic.png"],
+        kinetic: "HUMIC MULTIMEDIA",
+      },
+      {
+        id: "blindpix", num: "09", title: "BLINDPIX", role: "Backend Developer • Color Vision App",
+        start: 26.250, end: 28.59375, mode: "prism-pulse", ...UNIFIED_THEME,
+        images: ["/blindpix/blindpix.png"],
+        kinetic: "BLINDPIX VISION",
+      },
+      {
+        id: "reesen", num: "10", title: "REESEN", role: "UI/UX Designer • Travel Booking App",
+        start: 28.59375, end: 30.9375, mode: "aero-bank", ...UNIFIED_THEME,
+        images: ["/reesen/reesen.png"],
+        kinetic: "REESEN TRAVEL",
+      },
+      {
+        id: "makaroni", num: "11", title: "MAKARONI KEJU LESTARI", role: "Web Developer • UMKM Culinary Store",
+        start: 30.9375, end: 33.28125, mode: "single-whip-r", ...UNIFIED_THEME,
+        images: ["/makaronilestari/makaronilestari.png"],
+        kinetic: "MAKARONI LESTARI",
+      },
+      {
+        id: "wedora", num: "12", title: "WEDORA ERA WALUYO", role: "Web Developer • Wedding Platform",
+        start: 33.28125, end: 35.625, mode: "luxury-slow", ...UNIFIED_THEME,
+        images: ["/wedoraerawaluyo/wedoraerawaluyo.png"],
+        kinetic: "WEDORA MANAGEMENT",
+      },
+    ];
+
+    // Cut Timestamps for Automatic Impact Flash, Micro-Shake & RGB Chromatic Split
+    const CUT_TIMES = [
+      0.0, 0.234375, 0.46875, 0.703125, 0.9375, 1.171875, 1.40625, 1.640625,
+      1.875,
+      ...SEGMENTS.map((s) => s.start),
+      35.625, 38.4375,
+    ];
+
+    const STROBE_SHOTS = [
+      { img: "/hematcuy/hematcuy1.png", word: "DESIGN", stroke: false },
+      { img: "/taksibarang/taksibarang.png", word: "SYSTEMS", stroke: true },
+      { img: "/thriftspace/thriftspace.png", word: "CODE", stroke: false },
+      { img: "/macabae/macabae.png", word: "INTERACTION", stroke: true },
+      { img: "/wedoraerawaluyo/wedoraerawaluyo.png", word: "MOTION", stroke: false },
+      { img: "/reesen/reesen.png", word: "EXPERIENCE", stroke: true },
+      { img: "/makaronilestari/makaronilestari.png", word: "CRAFT", stroke: false },
+      { img: "/nextdesign/nextdesign.png", word: "2026", stroke: true },
+    ];
+
+    const camRig = document.getElementById("camera-rig");
+    const impactFlash = document.getElementById("impact-flash");
+    const rgbRed = document.getElementById("rgb-red");
+    const rgbCyan = document.getElementById("rgb-cyan");
+    const outroBlackFade = document.getElementById("outro-black-fade");
+    const hudScene = document.getElementById("hud-scene") || { textContent: "" };
+    const hudTc = document.getElementById("hud-tc") || { textContent: "" };
+    const lbTop = document.getElementById("lb-top");
+    const lbBot = document.getElementById("lb-bot");
+
+    const layers = {
+      strobe: document.getElementById("layer-strobe"),
+      title: document.getElementById("layer-title"),
+      project: document.getElementById("layer-project"),
+      wall: document.getElementById("layer-wall"),
+      outro: document.getElementById("layer-outro"),
+    };
+
+    let mountedSegmentId = null;
+    let segEls = {};
+
+    function activateLayer(name) {
+      Object.entries(layers).forEach(([k, el]) => {
+        el.classList.toggle("active", k === name);
+      });
+    }
+
+    const WALL_ROWS = [
+      [0, 1, 2, 3, 4, 5],
+      [6, 7, 8, 9, 10, 11],
+      [3, 0, 11, 1, 5, 2],
+    ];
+
+    function mountWallSkeleton() {
+      const plane = document.getElementById("wall-plane");
+      if (!plane || plane.querySelector(".wall-row")) return;
+      plane.innerHTML = WALL_ROWS.map(
+        (row, rIdx) => `
+        <div class="wall-row" id="wall-row-${rIdx}">
+          ${row.map((idx) => `<div class="wall-tile"><img data-idx="${idx}" src="${ALL_IMAGES[idx]}" alt="" /></div>`).join("")}
+        </div>`
+      ).join("");
+    }
+    // Mount synchronously on script parse so #wall-row-0..2 ALWAYS exist!
+    mountWallSkeleton();
+
+    async function buildWallOfWork() {
+      mountWallSkeleton();
+      const plane = document.getElementById("wall-plane");
+
+      // Pre-downscale the 12 project images into crisp 520x366 JPEG data URLs (~12MB total VRAM instead of 140MB!)
+      // Guarantees 100% deterministic, instant GPU painting with ZERO Chromium texture eviction!
+      const thumbCache = new Map();
+      const uniqueIds = [...new Set(WALL_ROWS.flat())];
+      await Promise.all(
+        uniqueIds.map(
+          (idx) =>
+            new Promise((res) => {
+              const img = new Image();
+              img.crossOrigin = "anonymous";
+              img.onload = () => {
+                try {
+                  const c = document.createElement("canvas");
+                  c.width = 520;
+                  c.height = 366;
+                  const ctx = c.getContext("2d");
+                  const scale = Math.max(520 / img.naturalWidth, 366 / img.naturalHeight);
+                  const dw = img.naturalWidth * scale;
+                  const dh = img.naturalHeight * scale;
+                  ctx.drawImage(img, (520 - dw) / 2, (366 - dh) / 2, dw, dh);
+                  thumbCache.set(idx, c.toDataURL("image/jpeg", 0.9));
+                } catch {
+                  thumbCache.set(idx, ALL_IMAGES[idx]);
+                }
+                res();
+              };
+              img.onerror = () => {
+                thumbCache.set(idx, ALL_IMAGES[idx]);
+                res();
+              };
+              img.src = ALL_IMAGES[idx];
+            })
+        )
+      );
+
+      const domWallImgs = Array.from(plane.querySelectorAll("img"));
+      domWallImgs.forEach((img) => {
+        const idx = Number(img.dataset.idx);
+        const dataUrl = thumbCache.get(idx);
+        if (dataUrl) img.src = dataUrl;
+      });
+
+      await Promise.all(
+        domWallImgs.map((img) =>
+          img.complete
+            ? img.decode().catch(() => {})
+            : new Promise((res) => {
+                img.onload = () => img.decode().catch(() => {}).finally(res);
+                img.onerror = res;
+              })
+        )
+      );
+      return domWallImgs.filter((i) => i.complete && i.naturalWidth > 0).length;
+    }
+
+    function mountProjectSegment(seg) {
+      if (mountedSegmentId === seg.id) return;
+      mountedSegmentId = seg.id;
+      const fg = seg.dark ? "#FFFFFF" : "#14161A";
+      const gridCol = seg.dark ? "rgba(255,255,255,0.04)" : "rgba(20,22,26,0.045)";
+      const kinCol = seg.dark ? "rgba(255,255,255,0.045)" : "rgba(20,22,26,0.05)";
+      const pillBg = seg.dark ? `${seg.accent}28` : `${seg.accent}18`;
+
+      let stageHTML = "";
+      if (seg.mode === "dual-snap" || seg.mode === "dual-scan") {
+        stageHTML = `
+          <div class="fx-card" id="fx-c1" style="width:1140px;height:760px;right:76px;top:160px;background:#111;">
+            <img id="fx-i1" src="${seg.images[0]}" alt="" />
+            <div class="fx-sheen" id="fx-sh1"></div>
+          </div>
+          <div class="fx-card" id="fx-c2" style="width:1150px;height:${seg.mode === "dual-scan" ? 660 : 760}px;right:72px;top:${seg.mode === "dual-scan" ? 210 : 160}px;background:#0e131b;">
+            <img id="fx-i2" src="${seg.images[1]}" alt="" style="object-fit:${seg.mode === "dual-scan" ? "contain" : "cover"};" />
+            ${seg.mode === "dual-scan" ? `<div class="fx-scanline" id="fx-scan"></div>` : `<div class="fx-sheen" id="fx-sh2"></div>`}
+          </div>
+        `;
+      } else if (seg.mode === "phones-slam" || seg.mode === "phones-orbit") {
+        stageHTML = `
+          <div class="fx-phone" id="fx-p0" style="right:690px;top:175px;">
+            <div class="fx-phone-screen"><div class="fx-phone-island"></div><img src="${seg.phones[0]}" alt="" /></div>
+          </div>
+          <div class="fx-phone" id="fx-p2" style="right:80px;top:175px;">
+            <div class="fx-phone-screen"><div class="fx-phone-island"></div><img src="${seg.phones[2]}" alt="" /></div>
+          </div>
+          <div class="fx-phone" id="fx-p1" style="right:385px;top:155px;z-index:25;">
+            <div class="fx-phone-screen"><div class="fx-phone-island"></div><img src="${seg.phones[1]}" alt="" /></div>
+          </div>
+        `;
+      } else {
+        stageHTML = `
+          <div class="fx-card" id="fx-single" style="width:1140px;height:760px;right:76px;top:160px;background:#14161a;">
+            <img id="fx-single-img" src="${seg.images[0]}" alt="" />
+            <div class="fx-sheen" id="fx-sh1"></div>
+          </div>
+          ${seg.mode === "figma-snap" ? `
+            <div class="fx-figma-box" id="fx-fbox" style="width:1156px;height:776px;right:68px;top:152px;">
+              <div class="fx-figma-handle" style="top:-7px;left:-7px;"></div>
+              <div class="fx-figma-handle" style="top:-7px;right:-7px;"></div>
+              <div class="fx-figma-handle" style="bottom:-7px;left:-7px;"></div>
+              <div class="fx-figma-handle" style="bottom:-7px;right:-7px;"></div>
+              <div class="fx-figma-pill">1600 &times; 1200 &bull; AUTO-LAYOUT</div>
+            </div>
+            <div id="fx-cursor" style="position:absolute;z-index:48;">
+              <svg width="28" height="32" viewBox="0 0 24 28" fill="none"><path d="M2 2L21 12L12.5 15L9 24L2 2Z" fill="#0ea5e9" stroke="#fff" stroke-width="2"/></svg>
+              <div style="margin-left:20px;margin-top:-6px;background:#0ea5e9;color:#fff;padding:5px 14px;border-radius:99px;font-size:15px;font-weight:800;">Faiz</div>
+            </div>` : ""}
+          ${seg.mode === "shutter-slice" ? `
+            <div class="fx-shutters">${Array.from({ length: 7 }, (_, i) => `<div class="fx-shutter-bar" id="fx-bar-${i}" style="background:${i % 2 === 0 ? "#0E7490" : "#0b141c"};"></div>`).join("")}</div>` : ""}
+          ${seg.mode === "aero-bank" ? `
+            <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;z-index:8;pointer-events:none;" fill="none">
+              <path id="fx-flight" d="M-80 860 C 420 580, 760 150, 1340 270 S 1760 420, 2000 120" stroke="#38bdf8" stroke-width="4" stroke-opacity="0.65"/>
+              <circle id="fx-fdot" cx="0" cy="0" r="10" fill="#ffffff"/>
+            </svg>` : ""}
+        `;
+      }
+
+      layers.project.innerHTML = `
+        <div class="proj-bg" style="background:${seg.bg};"></div>
+        <div class="proj-orb" id="p-orb1" style="width:820px;height:820px;top:-180px;right:-100px;background:${seg.accent};opacity:${seg.dark ? 0.34 : 0.2};"></div>
+        <div class="proj-orb" id="p-orb2" style="width:740px;height:740px;bottom:-220px;left:-140px;background:${seg.accent2};opacity:${seg.dark ? 0.24 : 0.16};"></div>
+        <div class="proj-grid" style="background-image:linear-gradient(to right,${gridCol} 1px,transparent 1px),linear-gradient(to bottom,${gridCol} 1px,transparent 1px);"></div>
+        <div class="proj-kinetic-bg" id="p-kin" style="color:${kinCol};">${seg.kinetic} &bull; ${seg.kinetic}</div>
+        ${stageHTML}
+        <div class="proj-meta" id="p-meta" style="color:${fg};">
+          <div class="proj-num-pill" style="background:${pillBg};color:${seg.accent};border:1px solid ${seg.accent}55;">
+            <span>PROJECT ${seg.num}</span>
+            <span>&bull;</span>
+            <span>${seg.id.toUpperCase()}</span>
+          </div>
+          <div class="proj-title" style="font-size:${seg.title.length > 15 ? 58 : 74}px;">${seg.title}</div>
+          <div class="proj-role" style="color:${seg.dark ? "rgba(255,255,255,0.75)" : "rgba(20,22,26,0.7)"};">${seg.role}</div>
+        </div>
+      `;
+
+      segEls = {
+        orb1: document.getElementById("p-orb1"),
+        orb2: document.getElementById("p-orb2"),
+        kin: document.getElementById("p-kin"),
+        meta: document.getElementById("p-meta"),
+        c1: document.getElementById("fx-c1"),
+        c2: document.getElementById("fx-c2"),
+        i1: document.getElementById("fx-i1"),
+        i2: document.getElementById("fx-i2"),
+        sh1: document.getElementById("fx-sh1"),
+        sh2: document.getElementById("fx-sh2"),
+        scan: document.getElementById("fx-scan"),
+        p0: document.getElementById("fx-p0"),
+        p1: document.getElementById("fx-p1"),
+        p2: document.getElementById("fx-p2"),
+        single: document.getElementById("fx-single"),
+        singleImg: document.getElementById("fx-single-img"),
+        fbox: document.getElementById("fx-fbox"),
+        cursor: document.getElementById("fx-cursor"),
+        prism: document.getElementById("fx-prism"),
+        flight: document.getElementById("fx-flight"),
+        fdot: document.getElementById("fx-fdot"),
+        bars: Array.from({ length: 7 }, (_, i) => document.getElementById(`fx-bar-${i}`)).filter(Boolean),
+      };
+    }
+
+    window.preloadAllAssets = async function () {
+      const wallLoaded = await buildWallOfWork();
+      await Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        ...ALL_IMAGES.map(
+          (src) =>
+            new Promise((res) => {
+              const img = new Image();
+              img.onload = () => img.decode().catch(() => {}).finally(res);
+              img.onerror = res;
+              img.src = src;
+            })
+        ),
+      ]);
+      return { ok: true, wallLoaded };
+    };
+
+    function formatTimecode(t) {
+      const totalFrames = Math.floor(t * 30);
+      const ff = totalFrames % 30;
+      const ss = Math.floor(totalFrames / 30) % 60;
+      const mm = Math.floor(totalFrames / 1800);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `00:${pad(mm)}:${pad(ss)}:${pad(ff)}`;
+    }
+
+    window.renderFrame = function (t) {
+      hudTc.textContent = formatTimecode(t);
+
+      // Compute nearest beat/cut impact energy for Pro Editor camera recoil, flash & RGB split!
+      let cutEnergy = 0;
+      let whipEnergy = 0;
+      for (let i = 0; i < CUT_TIMES.length; i++) {
+        const dt = t - CUT_TIMES[i];
+        if (dt >= 0 && dt < 0.24) {
+          cutEnergy = Math.max(cutEnergy, Math.pow(1 - dt / 0.24, 2.4));
+        }
+        // Pre-cut whip acceleration (-0.12s -> +0.14s)
+        const adt = Math.abs(dt);
+        if (adt < 0.13 && CUT_TIMES[i] >= 4.5) {
+          whipEnergy = Math.max(whipEnergy, Math.pow(1 - adt / 0.13, 2.0));
+        }
+      }
+
+      // 128 BPM Subtle Pulse on every quarter note
+      const beatFrac = (t % BEAT) / BEAT;
+      const beatHit = Math.pow(1 - beatFrac, 3.5);
+
+      // Camera Rig Impact Punch + Micro Shake (GPU-compositor-safe, zero stall!)
+      const shakeX = Math.sin(t * 145) * cutEnergy * 11;
+      const shakeY = Math.cos(t * 173) * cutEnergy * 8;
+      const punchScale = 1 + cutEnergy * 0.055 + whipEnergy * 0.04 + beatHit * 0.008;
+      camRig.style.transform = `translate3d(${shakeX.toFixed(1)}px, ${shakeY.toFixed(1)}px, 0) scale(${punchScale.toFixed(4)})`;
+      camRig.style.filter = "none";
+
+      // RGB Split Chromatic Aberration Flash on Impacts
+      const rgbAmt = clamp(cutEnergy * 0.95 + whipEnergy * 0.7, 0, 1);
+      rgbRed.style.opacity = (rgbAmt * 0.55).toFixed(3);
+      rgbCyan.style.opacity = (rgbAmt * 0.55).toFixed(3);
+      rgbRed.style.transform = `translate3d(${(-rgbAmt * 18).toFixed(1)}px, 0, 0)`;
+      rgbCyan.style.transform = `translate3d(${(rgbAmt * 18).toFixed(1)}px, 0, 0)`;
+      impactFlash.style.opacity = (cutEnergy * 0.32).toFixed(3);
+
+      // Optional cinema bars animation (removed for full-bleed 16:9)
+      if (lbTop && lbBot) {
+        const lbScale = t < 0.35 ? easeOutExpo(inv(0, 0.35, t)) : 1;
+        lbTop.style.transform = `scaleY(${lbScale.toFixed(3)})`;
+        lbBot.style.transform = `scaleY(${lbScale.toFixed(3)})`;
+      }
+
+      // Clean cinema fade-to-black veil during the final 1.05s of the outro
+      if (outroBlackFade) {
+        const blackP = easeInOutQuint(inv(TOTAL_DURATION - 1.05, TOTAL_DURATION - 0.12, t));
+        outroBlackFade.style.opacity = blackP.toFixed(3);
+      }
+
+      // =========================================================================
+      // ACT 1A: STROBE COLD OPEN (0.000s -> 1.875s)
+      // =========================================================================
+      if (t < 1.875) {
+        activateLayer("strobe");
+        hudScene.textContent = "00 // COLD OPEN";
+        const idx = Math.min(STROBE_SHOTS.length - 1, Math.floor(t / (BEAT / 2)));
+        const localT = (t % (BEAT / 2)) / (BEAT / 2);
+        const shot = STROBE_SHOTS[idx];
+        const bgEl = document.getElementById("strobe-bg");
+        const wordEl = document.getElementById("strobe-word");
+        bgEl.style.backgroundImage = `url('${shot.img}')`;
+        bgEl.style.transform = `scale(${lerp(1.28, 1.06, easeOutExpo(localT)).toFixed(3)}) rotate(${(idx % 2 === 0 ? -1 : 1) * lerp(3, 0.5, localT)}deg)`;
+        wordEl.textContent = shot.word;
+        wordEl.className = shot.stroke ? "strobe-word strobe-stroke" : "strobe-word";
+        wordEl.style.transform = `scale(${lerp(1.38, 0.96, easeOutExpo(localT)).toFixed(3)})`;
+        return;
+      }
+
+      // =========================================================================
+      // ACT 1B: EXPLOSIVE 3D TITLE (1.875s -> 4.6875s)
+      // =========================================================================
+      if (t < 4.6875) {
+        activateLayer("title");
+        hudScene.textContent = "00 // FAIZ AZ-ZAHRA";
+        const lt = t - 1.875;
+        const dur = 2.8125;
+        const inP = easeOutExpo(inv(0, 0.72, lt));
+        const diveOut = easeInExpo(inv(dur - 0.52, dur, lt));
+
+        const s1 = document.getElementById("shock-1");
+        const s2 = document.getElementById("shock-2");
+        const ringP1 = easeOutExpo(inv(0, 1.4, lt));
+        const ringP2 = easeOutExpo(inv(0.16, 1.7, lt));
+        s1.style.transform = `translate(-50%,-50%) scale(${lerp(0.2, 4.4, ringP1).toFixed(3)})`;
+        s1.style.opacity = ((1 - ringP1) * 0.85).toFixed(3);
+        s2.style.transform = `translate(-50%,-50%) scale(${lerp(0.2, 3.8, ringP2).toFixed(3)})`;
+        s2.style.opacity = ((1 - ringP2) * 0.6).toFixed(3);
+
+        document.getElementById("title-grid").style.backgroundPosition = `0 ${(lt * 120).toFixed(1)}px`;
+
+        const center = document.getElementById("hero-title-center");
+        const sc = lerp(1.9, 1.0, inP) + diveOut * 2.8;
+        center.style.transform = `scale(${sc.toFixed(3)}) translateZ(${(diveOut * 500).toFixed(1)}px)`;
+        center.style.opacity = ((inP) * (1 - diveOut)).toFixed(3);
+        return;
+      }
+
+      // =========================================================================
+      // ACT 2: ALL 12 PROJECTS (4.6875s -> 35.625s)
+      // =========================================================================
+      if (t < 35.625) {
+        activateLayer("project");
+        const seg = SEGMENTS.find((s) => t >= s.start && t < s.end) || SEGMENTS[SEGMENTS.length - 1];
+        mountProjectSegment(seg);
+        hudScene.textContent = `${seg.num} // ${seg.title}`;
+
+        const lt = t - seg.start;
+        const dur = seg.end - seg.start;
+        const p = clamp(lt / dur, 0, 1);
+        const enter = easeOutExpo(inv(0, 0.58, lt));
+        const exit = easeInExpo(inv(dur - 0.34, dur, lt));
+
+        // Background Kinetic Type & Orbs
+        segEls.kin.style.transform = `translate3d(${lerp(180, -480, p).toFixed(1)}px, -50%, 0) rotate(-3deg)`;
+        segEls.orb1.style.transform = `translate3d(${Math.sin(t * 1.4) * 50}px, ${Math.cos(t * 1.1) * 40}px, 0) scale(${1 + beatHit * 0.12})`;
+        segEls.orb2.style.transform = `translate3d(${Math.cos(t * 1.2) * 45}px, ${Math.sin(t * 1.5) * 35}px, 0)`;
+
+        // Bold Left Metadata Slam (Vertically Centered & Aligned with Showcase Mockup)
+        const metaIn = easeOutExpo(inv(0.08, 0.62, lt));
+        segEls.meta.style.transform = `translate3d(${(lerp(-90, 0, metaIn) - exit * 120).toFixed(1)}px, -50%, 0)`;
+        segEls.meta.style.opacity = (metaIn * (1 - exit)).toFixed(3);
+
+        // Mode-Specific Extreme Choreography!
+        if (seg.mode === "dual-snap" || seg.mode === "dual-scan") {
+          const mid = dur * 0.52;
+          const sw = easeInOutQuint(inv(mid - 0.22, mid + 0.26, lt));
+
+          // Card 1: Dramatic whip-in from right -> flies left-back on mid beat!
+          const c1X = lerp(640, 0, enter) - sw * 380;
+          const c1RotY = lerp(-42, -9, enter) - sw * 28 + Math.sin(lt * 1.8) * 2.2;
+          const c1Scale = lerp(0.75, 1.0, enter) * lerp(1, 0.82, sw);
+          segEls.c1.style.opacity = (enter * (1 - sw)).toFixed(3);
+          segEls.c1.style.transform = `translate3d(${c1X.toFixed(1)}px, ${lerp(90, 0, enter) - sw * 60}px, 0) rotateY(${c1RotY.toFixed(2)}deg) rotateX(${lerp(14, 3, enter)}deg) scale(${c1Scale.toFixed(3)})`;
+          segEls.i1.style.transform = `scale(${lerp(1.22, 1.03, inv(0, mid, lt)).toFixed(3)})`;
+          if (segEls.sh1) segEls.sh1.style.transform = `translateX(${lerp(-110, 140, inv(0.15, mid, lt))}%)`;
+
+          // Card 2: Explosive snap-in on mid beat -> speed-ramp exit
+          const c2X = lerp(420, 0, sw) - exit * 580;
+          const c2RotY = lerp(34, -6, sw) - exit * 35 + Math.cos(lt * 1.6) * 2.0;
+          segEls.c2.style.opacity = (sw * (1 - exit)).toFixed(3);
+          segEls.c2.style.transform = `translate3d(${c2X.toFixed(1)}px, ${lerp(70, 0, sw)}px, 0) rotateY(${c2RotY.toFixed(2)}deg) rotateX(${lerp(10, 2, sw)}deg) scale(${(lerp(0.84, 1.02, sw) + exit * 0.2).toFixed(3)})`;
+          segEls.i2.style.transform = `scale(${lerp(1.16, 1.0, inv(mid, dur, lt)).toFixed(3)})`;
+          if (segEls.scan) {
+            segEls.scan.style.top = `${(inv(mid, dur - 0.2, lt) * 100).toFixed(1)}%`;
+          }
+          if (segEls.sh2) segEls.sh2.style.transform = `translateX(${lerp(-110, 140, inv(mid, dur, lt))}%)`;
+        } else if (seg.mode === "phones-slam" || seg.mode === "phones-orbit") {
+          const isOrbit = seg.mode === "phones-orbit";
+          const e1 = easeOutBack(inv(0.0, 0.62, lt));
+          const e0 = easeOutExpo(inv(0.14, 0.78, lt));
+          const e2 = easeOutExpo(inv(0.24, 0.88, lt));
+          const macroPull = isOrbit ? easeInOutQuint(inv(0.5, dur - 0.4, lt)) : 0;
+          const zoomBase = isOrbit ? lerp(1.36, 0.96, macroPull) : 1.0;
+
+          segEls.p1.style.opacity = (clamp(e1) * (1 - exit)).toFixed(3);
+          segEls.p1.style.transform = `translate3d(${(isOrbit ? lerp(-80, 0, macroPull) : 0) - exit * 320}px, ${lerp(420, -10, clamp(e1)) + Math.sin(lt * 2.4) * 10}px, 60px) rotateY(${(isOrbit ? lerp(-24, 6, macroPull) : Math.sin(lt * 1.6) * 8).toFixed(1)}deg) scale(${(lerp(0.7, 1.04, clamp(e1)) * zoomBase).toFixed(3)})`;
+
+          segEls.p0.style.opacity = (clamp(e0) * (1 - exit)).toFixed(3);
+          segEls.p0.style.transform = `translate3d(${lerp(240, -18, e0) - exit * 460}px, ${lerp(360, 32, e0) + Math.sin(lt * 2.4 + 1.2) * 12}px, -40px) rotateY(${lerp(36, 16, e0)}deg) rotateZ(${lerp(-12, -5, e0)}deg) scale(${(lerp(0.65, 0.93, e0) * zoomBase).toFixed(3)})`;
+
+          segEls.p2.style.opacity = (clamp(e2) * (1 - exit)).toFixed(3);
+          segEls.p2.style.transform = `translate3d(${lerp(-240, 18, e2) - exit * 200}px, ${lerp(360, 32, e2) + Math.sin(lt * 2.4 + 2.4) * 12}px, -40px) rotateY(${lerp(-36, -16, e2)}deg) rotateZ(${lerp(12, 5, e2)}deg) scale(${(lerp(0.65, 0.93, e2) * zoomBase).toFixed(3)})`;
+        } else {
+          // Single High-Energy Showcase Modes (whip-r, whip-l, figma-snap, shutter-slice, prism-pulse, aero-bank, luxury-slow)
+          const fromDir = seg.mode === "single-whip-l" ? -1 : 1;
+          const tx = lerp(560 * fromDir, 0, enter) - exit * 580 * fromDir;
+          const rotY = lerp(-38 * fromDir, -7 * fromDir, enter) - exit * 32 * fromDir + Math.sin(lt * 1.7) * 3.0;
+          const rotZ = seg.mode === "aero-bank" ? lerp(-8, 2.5, p) : lerp(4 * fromDir, 0, enter);
+          const sc = seg.mode === "luxury-slow" ? lerp(1.16, 0.98, p) : lerp(0.8, 1.0, enter) + exit * 0.18;
+
+          segEls.single.style.opacity = (enter * (1 - exit)).toFixed(3);
+          segEls.single.style.transform = `translate3d(${tx.toFixed(1)}px, ${(lerp(60, 0, enter) + Math.sin(lt * 2.0) * 8).toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${lerp(12, 2, enter).toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          segEls.singleImg.style.transform = `scale(${lerp(1.24, 1.02, easeOutExpo(p)).toFixed(3)})`;
+          if (segEls.sh1) segEls.sh1.style.transform = `translateX(${lerp(-120, 150, p)}%)`;
+
+          if (seg.mode === "figma-snap" && segEls.fbox && segEls.cursor) {
+            const fp = easeOutBack(inv(0.18, 0.72, lt));
+            segEls.fbox.style.opacity = (clamp(fp) * (1 - exit)).toFixed(3);
+            segEls.fbox.style.transform = `scale(${lerp(1.14, 1.0, clamp(fp)).toFixed(3)})`;
+            const cp = easeInOutQuint(inv(0.15, dur - 0.35, lt));
+            segEls.cursor.style.opacity = (1 - exit).toFixed(3);
+            segEls.cursor.style.transform = `translate3d(${lerp(1780, 1140, cp).toFixed(1)}px, ${lerp(860, 290, cp).toFixed(1)}px, 0)`;
+          }
+          if (seg.mode === "shutter-slice" && segEls.bars.length) {
+            segEls.bars.forEach((b, idx) => {
+              const bp = easeOutExpo(inv(idx * 0.038, 0.42 + idx * 0.038, lt));
+              b.style.transform = `scaleY(${(1 - bp).toFixed(3)})`;
+            });
+          }
+          if (seg.mode === "prism-pulse" && segEls.prism) {
+            segEls.prism.style.transform = `scale(${(lerp(0.65, 1.18, p) + beatHit * 0.06).toFixed(3)})`;
+            segEls.prism.style.opacity = (enter * (1 - exit)).toFixed(3);
+          }
+          if (seg.mode === "aero-bank" && segEls.flight && segEls.fdot) {
+            const len = segEls.flight.getTotalLength();
+            const fp = easeOutExpo(inv(0.05, dur - 0.2, lt));
+            segEls.flight.style.strokeDasharray = `${len}`;
+            segEls.flight.style.strokeDashoffset = `${(len * (1 - fp)).toFixed(1)}`;
+            const pt = segEls.flight.getPointAtLength(len * fp);
+            segEls.fdot.setAttribute("cx", pt.x.toFixed(1));
+            segEls.fdot.setAttribute("cy", pt.y.toFixed(1));
+          }
+        }
+        return;
+      }
+
+      // =========================================================================
+      // ACT 3: CLIMAX — 3D CINEMA WALL OF ALL 12 PROJECTS (35.625s -> 38.4375s)
+      // =========================================================================
+      if (t < 38.4375) {
+        activateLayer("wall");
+        hudScene.textContent = "12 // ALL WORKS";
+        const lt = t - 35.625;
+        const dur = 2.8125;
+        const p = clamp(lt / dur, 0, 1);
+        const pull = easeOutExpo(inv(0, 1.35, lt));
+        const out = easeInExpo(inv(dur - 0.35, dur, lt));
+
+        const plane = document.getElementById("wall-plane");
+        plane.style.transform = `scale(${lerp(2.25, 0.92, pull) + out * 0.7}) rotateX(${lerp(24, 10, pull)}deg) rotateY(${lerp(-22, -10, pull) + p * 8}deg) rotateZ(${lerp(-8, -3, pull)}deg)`;
+        plane.style.opacity = (1 - out).toFixed(3);
+
+        document.getElementById("wall-row-0").style.transform = `translate3d(${lerp(80, -420, p).toFixed(1)}px, 0, 0)`;
+        document.getElementById("wall-row-1").style.transform = `translate3d(${lerp(-380, 120, p).toFixed(1)}px, 0, 0)`;
+        document.getElementById("wall-row-2").style.transform = `translate3d(${lerp(120, -360, p).toFixed(1)}px, 0, 0)`;
+
+        const badge = document.getElementById("wall-badge");
+        const bIn = easeOutBack(inv(0.32, 1.05, lt));
+        badge.style.opacity = (clamp(bIn) * (1 - out)).toFixed(3);
+        badge.style.transform = `scale(${lerp(0.75, 1.0, clamp(bIn)).toFixed(3)})`;
+        return;
+      }
+
+      // =========================================================================
+      // ACT 4: FINALE OUTRO (38.4375s -> 41.25s)
+      // =========================================================================
+      activateLayer("outro");
+      hudScene.textContent = "END // CONTACT";
+      const lt = t - 38.4375;
+      const dur = 2.8125;
+      const oIn = easeOutExpo(inv(0, 0.75, lt));
+      const fadeEnd = 1 - inv(dur - 0.45, dur, lt);
+      const oc = document.getElementById("outro-center");
+      oc.style.transform = `scale(${lerp(1.18, 1.0, oIn).toFixed(3)})`;
+      oc.style.opacity = (oIn * fadeEnd).toFixed(3);
+      const oring = document.getElementById("outro-ring");
+      oring.style.transform = `translate(-50%,-50%) scale(${lerp(0.7, 1.15, lt / dur).toFixed(3)})`;
+      oring.style.opacity = (oIn * fadeEnd * 0.7).toFixed(3);
+    };
+  </script>
+</body>
+</html>
