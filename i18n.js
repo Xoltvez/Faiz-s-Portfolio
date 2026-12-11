@@ -69,8 +69,8 @@ export const translations = {
       museum_open: "Inspect Project",
       museum_exhibit: "EXHIBIT",
       showreel_skip: "Skip to Work",
-      showreel_unmute: "Sound On",
-      showreel_mute: "Sound Off",
+      showreel_sound_on: "Sound On",
+      showreel_sound_off: "Sound Off",
     },
     project_detail: {
       role: "Role / Services",
@@ -162,8 +162,8 @@ export const translations = {
       museum_open: "Lihat Detail",
       museum_exhibit: "KARYA",
       showreel_skip: "Lewati ke Karya",
-      showreel_unmute: "Nyalakan Suara",
-      showreel_mute: "Matikan Suara",
+      showreel_sound_on: "Suara Aktif",
+      showreel_sound_off: "Suara Mati",
     },
     project_detail: {
       role: "Peran / Layanan",

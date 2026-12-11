@@ -512,6 +512,8 @@ function runWorkShowreelIntro(lenis) {
   }
 
   let hasExited = false;
+  let browserForcedMute = false;
+  const userPrefersMuted = localStorage.getItem("showreel_muted") === "1";
   if (lenis) lenis.stop();
   document.documentElement.classList.add("is-loading");
   document.body.classList.add("is-loading");
@@ -525,26 +527,57 @@ function runWorkShowreelIntro(lenis) {
     if (video.muted) {
       if (iconMuted) iconMuted.style.display = "block";
       if (iconUnmuted) iconUnmuted.style.display = "none";
-      if (muteLabel) muteLabel.textContent = dict.portfolio_page?.showreel_unmute || "Sound On";
+      if (muteLabel) muteLabel.textContent = dict.portfolio_page?.showreel_sound_off || "Sound Off";
     } else {
       if (iconMuted) iconMuted.style.display = "none";
       if (iconUnmuted) iconUnmuted.style.display = "block";
-      if (muteLabel) muteLabel.textContent = dict.portfolio_page?.showreel_mute || "Sound Off";
+      if (muteLabel) muteLabel.textContent = dict.portfolio_page?.showreel_sound_on || "Sound On";
     }
   };
 
+  const unlockAudioOnFirstGesture = (e) => {
+    if (hasExited || !browserForcedMute) return;
+    if (e.target && (muteBtn?.contains(e.target) || skipBtn?.contains(e.target))) return;
+    browserForcedMute = false;
+    video.muted = false;
+    video.volume = 0;
+    video.play().catch(() => {});
+    gsap.to(video, { volume: 0.85, duration: 0.4, ease: "power2.out" });
+    syncMuteUI();
+    cleanupGestureUnlock();
+  };
+
+  const cleanupGestureUnlock = () => {
+    window.removeEventListener("pointerdown", unlockAudioOnFirstGesture, true);
+    window.removeEventListener("keydown", unlockAudioOnFirstGesture, true);
+  };
+
   const startPlayback = async () => {
-    try {
-      video.currentTime = 0;
-      video.muted = false;
-      video.volume = 0.85;
-      await video.play();
-    } catch {
-      // Browser autoplay policy fallback -> guaranteed instant muted playback
+    video.currentTime = 0;
+    if (userPrefersMuted) {
       video.muted = true;
       try {
         await video.play();
       } catch {}
+      syncMuteUI();
+      return;
+    }
+
+    try {
+      video.muted = false;
+      video.volume = 0.85;
+      await video.play();
+      browserForcedMute = false;
+    } catch {
+      // Modern browser autoplay policy blocks unmuted play on fresh F5 refresh without user gesture
+      // Start muted so video never stalls, and auto-unmute smoothly on the first tap/click/key anywhere!
+      browserForcedMute = true;
+      video.muted = true;
+      try {
+        await video.play();
+      } catch {}
+      window.addEventListener("pointerdown", unlockAudioOnFirstGesture, true);
+      window.addEventListener("keydown", unlockAudioOnFirstGesture, true);
     }
     syncMuteUI();
   };
@@ -552,6 +585,7 @@ function runWorkShowreelIntro(lenis) {
   const exitToPortfolio = () => {
     if (hasExited) return;
     hasExited = true;
+    cleanupGestureUnlock();
 
     const onceIns = document.querySelectorAll(".once-in");
     const exitTl = gsap.timeline({
@@ -618,8 +652,14 @@ function runWorkShowreelIntro(lenis) {
   // Interactive Controls
   if (muteBtn) {
     muteBtn.addEventListener("click", () => {
+      browserForcedMute = false;
+      cleanupGestureUnlock();
       video.muted = !video.muted;
-      if (!video.muted) video.volume = 0.85;
+      localStorage.setItem("showreel_muted", video.muted ? "1" : "0");
+      if (!video.muted) {
+        video.volume = 0.85;
+        video.play().catch(() => {});
+      }
       syncMuteUI();
     });
   }

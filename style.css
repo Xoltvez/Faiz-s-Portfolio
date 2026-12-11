@@ -3339,52 +3339,64 @@ body.nav-active .fixed-nav-links li:nth-child(4) {
     right: 1.15em;
   }
 
-  /* Hero Mobile Layout */
+  /* Hero Mobile Layout (Clean Typographic Editorial — No Portrait) */
   .home-header {
     height: 100vh;
     height: 100svh;
     min-height: 580px;
+    justify-content: flex-end;
+    padding-bottom: 1.5em;
   }
 
-  .hanger {
+  .hero-portrait-wrap,
+  .hero-portrait-hitbox,
+  .hero-skills-stage,
+  .hero-vignette {
     display: none;
   }
 
-  .hero-portrait-wrap {
-    overflow: hidden;
+  .hanger {
+    display: inline-flex;
+    top: 25%;
+    height: 4.8em;
+    padding: 0 0.65em 0 1.6em;
+    gap: 1.1em;
   }
 
-  .hero-portrait {
-    height: 142vh;
-    height: 142svh;
-    max-height: none;
-    max-width: none;
-    width: auto;
-    object-fit: contain;
-    object-position: bottom center;
+  .hanger p {
+    font-size: 0.82em;
+  }
+
+  .digital-ball {
+    width: 3.5em;
+    height: 3.5em;
+  }
+
+  .globe {
+    width: 1.9em;
+    height: 1.9em;
   }
 
   .hero-role-block {
     position: relative;
     right: auto;
     top: auto;
-    padding: 0 var(--gap-padding) 2em var(--gap-padding);
-    gap: 1.15em;
-    order: 3;
-  }
-
-  .big-name {
-    padding-bottom: 1.1em;
+    padding: 0 var(--gap-padding) 1.8em var(--gap-padding);
+    gap: 1.05em;
     order: 2;
   }
 
-  .big-name h1 {
-    font-size: 24vw;
+  .hero-role-title {
+    font-size: 1.75em;
   }
 
-  .hero-portrait-hitbox {
-    width: 78vw;
-    height: 82vh;
+  .big-name {
+    padding-bottom: 1.2em;
+    order: 3;
+  }
+
+  .big-name h1 {
+    font-size: 25vw;
   }
 
   .hero-skill-node.node-l1 {

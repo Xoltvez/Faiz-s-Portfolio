@@ -179,7 +179,10 @@ export const projectsData = [
     link: "https://makaroni-lestari-purwokerto.vercel.app/",
     image: "/makaronilestari/makaronilestari.png",
     mockupType: "laptop",
-    detailImages: ["/makaronilestari/makaronilestari.png"],
+    detailImages: [
+      "/makaronilestari/makaroni-demo.mp4",
+      "/makaronilestari/makaronilestari.png",
+    ],
   },
   {
     title: "WEDORA ERA WALUYO",
