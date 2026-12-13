@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faizazzahra.com/sitemap.xml
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://faiz-azzahra-portfolio.vercel.app/sitemap.xml

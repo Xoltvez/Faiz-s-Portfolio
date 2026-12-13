@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const yearEl = document.getElementById("pm-year");
     if (yearEl) yearEl.textContent = projectDate;
 
-    const pageTitle = `${project.title} — Faiz Az-Zahra`;
+    const pageTitle = `${project.title} — Karya Faiz (Faiz Az-Zahra)`;
     document.title = pageTitle;
 
     const setMeta = (elId, attr, val) => {
@@ -84,11 +84,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (el) el.setAttribute(attr, val);
     };
 
-    const projectUrl = `https://faizazzahra.com/portfolio/${project.slug}`;
+    const siteOrigin = "https://faiz-azzahra-portfolio.vercel.app";
+    const projectUrl = `${siteOrigin}/portfolio/${project.slug}`;
     const imgPath = project.image?.startsWith("/") ? project.image : `/${project.image || "profile.png"}`;
-    const fullImg = `https://faizazzahra.com${imgPath}`;
+    const fullImg = `${siteOrigin}${imgPath}`;
 
-    setMeta("meta-desc", "content", projectDesc);
+    setMeta("meta-desc", "content", `${projectDesc} — Karya Faiz (Faiz Az-Zahra Winanto Putra).`);
     setMeta("canonical-link", "href", projectUrl);
     setMeta("og-url", "content", projectUrl);
     setMeta("og-title", "content", pageTitle);
@@ -98,6 +99,40 @@ document.addEventListener("DOMContentLoaded", () => {
     setMeta("twitter-title", "content", pageTitle);
     setMeta("twitter-desc", "content", projectDesc);
     setMeta("twitter-img", "content", fullImg);
+
+    const jsonLdEl = document.getElementById("project-jsonld");
+    if (jsonLdEl) {
+      jsonLdEl.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CreativeWork",
+            "@id": `${projectUrl}#work`,
+            name: project.title,
+            headline: `${project.title} — Karya Faiz (Faiz Az-Zahra)`,
+            description: projectDesc,
+            url: projectUrl,
+            image: fullImg,
+            author: {
+              "@type": "Person",
+              "@id": `${siteOrigin}/#person`,
+              name: "Faiz Az-Zahra Winanto Putra",
+              alternateName: "Faiz",
+              url: `${siteOrigin}/`,
+            },
+            creator: { "@id": `${siteOrigin}/#person` },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Faiz", item: `${siteOrigin}/` },
+              { "@type": "ListItem", position: 2, name: "Portfolio", item: `${siteOrigin}/portfolio` },
+              { "@type": "ListItem", position: 3, name: project.title, item: projectUrl },
+            ],
+          },
+        ],
+      });
+    }
   };
 
   updateProjectDetails(getSavedLanguage());

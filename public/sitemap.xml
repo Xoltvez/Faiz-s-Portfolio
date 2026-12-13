@@ -1,114 +1,178 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Home Page -->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <!-- Home Page — Faiz (Faiz Az-Zahra Winanto Putra) -->
   <url>
-    <loc>https://faizazzahra.com/</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/profile.png</image:loc>
+      <image:title>Faiz — Faiz Az-Zahra Winanto Putra (UI/UX Designer &amp; Web Developer Indonesia)</image:title>
+      <image:caption>Foto profil resmi Faiz Az-Zahra Winanto Putra, Freelance UI/UX Designer &amp; Web Developer di Purwokerto, Indonesia.</image:caption>
+    </image:image>
   </url>
 
-  <!-- Portfolio Catalog -->
+  <!-- Portfolio & Work Catalog -->
   <url>
-    <loc>https://faizazzahra.com/portfolio</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Experience, Education & Certificates -->
+  <url>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/experience</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- Project 0: MACABAE -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/macabae</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/macabae</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/macabae/macabae.png</image:loc>
+      <image:title>MACABAE — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 1: HEMATCUY -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/hematcuy</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/hematcuy</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/hematcuy/hematcuy1.png</image:loc>
+      <image:title>HematCuy — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 2: TAKSI BARANG -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/taksi-barang</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/taksi-barang</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/taksibarang/taksibarang.png</image:loc>
+      <image:title>Taksi Barang — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 3: THRIFT SPACE -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/thrift-space</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/thrift-space</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/thriftspace/thriftspace.png</image:loc>
+      <image:title>Thrift Space — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 4: AKURA PARTY PLANNER -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/akura-party-planner</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/akura-party-planner</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/akurapartyplanner/akurapartyplanner.png</image:loc>
+      <image:title>Akura Party Planner — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 5: NEXT DESIGN -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/next-design</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/next-design</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/nextdesign/nextdesign.png</image:loc>
+      <image:title>Next Design — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 6: JERUJI INSPIRASI -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/jeruji-inspirasi</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/jeruji-inspirasi</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/jerujiinspirasi/jerujiinspirasi.png</image:loc>
+      <image:title>Jeruji Inspirasi — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 7: INTERNSHIP HUMIC ENGINEERING -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/internship-humic-engineering</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/internship-humic-engineering</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/humic/humic.png</image:loc>
+      <image:title>HUMIC Engineering Internship — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 8: BLINDPIX -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/blindpix</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/blindpix</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/blindpix/blindpix.png</image:loc>
+      <image:title>BlindPix — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 9: REESEN -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/reesen</loc>
-    <lastmod>2026-07-28</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/reesen</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/reesen/reesen.png</image:loc>
+      <image:title>Reesen — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
-  <!-- Project 10: MAKARONI LESTARI -->
+  <!-- Project 10: MAKARONI KEJU LESTARI -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/makaroni-lestari</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/makaroni-lestari</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/makaronilestari/makaronilestari.png</image:loc>
+      <image:title>Makaroni Keju Lestari Purwokerto — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 
   <!-- Project 11: WEDORA ERA WALUYO -->
   <url>
-    <loc>https://faizazzahra.com/portfolio/wedora-era-waluyo</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://faiz-azzahra-portfolio.vercel.app/portfolio/wedora-era-waluyo</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://faiz-azzahra-portfolio.vercel.app/wedoraerawaluyo/wedoraerawaluyo.png</image:loc>
+      <image:title>Wedora Era Waluyo — Karya Faiz Az-Zahra</image:title>
+    </image:image>
   </url>
 </urlset>

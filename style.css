@@ -1484,7 +1484,8 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
   flex-shrink: 0;
 }
 
-.big-name h1 {
+.big-name h1,
+.big-name .h1-clone {
   display: inline-flex;
   align-items: center;
   font-size: max(8.5em, 14.5vw);
@@ -3563,7 +3564,8 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
     order: 3;
   }
 
-  .big-name h1 {
+  .big-name h1,
+  .big-name .h1-clone {
     font-size: 25vw;
   }
 
@@ -4011,7 +4013,8 @@ html[data-theme="dark"] .hero-arrow {
   color: #38bdf8;
 }
 
-html[data-theme="dark"] .big-name h1 {
+html[data-theme="dark"] .big-name h1,
+html[data-theme="dark"] .big-name .h1-clone {
   color: #ffffff;
   text-shadow: 0 6px 32px rgba(6, 10, 20, 0.55);
 }
