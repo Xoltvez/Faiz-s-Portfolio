@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faiz Az-Zahra — Extreme Senior-Editor Experience & Awards Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #07080b;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #07080b;
+    }
+
+    #camera-rig {
+      position: absolute;
+      inset: 0;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .act-layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    .act-layer.active {
+      display: block;
+    }
+    /* Keep Climax 9-Cert Vortex mounted permanently so Chromium NEVER evicts any of the 9 GPU textures! */
+    #act-vortex {
+      display: block !important;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform-style: flat !important;
+    }
+    #act-vortex.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       ACT 1: INVERTED BLACK/WHITE SPLIT-SHUTTER KINETIC COLD OPEN (0.00 -> 3.428s)
+       ========================================================================= */
+    #act-cold {
+      background: #07080b;
+    }
+    .cold-split-l, .cold-split-r {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+      will-change: transform;
+    }
+    .cold-split-l { left: 0; }
+    .cold-split-r { right: 0; }
+    .cold-cert-bg {
+      position: absolute;
+      inset: -12%;
+      background-size: cover;
+      background-position: center;
+      filter: contrast(1.18) saturate(1.15);
+      will-change: transform;
+    }
+    .cold-veil {
+      position: absolute;
+      inset: 0;
+    }
+    .cold-center-slam {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      text-align: center;
+    }
+    .cold-tag {
+      padding: 10px 28px;
+      border-radius: 999px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .cold-word {
+      font-size: 176px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.92;
+      text-transform: uppercase;
+      will-change: transform;
+    }
+    .cold-word.outlined {
+      color: transparent !important;
+      -webkit-text-stroke: 3.5px currentColor;
+    }
+
+    /* =========================================================================
+       ACT 2: 3D TUNNEL BASS-DROP TITLE EXPLOSION (3.428s -> 6.857s)
+       ========================================================================= */
+    #act-title {
+      background: radial-gradient(ellipse 84% 76% at 50% 48%, #1c160c 0%, #0c0e14 55%, #050608 100%);
+    }
+    .tunnel-rings-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+    .tunnel-frame {
+      position: absolute;
+      width: 1360px;
+      height: 760px;
+      border: 2px solid rgba(245, 158, 11, 0.28);
+      border-radius: 28px;
+      box-shadow: 0 0 50px rgba(245, 158, 11, 0.08), inset 0 0 40px rgba(56, 189, 248, 0.08);
+      will-change: transform, opacity;
+    }
+    .tunnel-frame.cyan {
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+    .shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.65);
+      transform: translate(-50%, -50%) scale(0.2);
+      will-change: transform, opacity;
+    }
+    .title-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 25;
+      will-change: transform, opacity;
+    }
+    .title-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fbbf24;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .title-main {
+      font-size: 148px;
+      font-weight: 800;
+      letter-spacing: -0.048em;
+      line-height: 0.94;
+      color: #ffffff;
+      text-shadow: 0 22px 75px rgba(0, 0, 0, 0.85);
+    }
+    .title-sub {
+      margin-top: 14px;
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: transparent;
+      -webkit-text-stroke: 2.4px #38bdf8;
+      text-transform: uppercase;
+    }
+    .title-badges {
+      display: flex;
+      gap: 20px;
+      margin-top: 34px;
+    }
+    .title-badge-pill {
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .title-badge-pill b {
+      color: #fbbf24;
+      margin-right: 6px;
+    }
+
+    /* =========================================================================
+       ACT 3: 3D Z-SPACE TIME-TUNNEL MONOLITH FLY-THROUGH (6.857s -> 17.143s)
+       ========================================================================= */
+    #act-monolith {
+      background: radial-gradient(ellipse 84% 76% at 58% 46%, #141c26 0%, #0a0d13 58%, #050609 100%);
+    }
+    .mono-speed-grid {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -32%;
+      height: 75%;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.14) 1.5px, transparent 1.5px);
+      background-size: 110px 110px;
+      transform: perspective(750px) rotateX(72deg);
+      mask-image: radial-gradient(ellipse 68% 70% at 50% 35%, black 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 70% at 50% 35%, black 15%, transparent 80%);
+      will-change: background-position;
+    }
+    .mono-giant-year {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      font-size: 470px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      color: rgba(255, 255, 255, 0.042);
+      white-space: nowrap;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .mono-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 1500px;
+      transform-style: preserve-3d;
+    }
+    .mono-left-meta {
+      position: absolute;
+      left: 96px;
+      top: 50%;
+      width: 680px;
+      transform: translateY(-50%);
+      z-index: 30;
+      will-change: transform, opacity;
+    }
+    .mono-index-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .mono-num-pill {
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      color: #fbbf24;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .mono-type-pill {
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      color: #38bdf8;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .mono-role {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.038em;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .mono-org {
+      font-size: 30px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 18px;
+    }
+    .mono-period {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(248, 250, 252, 0.62);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .mono-impact-box {
+      padding: 20px 26px;
+      border-radius: 18px;
+      background: rgba(15, 22, 32, 0.85);
+      border-left: 5px solid #fbbf24;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 22px;
+      line-height: 1.48;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .mono-visual-portal {
+      position: absolute;
+      right: 92px;
+      top: 165px;
+      width: 980px;
+      height: 750px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(24, 32, 44, 0.96), rgba(11, 14, 20, 0.98));
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      box-shadow:
+        0 45px 110px rgba(0, 0, 0, 0.78),
+        0 0 70px rgba(14, 116, 144, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .mono-visual-portal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      will-change: transform;
+    }
+    .mono-visual-portal.contain-img img {
+      object-fit: contain;
+      background: #0a0d12;
+      padding: 12px;
+    }
+    .portal-sheen {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, 0.26) 50%, transparent 62%);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       ACT 4: EXTREME 3D TROPHY VAULT — ALL 9 CERTIFICATES (17.143s -> 27.428s)
+       ========================================================================= */
+    #act-trophy {
+      background: radial-gradient(ellipse 84% 74% at 50% 46%, #1e1810 0%, #0c0f15 56%, #050609 100%);
+    }
+    .trophy-kinetic-bg {
+      position: absolute;
+      left: -10%;
+      top: 50%;
+      font-size: 290px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      color: rgba(251, 191, 36, 0.055);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .trophy-hero-wrap {
+      position: absolute;
+      inset: 0;
+      perspective: 1650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .trophy-single-meta {
+      position: absolute;
+      left: 96px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 620px;
+      z-index: 35;
+      will-change: transform, opacity;
+    }
+    .trophy-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      color: #fbbf24;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .trophy-ribbon.cyan {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #38bdf8;
+    }
+    .trophy-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .trophy-issuer {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: rgba(248, 250, 252, 0.78);
+      margin-bottom: 18px;
+    }
+    .trophy-cred {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+    }
+
+    .trophy-single-frame {
+      position: absolute;
+      right: 88px;
+      top: 135px;
+      width: 1060px;
+      height: 810px;
+      border-radius: 28px;
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(28, 25, 20, 0.96), rgba(12, 14, 20, 0.98));
+      border: 2.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow:
+        0 50px 120px rgba(0, 0, 0, 0.82),
+        0 0 85px rgba(245, 158, 11, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .trophy-single-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #0a0c10;
+      will-change: transform;
+    }
+
+    /* Dual Scissor-Clash Layout for Paired Certificates */
+    .trophy-dual-card {
+      position: absolute;
+      width: 820px;
+      height: 700px;
+      border-radius: 26px;
+      padding: 24px 24px 28px;
+      background: rgba(18, 23, 32, 0.95);
+      border: 2px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 42px 95px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .trophy-dual-card.left-card { left: 96px; top: 175px; }
+    .trophy-dual-card.right-card { right: 96px; top: 205px; border-color: rgba(251, 191, 36, 0.45); }
+    .trophy-dual-img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background: #0b0e14;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .trophy-dual-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .trophy-dual-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .trophy-dual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .trophy-dual-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .trophy-dual-sub {
+      font-size: 19px;
+      font-weight: 600;
+      color: rgba(248, 250, 252, 0.7);
+    }
+
+    /* 5-Blade Shutter Reveal Overlay */
+    .shutter-blades {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .shutter-blade {
+      flex: 1;
+      height: 100%;
+      background: #fbbf24;
+      transform-origin: top center;
+      will-change: transform;
+    }
+    .shutter-blade:nth-child(even) {
+      background: #0e7490;
+      transform-origin: bottom center;
+    }
+
+    /* =========================================================================
+       ACT 5: CLIMAX — 3D TILTED ORBITAL VORTEX OF ALL 9 CERTIFICATES
+       ========================================================================= */
+    #act-vortex {
+      background: radial-gradient(ellipse 84% 76% at 50% 48%, #1d1912 0%, #0b1018 58%, #050609 100%);
+    }
+    .vortex-perspective {
+      position: absolute;
+      inset: 0;
+      perspective: 1550px;
+      overflow: hidden;
+    }
+    .vortex-rig {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .vortex-cert {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 440px;
+      height: 312px;
+      margin-left: -220px;
+      margin-top: -156px;
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(20, 25, 34, 0.96);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 32px 75px rgba(0, 0, 0, 0.75);
+      will-change: transform, opacity;
+    }
+    .vortex-cert:nth-child(even) {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .vortex-cert img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0b0e13;
+      border-radius: 10px;
+      display: block;
+    }
+    .vortex-center-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 45;
+      text-align: center;
+      padding: 38px 68px;
+      border-radius: 32px;
+      background: rgba(7, 9, 14, 0.88);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.88), 0 0 60px rgba(245, 158, 11, 0.2);
+      backdrop-filter: blur(14px);
+      will-change: transform, opacity;
+    }
+    .vortex-center-badge .vk {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      color: #fbbf24;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .vortex-center-badge h2 {
+      font-size: 86px;
+      font-weight: 800;
+      letter-spacing: -0.042em;
+      color: #ffffff;
+      white-space: nowrap;
+      line-height: 1.02;
+    }
+    .vortex-center-badge .vs {
+      margin-top: 16px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       ACT 6: FINALE OUTRO + PURE BLACK FADE-OUT (30.857s -> 34.286s)
+       ========================================================================= */
+    #act-outro {
+      background: radial-gradient(ellipse 80% 72% at 50% 48%, #1a1610 0%, #0a0c12 60%, #050608 100%);
+    }
+
+    /* Pro Editor Post-FX Overlays */
+    #rgb-gold {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.42) 0%, transparent 24%, transparent 76%, rgba(251, 191, 36, 0.42) 100%);
+    }
+    #rgb-blue {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 91;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.42) 0%, transparent 24%, transparent 76%, rgba(56, 189, 248, 0.42) 100%);
+    }
+    #impact-burst {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 92;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(251, 191, 36, 0.4) 48%, transparent 100%);
+    }
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 88;
+      background: radial-gradient(ellipse 86% 82% at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.5) 100%);
+    }
+    #outro-black {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 98;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="camera-rig">
+      <!-- ACT 1: INVERTED BLACK/WHITE SPLIT-SHUTTER COLD OPEN -->
+      <div class="act-layer" id="act-cold">
+        <div class="cold-split-l" id="cold-l">
+          <div class="cold-cert-bg" id="cold-bg-l"></div>
+          <div class="cold-veil" id="cold-veil-l"></div>
+        </div>
+        <div class="cold-split-r" id="cold-r">
+          <div class="cold-cert-bg" id="cold-bg-r"></div>
+          <div class="cold-veil" id="cold-veil-r"></div>
+        </div>
+        <div class="cold-center-slam">
+          <div class="cold-tag" id="cold-tag">2022 — 2026</div>
+          <div class="cold-word" id="cold-word">PROVEN</div>
+        </div>
+      </div>
+
+      <!-- ACT 2: 3D TUNNEL BASS-DROP TITLE EXPLOSION -->
+      <div class="act-layer" id="act-title">
+        <div class="tunnel-rings-wrap">
+          <div class="tunnel-frame" id="tf-0"></div>
+          <div class="tunnel-frame cyan" id="tf-1"></div>
+          <div class="tunnel-frame" id="tf-2"></div>
+          <div class="tunnel-frame cyan" id="tf-3"></div>
+        </div>
+        <div class="shockwave" id="sw-1" style="width:360px;height:360px;"></div>
+        <div class="shockwave" id="sw-2" style="width:560px;height:560px;border-color:rgba(56,189,248,0.6);"></div>
+        <div class="title-stack" id="title-stack">
+          <div class="title-kicker">VERIFIED TRACK RECORD &bull; 2022 — 2026</div>
+          <div class="title-main">FAIZ AZ-ZAHRA</div>
+          <div class="title-sub">EXPERIENCE &amp; AWARDS</div>
+          <div class="title-badges">
+            <div class="title-badge-pill"><b>06</b> CAREER ROLES</div>
+            <div class="title-badge-pill"><b>09</b> OFFICIAL CERTIFICATES</div>
+            <div class="title-badge-pill"><b>BUMN</b> APERTI SCHOLAR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 3: 3D Z-SPACE TIME-TUNNEL MONOLITH FLY-THROUGH (ALL 6 ROLES) -->
+      <div class="act-layer" id="act-monolith">
+        <div class="mono-speed-grid" id="mono-grid"></div>
+        <div class="mono-giant-year" id="mono-year">2026</div>
+        <div class="mono-stage" id="mono-stage"></div>
+      </div>
+
+      <!-- ACT 4: EXTREME 3D TROPHY VAULT (ALL 9 CERTIFICATES) -->
+      <div class="act-layer" id="act-trophy">
+        <div class="trophy-kinetic-bg" id="trophy-kin">FINALIST &bull; MEDALIST</div>
+        <div class="trophy-hero-wrap" id="trophy-stage"></div>
+      </div>
+
+      <!-- ACT 5: CLIMAX 3D ORBITAL VORTEX OF ALL 9 CERTIFICATES -->
+      <div class="act-layer" id="act-vortex">
+        <div class="vortex-perspective">
+          <div class="vortex-rig" id="vortex-rig"></div>
+        </div>
+        <div class="vortex-center-badge" id="vortex-badge">
+          <div class="vk">VERIFIED CREDENTIALS</div>
+          <h2>06 ROLES &bull; 09 AWARDS</h2>
+          <div class="vs">INTERNSHIPS &bull; NATIONAL FINALIST &bull; ENGINEERING</div>
+        </div>
+      </div>
+
+      <!-- ACT 6: FINALE OUTRO -->
+      <div class="act-layer" id="act-outro">
+        <div class="shockwave" id="outro-sw" style="width:740px;height:740px;"></div>
+        <div class="title-stack" id="outro-stack">
+          <div class="title-kicker">BUILT THROUGH REAL EXECUTION</div>
+          <div class="title-main" style="font-size:132px;">PROVEN IN</div>
+          <div class="title-main" style="font-size:132px;color:#fbbf24;">ACTION.</div>
+          <div style="margin-top:28px;font-size:23px;font-weight:700;letter-spacing:0.2em;color:rgba(255,255,255,0.72);">
+            FAIZ AZ-ZAHRA &nbsp;&bull;&nbsp; EXPERIENCE &amp; CERTIFICATES
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rgb-gold"></div>
+    <div id="rgb-blue"></div>
+    <div id="impact-burst"></div>
+    <div class="cinema-vignette"></div>
+    <div id="outro-black"></div>
+  </div>
+
+  <script>
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const inv = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+    const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    const easeInExpo = (t) => (t <= 0 ? 0 : Math.pow(2, 10 * t - 10));
+    const easeOutBack = (t) => { const c1 = 1.48, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+    const easeInOutQuint = (t) => (t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2);
+
+    // 140 BPM Cinematic Trap / Future-Bass Grid (1 beat = 0.4285714s, 80 beats = 34.2857s)
+    const BEAT = 60 / 140; // 0.4285714s
+    const TOTAL_DURATION = BEAT * 80; // 34.285714s
+
+    const CERTS = [
+      {
+        src: "/sertifikat/sertif9.jpg",
+        badge: "FINALIST • WEB IN ACTION",
+        gold: true,
+        year: "2026",
+        title: "Multimedia In Action (MIA) 2026",
+        issuer: 'KSM Multimedia, Faculty of Computer Science, UPN "Veteran" Jakarta',
+        cred: "4458.760/UN61/STF/FIK/2026",
+      },
+      {
+        src: "/sertifikat/sertif5.png",
+        badge: "SILVER MEDALIST • GRADE A",
+        gold: true,
+        year: "DEC 2023",
+        title: "National Academic Olympiad (ONPA)",
+        issuer: "Lembaga Prestige • Informatics National Medalist",
+        cred: "1391781/P/PIG/ONPA/XII/2023",
+      },
+      {
+        src: "/sertifikat/sertif3.jpg",
+        badge: "NATIONAL SEMIFINALIST",
+        gold: true,
+        year: "JUL 2024",
+        title: "INFORNATION UI/UX Competition 2024",
+        issuer: "HMIF Faculty of Engineering, Universitas Mataram",
+        cred: "245/Pan-INF/HMIF/FT-UNRAM/VII/2024",
+      },
+      {
+        src: "/sertifikat/magang 1.png",
+        badge: "MULTIMEDIA INTERN • IEEE",
+        gold: false,
+        year: "DEC 2024",
+        title: "The 4th IEEE ICICyTA 2024 Conference",
+        issuer: "HUMIC Engineering Telkom University & IEEE Indonesia",
+        cred: "ICICyTA 2024 • Appreciation",
+      },
+      {
+        src: "/sertifikat/sertif2.png",
+        badge: "6-MONTH PKL • GOOD DISTINCTION",
+        gold: false,
+        year: "SEP 2023",
+        title: "Industrial Field Practice (PKL)",
+        issuer: "PT Puskomedia Indonesia Kreatif • Purwokerto",
+        cred: "055/PUSKO/V-01/IX/2023",
+      },
+      {
+        src: "/sertifikat/sertif4.png",
+        badge: "INDUSTRY UI/UX TRAINING",
+        gold: false,
+        year: "NOV 2023",
+        title: "Professional UI/UX Designer Training",
+        issuer: "PT Telkom Indonesia (Persero) Tbk & Telkom PCC",
+        cred: "Telkom Prima Cipta Certifia",
+      },
+      {
+        src: "/sertifikat/sertif8.png",
+        badge: "INTERNATIONAL SEMINAR",
+        gold: false,
+        year: "SEP 2025",
+        title: "International Taxation Seminar",
+        issuer: "HIMAPAJAK FIA, Universitas Brawijaya",
+        cred: "1544/SPS/HIMAPAJAK/X/2025",
+      },
+      {
+        src: "/sertifikat/sertif6.png",
+        badge: "WEB LANDING PAGE",
+        gold: false,
+        year: "JAN 2024",
+        title: "FESTIDA Informatics Engineering Festival",
+        issuer: "University of Darussalam Gontor (UNIDA)",
+        cred: "535/UNIDA/FST-h/I/2024",
+      },
+      {
+        src: "/sertifikat/sertif7.png",
+        badge: "UI/UX COMPETITION",
+        gold: false,
+        year: "AUG 2022",
+        title: "UI/UX Design Competition Surakarta",
+        issuer: "UKM Cyber STMIK AMIKOM Surakarta",
+        cred: "STMIK AMIKOM Surakarta",
+      },
+    ];
+
+    const EXTRA_VISUALS = [
+      "/humic/humic.png",
+      "/blindpix/blindpix.png",
+      "/akurapartyplanner/akurapartyplanner.png",
+      "/hematcuy/hematcuy1.png",
+    ];
+
+    // Act 1: 8 High-Contrast Inverted & Split-Shutter Slams (1 per beat: 0..8 beats)
+    const COLD_SLAMS = [
+      { img: "/sertifikat/sertif9.jpg", tag: "2026 NATIONAL ACHIEVEMENT", word: "FINALIST", light: true, stroke: false },
+      { img: "/sertifikat/sertif5.png", tag: "NATIONAL OLYMPIAD • GRADE A", word: "MEDALIST", light: false, stroke: true },
+      { img: "/sertifikat/magang 1.png", tag: "TELKOM UNIVERSITY & IEEE", word: "INTERNSHIP", light: true, stroke: false },
+      { img: "/sertifikat/sertif3.jpg", tag: "UNRAM NATIONAL UI/UX", word: "SEMIFINAL", light: false, stroke: false },
+      { img: "/sertifikat/sertif4.png", tag: "PT TELKOM INDONESIA", word: "CERTIFIED", light: true, stroke: true },
+      { img: "/sertifikat/sertif2.png", tag: "6-MONTH INDUSTRIAL PKL", word: "EXPERIENCE", light: false, stroke: false },
+      { img: "/sertifikat/sertif8.png", tag: "APERTI BUMN SCHOLAR", word: "06 ROLES", light: true, stroke: false },
+      { img: "/sertifikat/sertif9.jpg", tag: "VERIFIED CREDENTIALS", word: "09 AWARDS", light: false, stroke: true },
+    ];
+
+    // Act 3: All 6 Experience Roles Flying Through 3D Z-Space (4 beats = 1.714s each -> 24 beats = 10.286s total!)
+    const ROLES = [
+      {
+        num: "ROLE 01", type: "FREELANCE STUDIO", year: "2026",
+        period: "DEC 2025 — PRESENT • PURWOKERTO",
+        role: "Freelance Designer & Web Dev",
+        org: "Independent Digital Studio",
+        impact: "10+ client web platforms, landing pages & Figma UI/UX systems delivered end-to-end.",
+        visual: "/hematcuy/hematcuy1.png", contain: false, dir: 1,
+      },
+      {
+        num: "ROLE 02", type: "CREATIVE DIRECTION", year: "2025",
+        period: "SEP 2025 — PRESENT • PURWOKERTO",
+        role: "Creative Designer",
+        org: "Team Akura Party Planner",
+        impact: "Visual identity & cohesive Instagram campaign feeds (@akura.partyplanner) + bespoke event styling.",
+        visual: "/akurapartyplanner/akurapartyplanner.png", contain: false, dir: -1,
+      },
+      {
+        num: "ROLE 03", type: "REMOTE INTERNSHIP", year: "2024",
+        period: "SEP 2024 — DEC 2024 • BANDUNG",
+        role: "UI/UX & Multimedia Intern",
+        org: "HUMIC Engineering, Telkom University",
+        impact: "Redesigned humic.telkomuniversity.ac.id & crafted official IEEE ICICyTA 2024 visual collateral.",
+        visual: "/humic/humic.png", contain: false, dir: 1,
+      },
+      {
+        num: "ROLE 04", type: "APP ENGINEERING", year: "2024",
+        period: "JAN 2024 — MAR 2024 • PURWOKERTO",
+        role: "Back-End Developer",
+        org: "BlindPix — Color Vision App",
+        impact: "Engineered REST APIs, Ishihara screening flows & real-user testing • Aperti BUMN Scholar.",
+        visual: "/blindpix/blindpix.png", contain: false, dir: -1,
+      },
+      {
+        num: "ROLE 05", type: "6-MONTH PKL INTERN", year: "2023",
+        period: "APR 2023 — SEP 2023 • PURWOKERTO",
+        role: "Digital Marketing & Web Intern",
+        org: "PT Puskomedia Indonesia Kreatif",
+        impact: "SEO editorial optimization & responsive WordPress web design • Graduated with GOOD Distinction.",
+        visual: "/sertifikat/sertif2.png", contain: true, dir: 1,
+      },
+      {
+        num: "ROLE 06", type: "CREATIVE TEAM", year: "2022",
+        period: "JUL 2022 — JUN 2023 • SMK TELKOM",
+        role: "Team Content & Production",
+        org: "SMK Telkom Purwokerto",
+        impact: "Planned monthly social media calendars & produced campaign visuals for partner institutions.",
+        visual: "/sertifikat/sertif4.png", contain: true, dir: -1,
+      },
+    ];
+
+    // Act 4: Extreme 3D Trophy Showcase Covering ALL 9 Certificates (Beats 40..64 -> 17.143s..27.428s)
+    const TROPHY_SHOTS = [
+      { startBeat: 40, endBeat: 44, mode: "hero-gold", idx: 0, kin: "FINALIST • MIA 2026" },
+      { startBeat: 44, endBeat: 48, mode: "hero-whip", idx: 1, kin: "SILVER MEDAL • ONPA" },
+      { startBeat: 48, endBeat: 52, mode: "hero-shutter", idx: 2, kin: "SEMIFINALIST • UNRAM" },
+      { startBeat: 52, endBeat: 56, mode: "dual-clash", pair: [3, 4], kin: "INDUSTRY INTERNSHIPS" },
+      { startBeat: 56, endBeat: 60, mode: "dual-clash", pair: [5, 6], kin: "TELKOM & INTERNATIONAL" },
+      { startBeat: 60, endBeat: 64, mode: "dual-clash", pair: [7, 8], kin: "NATIONAL COMPETITIONS" },
+    ];
+
+    // Exact Beat Cut Timestamps for Senior-Editor Camera Punch, Whip & Gold/Cyan Chromatic Split
+    const CUT_TIMES = [
+      ...Array.from({ length: 8 }, (_, i) => i * BEAT),          // Cold open 8 beats
+      8 * BEAT,                                                  // Title drop (3.428s)
+      ...Array.from({ length: 6 }, (_, i) => (16 + i * 4) * BEAT), // 6 Role monolith drops
+      ...TROPHY_SHOTS.map((s) => s.startBeat * BEAT),            // 6 Trophy slams
+      64 * BEAT,                                                 // Climax 9-Cert Vortex (27.428s)
+      72 * BEAT,                                                 // Finale Outro (30.857s)
+    ];
+
+    const thumbMap = new Map();
+    const acts = {
+      cold: document.getElementById("act-cold"),
+      title: document.getElementById("act-title"),
+      monolith: document.getElementById("act-monolith"),
+      trophy: document.getElementById("act-trophy"),
+      vortex: document.getElementById("act-vortex"),
+      outro: document.getElementById("act-outro"),
+    };
+
+    function activateAct(name) {
+      Object.entries(acts).forEach(([k, el]) => {
+        el.classList.toggle("active", k === name);
+      });
+    }
+
+    function mountVortexSkeleton() {
+      const rig = document.getElementById("vortex-rig");
+      if (!rig || rig.querySelector(".vortex-cert")) return;
+      rig.innerHTML = CERTS.map(
+        (c, i) => `
+        <div class="vortex-cert" id="vcert-${i}">
+          <img data-cidx="${i}" src="${encodeURI(c.src)}" alt="" />
+        </div>`
+      ).join("");
+    }
+    mountVortexSkeleton();
+
+    window.preloadAllAssets = async function () {
+      mountVortexSkeleton();
+      await Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        ...EXTRA_VISUALS.map(
+          (src) =>
+            new Promise((res) => {
+              const img = new Image();
+              img.onload = () => img.decode().catch(() => {}).finally(res);
+              img.onerror = res;
+              img.src = encodeURI(src);
+            })
+        ),
+        ...CERTS.map(
+          (cert, idx) =>
+            new Promise((res) => {
+              const img = new Image();
+              img.crossOrigin = "anonymous";
+              img.onload = () => {
+                try {
+                  const c = document.createElement("canvas");
+                  c.width = 840;
+                  c.height = 594;
+                  const ctx = c.getContext("2d");
+                  ctx.fillStyle = "#0b0e13";
+                  ctx.fillRect(0, 0, c.width, c.height);
+                  const sc = Math.min(c.width / img.naturalWidth, c.height / img.naturalHeight);
+                  const dw = img.naturalWidth * sc;
+                  const dh = img.naturalHeight * sc;
+                  ctx.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+                  thumbMap.set(idx, c.toDataURL("image/jpeg", 0.92));
+                } catch {
+                  thumbMap.set(idx, encodeURI(cert.src));
+                }
+                res();
+              };
+              img.onerror = () => {
+                thumbMap.set(idx, encodeURI(cert.src));
+                res();
+              };
+              img.src = encodeURI(cert.src);
+            })
+        ),
+      ]);
+
+      const vortexImgs = Array.from(document.querySelectorAll("#vortex-rig img"));
+      vortexImgs.forEach((img) => {
+        const idx = Number(img.dataset.cidx);
+        if (thumbMap.has(idx)) img.src = thumbMap.get(idx);
+      });
+
+      await Promise.all(
+        vortexImgs.map((img) =>
+          img.complete
+            ? img.decode().catch(() => {})
+            : new Promise((res) => {
+                img.onload = () => img.decode().catch(() => {}).finally(res);
+                img.onerror = res;
+              })
+        )
+      );
+
+      const certLoaded = vortexImgs.filter((i) => i.complete && i.naturalWidth > 0).length;
+      return { ok: true, certLoaded };
+    };
+
+    let mountedRoleIdx = -1;
+    let mountedTrophyIdx = -1;
+
+    function getVisualSrc(pathStr) {
+      const cIdx = CERTS.findIndex((c) => c.src === pathStr);
+      if (cIdx !== -1 && thumbMap.has(cIdx)) return thumbMap.get(cIdx);
+      return encodeURI(pathStr);
+    }
+
+    function ensureRoleMounted(rIdx) {
+      if (mountedRoleIdx === rIdx) return;
+      mountedRoleIdx = rIdx;
+      const r = ROLES[rIdx];
+      document.getElementById("mono-year").textContent = r.year;
+      document.getElementById("mono-stage").innerHTML = `
+        <div class="mono-left-meta" id="m-meta">
+          <div class="mono-index-row">
+            <span class="mono-num-pill">${r.num} / 06</span>
+            <span class="mono-type-pill">${r.type}</span>
+          </div>
+          <div class="mono-role">${r.role}</div>
+          <div class="mono-org">${r.org}</div>
+          <div class="mono-period">${r.period}</div>
+          <div class="mono-impact-box">${r.impact}</div>
+        </div>
+        <div class="mono-visual-portal ${r.contain ? "contain-img" : ""}" id="m-portal">
+          <img id="m-img" src="${getVisualSrc(r.visual)}" alt="" />
+          <div class="portal-sheen" id="m-sheen"></div>
+        </div>
+      `;
+    }
+
+    function ensureTrophyMounted(tIdx) {
+      if (mountedTrophyIdx === tIdx) return;
+      mountedTrophyIdx = tIdx;
+      const shot = TROPHY_SHOTS[tIdx];
+      document.getElementById("trophy-kin").textContent = `${shot.kin} • ${shot.kin}`;
+      const stage = document.getElementById("trophy-stage");
+
+      if (shot.mode !== "dual-clash") {
+        const c = CERTS[shot.idx];
+        const src = thumbMap.get(shot.idx) || encodeURI(c.src);
+        stage.innerHTML = `
+          <div class="trophy-single-meta" id="tr-meta">
+            <div class="trophy-ribbon ${c.gold ? "" : "cyan"}">${c.badge} &bull; ${c.year}</div>
+            <div class="trophy-title">${c.title}</div>
+            <div class="trophy-issuer">${c.issuer}</div>
+            <div class="trophy-cred">ID // ${c.cred}</div>
+          </div>
+          <div class="trophy-single-frame" id="tr-frame">
+            <img id="tr-img" src="${src}" alt="" />
+            <div class="portal-sheen" id="tr-sheen"></div>
+            ${shot.mode === "hero-shutter" ? `<div class="shutter-blades">${Array.from({ length: 5 }, (_, bi) => `<div class="shutter-blade" id="sblade-${bi}"></div>`).join("")}</div>` : ""}
+          </div>
+        `;
+      } else {
+        const cL = CERTS[shot.pair[0]];
+        const cR = CERTS[shot.pair[1]];
+        const srcL = thumbMap.get(shot.pair[0]) || encodeURI(cL.src);
+        const srcR = thumbMap.get(shot.pair[1]) || encodeURI(cR.src);
+        stage.innerHTML = `
+          <div class="trophy-dual-card left-card" id="tr-left">
+            <div class="trophy-dual-img"><img src="${srcL}" alt="" /></div>
+            <div class="trophy-dual-info">
+              <div class="trophy-dual-top">
+                <span class="trophy-ribbon cyan" style="margin:0;font-size:15px;padding:7px 16px;">${cL.badge}</span>
+                <span style="color:rgba(255,255,255,0.6);font-weight:700;">${cL.year}</span>
+              </div>
+              <div class="trophy-dual-title">${cL.title}</div>
+              <div class="trophy-dual-sub">${cL.issuer}</div>
+            </div>
+          </div>
+          <div class="trophy-dual-card right-card" id="tr-right">
+            <div class="trophy-dual-img"><img src="${srcR}" alt="" /></div>
+            <div class="trophy-dual-info">
+              <div class="trophy-dual-top">
+                <span class="trophy-ribbon" style="margin:0;font-size:15px;padding:7px 16px;">${cR.badge}</span>
+                <span style="color:rgba(255,255,255,0.6);font-weight:700;">${cR.year}</span>
+              </div>
+              <div class="trophy-dual-title">${cR.title}</div>
+              <div class="trophy-dual-sub">${cR.issuer}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    const camRig = document.getElementById("camera-rig");
+    const rgbGold = document.getElementById("rgb-gold");
+    const rgbBlue = document.getElementById("rgb-blue");
+    const impactBurst = document.getElementById("impact-burst");
+    const outroBlack = document.getElementById("outro-black");
+
+    window.renderFrame = function (t) {
+      // Senior-Editor Impact Energy, Speed-Ramp Whip & 140 BPM Sub-Pulse
+      let cutE = 0;
+      let whipE = 0;
+      for (let i = 0; i < CUT_TIMES.length; i++) {
+        const dt = t - CUT_TIMES[i];
+        if (dt >= 0 && dt < 0.22) cutE = Math.max(cutE, Math.pow(1 - dt / 0.22, 2.3));
+        const adt = Math.abs(dt);
+        if (adt < 0.12 && CUT_TIMES[i] > 3.2) whipE = Math.max(whipE, Math.pow(1 - adt / 0.12, 2.0));
+      }
+
+      const beatFrac = (t % BEAT) / BEAT;
+      const subPulse = Math.pow(1 - beatFrac, 3.6);
+
+      // Camera Punch, Micro-Shake & Dutch Tilt Recoil
+      const sx = Math.sin(t * 155) * cutE * 13;
+      const sy = Math.cos(t * 182) * cutE * 9;
+      const dutch = Math.sin(t * 68) * cutE * 0.85;
+      const camScale = 1 + cutE * 0.062 + whipE * 0.045 + subPulse * 0.009;
+      camRig.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotateZ(${dutch.toFixed(2)}deg) scale(${camScale.toFixed(4)})`;
+
+      const chroma = clamp(cutE * 0.95 + whipE * 0.72, 0, 1);
+      rgbGold.style.opacity = (chroma * 0.58).toFixed(3);
+      rgbBlue.style.opacity = (chroma * 0.58).toFixed(3);
+      rgbGold.style.transform = `translate3d(${(-chroma * 20).toFixed(1)}px, 0, 0)`;
+      rgbBlue.style.transform = `translate3d(${(chroma * 20).toFixed(1)}px, 0, 0)`;
+      impactBurst.style.opacity = (cutE * 0.34).toFixed(3);
+
+      // Final 1.05s pure #000000 fade-out
+      const blackP = easeInOutQuint(inv(TOTAL_DURATION - 1.05, TOTAL_DURATION - 0.12, t));
+      outroBlack.style.opacity = blackP.toFixed(3);
+
+      // =======================================================================
+      // ACT 1: INVERTED BLACK/WHITE SPLIT-SHUTTER COLD OPEN (0..8 beats)
+      // =======================================================================
+      if (t < 8 * BEAT) {
+        activateAct("cold");
+        const idx = Math.min(COLD_SLAMS.length - 1, Math.floor(t / BEAT));
+        const lt = (t % BEAT) / BEAT;
+        const s = COLD_SLAMS[idx];
+        const src = getVisualSrc(s.img);
+
+        const bgL = document.getElementById("cold-bg-l");
+        const bgR = document.getElementById("cold-bg-r");
+        bgL.style.backgroundImage = `url('${src}')`;
+        bgR.style.backgroundImage = `url('${src}')`;
+
+        // Opposing vertical split-screen shear & speed-ramp zoom!
+        const z = lerp(1.42, 1.08, easeOutExpo(lt));
+        const shift = lerp(45, 0, easeOutExpo(lt)) * (idx % 2 === 0 ? 1 : -1);
+        bgL.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(${z.toFixed(3)})`;
+        bgR.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0) scale(${z.toFixed(3)})`;
+
+        // High-contrast inverted monochrome / obsidian flash styling!
+        const veilL = document.getElementById("cold-veil-l");
+        const veilR = document.getElementById("cold-veil-r");
+        if (s.light) {
+          veilL.style.background = "rgba(248, 250, 252, 0.86)";
+          veilR.style.background = "rgba(235, 241, 247, 0.9)";
+        } else {
+          veilL.style.background = "rgba(7, 9, 14, 0.82)";
+          veilR.style.background = "rgba(12, 16, 24, 0.86)";
+        }
+
+        const tagEl = document.getElementById("cold-tag");
+        const wordEl = document.getElementById("cold-word");
+        tagEl.textContent = s.tag;
+        tagEl.style.background = s.light ? "#0f172a" : "rgba(251, 191, 36, 0.18)";
+        tagEl.style.color = s.light ? "#fbbf24" : "#fbbf24";
+        tagEl.style.border = s.light ? "none" : "1.5px solid rgba(251, 191, 36, 0.55)";
+
+        wordEl.textContent = s.word;
+        wordEl.style.color = s.light ? "#090b10" : "#ffffff";
+        wordEl.className = s.stroke ? "cold-word outlined" : "cold-word";
+        wordEl.style.transform = `scale(${lerp(1.45, 0.96, easeOutExpo(lt)).toFixed(3)})`;
+        return;
+      }
+
+      // =======================================================================
+      // ACT 2: 3D TUNNEL BASS-DROP TITLE EXPLOSION (8..16 beats: 3.428s..6.857s)
+      // =======================================================================
+      if (t < 16 * BEAT) {
+        activateAct("title");
+        const lt = t - 8 * BEAT;
+        const dur = 8 * BEAT;
+        const p = lt / dur;
+        const inP = easeOutExpo(inv(0, 0.68, lt));
+        const diveOut = easeInExpo(inv(dur - 0.45, dur, lt));
+
+        // 4 3D Tunnel Frames rushing past camera!
+        for (let i = 0; i < 4; i++) {
+          const tf = document.getElementById(`tf-${i}`);
+          const cyc = ((p * 1.4 + i * 0.25) % 1);
+          const tz = lerp(-900, 650, cyc);
+          const op = Math.sin(cyc * Math.PI) * 0.75;
+          tf.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateZ(${((i % 2 === 0 ? 1 : -1) * cyc * 6).toFixed(2)}deg)`;
+          tf.style.opacity = op.toFixed(3);
+        }
+
+        const r1 = easeOutExpo(inv(0, 1.35, lt));
+        const r2 = easeOutExpo(inv(0.14, 1.65, lt));
+        const sw1 = document.getElementById("sw-1");
+        const sw2 = document.getElementById("sw-2");
+        sw1.style.transform = `translate(-50%, -50%) scale(${lerp(0.2, 4.6, r1).toFixed(3)})`;
+        sw1.style.opacity = ((1 - r1) * 0.9).toFixed(3);
+        sw2.style.transform = `translate(-50%, -50%) scale(${lerp(0.2, 3.9, r2).toFixed(3)})`;
+        sw2.style.opacity = ((1 - r2) * 0.7).toFixed(3);
+
+        const stack = document.getElementById("title-stack");
+        const sc = lerp(2.05, 1.0, inP) + diveOut * 2.6;
+        stack.style.transform = `scale(${sc.toFixed(3)}) translateZ(${(diveOut * 480).toFixed(1)}px)`;
+        stack.style.opacity = (inP * (1 - diveOut)).toFixed(3);
+        return;
+      }
+
+      // =======================================================================
+      // ACT 3: 3D Z-SPACE TIME-TUNNEL MONOLITH FLY-THROUGH (16..40 beats)
+      // =======================================================================
+      if (t < 40 * BEAT) {
+        activateAct("monolith");
+        const localAll = t - 16 * BEAT;
+        const segDur = 4 * BEAT; // 1.7143s per role
+        const rIdx = Math.min(ROLES.length - 1, Math.floor(localAll / segDur));
+        const r = ROLES[rIdx];
+        ensureRoleMounted(rIdx);
+
+        const lt = localAll - rIdx * segDur;
+        const p = clamp(lt / segDur, 0, 1);
+        const enter = easeOutExpo(inv(0, 0.52, lt));
+        const flyPast = easeInExpo(inv(segDur - 0.34, segDur, lt));
+
+        // High-speed 3D floor grid rushing forward!
+        document.getElementById("mono-grid").style.backgroundPosition = `0 ${(localAll * 420).toFixed(1)}px`;
+        document.getElementById("mono-year").style.transform = `translate3d(-50%, -50%, 0) scale(${lerp(0.85, 1.18, p).toFixed(3)})`;
+
+        const meta = document.getElementById("m-meta");
+        const portal = document.getElementById("m-portal");
+        const img = document.getElementById("m-img");
+        const sheen = document.getElementById("m-sheen");
+
+        // Left metadata whips in from left & blasts forward past camera on exit!
+        const mx = lerp(-140, 0, enter) - flyPast * 260;
+        const mz = lerp(-360, 0, enter) + flyPast * 520;
+        meta.style.opacity = (enter * (1 - flyPast)).toFixed(3);
+        meta.style.transform = `translate3d(${mx.toFixed(1)}px, -50%, ${mz.toFixed(1)}px)`;
+
+        // Right 3D Monolith Portal flies from deep Z-space (-1150px) -> hero plane -> flies past camera (+720px)!
+        const px = lerp(420 * r.dir, 0, enter) + flyPast * 340;
+        const pz = lerp(-1150, 0, enter) + flyPast * 740;
+        const rotY = lerp(-38 * r.dir, -10, enter) + flyPast * 22;
+        const rotX = lerp(16, 2, enter);
+        portal.style.opacity = (enter * (1 - flyPast)).toFixed(3);
+        portal.style.transform = `translate3d(${px.toFixed(1)}px, 0, ${pz.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+        img.style.transform = `scale(${lerp(1.22, 1.0, easeOutExpo(p)).toFixed(3)})`;
+        sheen.style.transform = `translateX(${lerp(-120, 140, p).toFixed(1)}%)`;
+        return;
+      }
+
+      // =======================================================================
+      // ACT 4: EXTREME 3D TROPHY VAULT — ALL 9 CERTIFICATES (40..64 beats)
+      // =======================================================================
+      if (t < 64 * BEAT) {
+        activateAct("trophy");
+        const curBeat = t / BEAT;
+        let tIdx = TROPHY_SHOTS.findIndex((s) => curBeat >= s.startBeat && curBeat < s.endBeat);
+        if (tIdx === -1) tIdx = TROPHY_SHOTS.length - 1;
+        const shot = TROPHY_SHOTS[tIdx];
+        ensureTrophyMounted(tIdx);
+
+        const lt = t - shot.startBeat * BEAT;
+        const dur = (shot.endBeat - shot.startBeat) * BEAT; // 1.7143s
+        const p = clamp(lt / dur, 0, 1);
+        const enter = easeOutExpo(inv(0, 0.54, lt));
+        const exit = easeInExpo(inv(dur - 0.32, dur, lt));
+
+        document.getElementById("trophy-kin").style.transform = `translate3d(${lerp(160, -520, p).toFixed(1)}px, -50%, 0) rotate(-3deg)`;
+
+        if (shot.mode !== "dual-clash") {
+          const meta = document.getElementById("tr-meta");
+          const frame = document.getElementById("tr-frame");
+          const img = document.getElementById("tr-img");
+          const sheen = document.getElementById("tr-sheen");
+
+          meta.style.opacity = (enter * (1 - exit)).toFixed(3);
+          meta.style.transform = `translate3d(${(lerp(-110, 0, enter) - exit * 140).toFixed(1)}px, -50%, 0)`;
+
+          // Macro-to-Wide Speed-Ramp Slam!
+          const fromDir = shot.mode === "hero-whip" ? -1 : 1;
+          const fx = lerp(580 * fromDir, 0, enter) - exit * 540 * fromDir;
+          const fScale = shot.mode === "hero-gold" ? lerp(1.55, 1.0, enter) : lerp(0.76, 1.0, enter);
+          const fRotY = lerp(-42 * fromDir, -9, enter) + Math.sin(lt * 2.4) * 2.5;
+          frame.style.opacity = (enter * (1 - exit)).toFixed(3);
+          frame.style.transform = `translate3d(${fx.toFixed(1)}px, 0, 0) rotateY(${fRotY.toFixed(2)}deg) rotateX(${lerp(14, 2, enter).toFixed(2)}deg) scale(${(fScale + exit * 0.22).toFixed(3)})`;
+          img.style.transform = `scale(${lerp(1.26, 1.0, easeOutExpo(p)).toFixed(3)})`;
+          sheen.style.transform = `translateX(${lerp(-120, 145, p).toFixed(1)}%)`;
+
+          if (shot.mode === "hero-shutter") {
+            for (let bi = 0; bi < 5; bi++) {
+              const bEl = document.getElementById(`sblade-${bi}`);
+              if (bEl) {
+                const bp = easeOutExpo(inv(bi * 0.045, 0.42 + bi * 0.045, lt));
+                bEl.style.transform = `scaleY(${(1 - bp).toFixed(3)})`;
+              }
+            }
+          }
+        } else {
+          // Opposing 3D Scissor-Clash Dual Certificate Slam!
+          const cL = document.getElementById("tr-left");
+          const cR = document.getElementById("tr-right");
+          const eL = easeOutBack(inv(0, 0.56, lt));
+          const eR = easeOutBack(inv(0.1, 0.66, lt));
+
+          cL.style.opacity = (clamp(eL) * (1 - exit)).toFixed(3);
+          cL.style.transform = `translate3d(${(lerp(-520, 0, clamp(eL)) - exit * 420).toFixed(1)}px, ${(lerp(-140, 0, clamp(eL)) + Math.sin(lt * 2.5) * 8).toFixed(1)}px, 30px) rotateY(${lerp(34, 11, clamp(eL)).toFixed(2)}deg) rotateZ(${lerp(-8, -2, clamp(eL)).toFixed(2)}deg)`;
+
+          cR.style.opacity = (clamp(eR) * (1 - exit)).toFixed(3);
+          cR.style.transform = `translate3d(${(lerp(520, 0, clamp(eR)) + exit * 420).toFixed(1)}px, ${(lerp(140, 0, clamp(eR)) + Math.cos(lt * 2.5) * 8).toFixed(1)}px, 30px) rotateY(${lerp(-34, -11, clamp(eR)).toFixed(2)}deg) rotateZ(${lerp(8, 2, clamp(eR)).toFixed(2)}deg)`;
+        }
+        return;
+      }
+
+      // =======================================================================
+      // ACT 5: CLIMAX — 3D TILTED ORBITAL VORTEX OF ALL 9 CERTIFICATES
+      // (64..72 beats: 27.428s..30.857s)
+      // =======================================================================
+      if (t < 72 * BEAT) {
+        activateAct("vortex");
+        const lt = t - 64 * BEAT;
+        const dur = 8 * BEAT; // 3.4286s
+        const p = clamp(lt / dur, 0, 1);
+        const pull = easeOutExpo(inv(0, 1.15, lt));
+        const out = easeInExpo(inv(dur - 0.36, dur, lt));
+
+        const rig = document.getElementById("vortex-rig");
+        rig.style.transform = `rotateX(${lerp(22, 8, pull).toFixed(2)}deg) rotateZ(${lerp(-12, -3, pull).toFixed(2)}deg) scale(${(lerp(1.85, 1.0, pull) + out * 0.55).toFixed(3)})`;
+
+        const rx = 710;
+        const ry = 365;
+        const spin = lerp(-0.48, 0.34, p);
+
+        for (let i = 0; i < CERTS.length; i++) {
+          const card = document.getElementById(`vcert-${i}`);
+          if (!card) continue;
+          const ang = spin + (i / CERTS.length) * Math.PI * 2;
+          const x = Math.cos(ang) * rx;
+          const y = Math.sin(ang) * ry;
+          const z = Math.sin(ang * 2) * 110;
+          const rY = (-Math.cos(ang) * 20).toFixed(2);
+          card.style.opacity = (1 - out).toFixed(3);
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rY}deg)`;
+        }
+
+        const badge = document.getElementById("vortex-badge");
+        const bIn = easeOutBack(inv(0.24, 0.95, lt));
+        badge.style.opacity = (clamp(bIn) * (1 - out)).toFixed(3);
+        badge.style.transform = `translate(-50%, -50%) scale(${lerp(0.7, 1.0, clamp(bIn)).toFixed(3)})`;
+        return;
+      }
+
+      // =======================================================================
+      // ACT 6: FINALE OUTRO + FADE TO PURE BLACK (72..80 beats: 30.857s..34.286s)
+      // =======================================================================
+      activateAct("outro");
+      const lt = t - 72 * BEAT;
+      const dur = 8 * BEAT;
+      const oIn = easeOutExpo(inv(0, 0.72, lt));
+      const stack = document.getElementById("outro-stack");
+      stack.style.opacity = oIn.toFixed(3);
+      stack.style.transform = `scale(${lerp(1.22, 1.0, oIn).toFixed(3)})`;
+      const sw = document.getElementById("outro-sw");
+      sw.style.transform = `translate(-50%, -50%) scale(${lerp(0.5, 1.35, lt / dur).toFixed(3)})`;
+      sw.style.opacity = ((1 - lt / dur) * 0.65).toFixed(3);
+    };
+  </script>
+</body>
+</html>

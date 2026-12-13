@@ -36,6 +36,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         project: resolve(__dirname, 'project.html'),
         portfolio: resolve(__dirname, 'portfolio.html'),
+        experience: resolve(__dirname, 'experience.html'),
       },
     },
   },

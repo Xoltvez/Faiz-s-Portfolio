@@ -201,3 +201,341 @@ export const projectsData = [
     detailImages: ["/wedoraerawaluyo/wedoraerawaluyo.png"],
   },
 ];
+
+export const experienceData = [
+  {
+    id: "freelance-design-web",
+    category: "freelance",
+    period: "Dec 2025 — Present",
+    period_id: "Des 2025 — Sekarang",
+    location: "Purwokerto, ID",
+    type: "Freelance",
+    type_id: "Freelance",
+    role: "Freelance Designer & Web Developer",
+    role_id: "Freelance Jasa Desain & Web",
+    organization: "Independent Studio",
+    organization_id: "Independen",
+    summary:
+      "Delivering custom UI/UX design, interactive websites, and full-stack digital products tailored to client briefs.",
+    summary_id:
+      "Menangani jasa desain UI/UX, pengembangan website interaktif, dan proyek digital sesuai kebutuhan klien.",
+    highlights: [
+      "Completed 10+ client projects spanning web platforms, landing pages, and UI/UX systems.",
+      "Handled end-to-end discovery, visual design in Figma, frontend interaction, and deployment.",
+    ],
+    highlights_id: [
+      "Menyelesaikan 10+ proyek klien mencakup website bisnis, landing page, hingga sistem UI/UX.",
+      "Menangani proses menyeluruh mulai dari perancangan desain Figma, frontend interaktif, hingga deployment.",
+    ],
+    photos: [],
+  },
+  {
+    id: "akura-creative",
+    category: "freelance",
+    period: "Sep 2025 — Present",
+    period_id: "Sep 2025 — Sekarang",
+    location: "Purwokerto, ID",
+    type: "Freelance",
+    type_id: "Freelance",
+    role: "Creative Designer",
+    role_id: "Creative Designer",
+    organization: "Team Akura Party Planner",
+    organization_id: "Team Akura Party Planner",
+    summary:
+      "Crafting cohesive visual identity, social media feed campaigns, and curated event styling for private celebrations.",
+    summary_id:
+      "Merancang identitas visual feed Instagram dan konsep dekorasi acara untuk berbagai perayaan klien.",
+    highlights: [
+      "Designed brand-consistent Instagram feed visuals for @akura.partyplanner.",
+      "Collaborated on birthday & romantic dinner styling tailored to client themes.",
+    ],
+    highlights_id: [
+      "Mendesain tampilan feed Instagram yang konsisten dan menarik untuk @akura.partyplanner.",
+      "Berpartisipasi dalam penataan dekorasi ulang tahun dan romantic dinner sesuai permintaan klien.",
+    ],
+    photos: [],
+  },
+  {
+    id: "humic-intern",
+    category: "internship",
+    period: "Sep 2024 — Dec 2024",
+    period_id: "Sep 2024 — Des 2024",
+    location: "Remote • Bandung",
+    type: "Internship",
+    type_id: "Magang Remote",
+    role: "UI/UX & Multimedia Designer Intern",
+    role_id: "Magang UI/UX & Multimedia Designer",
+    organization: "HUMIC Engineering Research Center, Telkom University",
+    organization_id: "HUMIC Engineering Research Center, Telkom University",
+    summary:
+      "Remote multimedia & UI/UX internship supporting research center web platforms and international IEEE conference branding.",
+    summary_id:
+      "Program magang remote divisi UI/UX & multimedia untuk pengembangan website pusat riset dan materi konferensi internasional IEEE.",
+    highlights: [
+      "Redesigned the official research center website (humic.telkomuniversity.ac.id).",
+      "Designed official certificates, billboards, banners, book covers, and event collateral for ICICyTA 2024.",
+    ],
+    highlights_id: [
+      "Mendesain ulang tampilan website resmi humic.telkomuniversity.ac.id.",
+      "Merancang sertifikat resmi, baliho, banner, sampul buku, serta poster konferensi internasional ICICyTA 2024.",
+    ],
+    photos: [],
+  },
+  {
+    id: "blindpix-backend",
+    category: "project",
+    period: "Jan 2024 — Mar 2024",
+    period_id: "Jan 2024 — Mar 2024",
+    location: "Purwokerto, ID",
+    type: "Project",
+    type_id: "Proyek Tim",
+    role: "Back-End Developer",
+    role_id: "Back-End Developer",
+    organization: "BlindPix — Color Blind Test Application",
+    organization_id: "BlindPix — Aplikasi Uji Buta Warna",
+    summary:
+      "Engineered backend architecture and user testing workflow for an accessible color-vision screening mobile application.",
+    summary_id:
+      "Mengembangkan arsitektur backend, API, dan alur pengujian pengguna untuk aplikasi mobile tes buta warna.",
+    highlights: [
+      "Built REST APIs and data flows powering Ishihara color-vision assessments.",
+      "Collaborated across interface integration and usability testing with real users.",
+    ],
+    highlights_id: [
+      "Membangun API dan alur data untuk fitur pengujian persepsi warna berbasis Ishihara.",
+      "Berkolaborasi dalam integrasi antarmuka dan pengujian pengguna (user testing).",
+    ],
+    photos: [],
+  },
+  {
+    id: "puskomedia-intern",
+    category: "internship",
+    period: "Apr 2023 — Sep 2023",
+    period_id: "Apr 2023 — Sep 2023",
+    location: "Purwokerto, ID",
+    type: "Internship (PKL)",
+    type_id: "Magang (PKL)",
+    role: "Digital Marketing & Web Design Intern",
+    role_id: "Digital Marketing & Web Design Intern (PKL)",
+    organization: "PT Puskomedia Indonesia Kreatif",
+    organization_id: "PT Puskomedia Indonesia Kreatif",
+    summary:
+      "Completed a 6-month industrial field practice focused on SEO editorial publishing and WordPress web design with Good distinction.",
+    summary_id:
+      "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan pada optimasi artikel SEO dan desain website WordPress dengan predikat BAIK.",
+    highlights: [
+      "Produced and optimized digital articles using structured on-page SEO techniques.",
+      "Designed and customized responsive websites using WordPress.",
+    ],
+    highlights_id: [
+      "Menulis dan mengoptimasi artikel digital menggunakan teknik SEO.",
+      "Merancang dan menyesuaikan desain website menggunakan platform WordPress.",
+    ],
+    photos: [],
+  },
+  {
+    id: "smk-telkom-content",
+    category: "project",
+    period: "Jul 2022 — Jun 2023",
+    period_id: "Jul 2022 — Jun 2023",
+    location: "Purwokerto, ID",
+    type: "Organization",
+    type_id: "Organisasi",
+    role: "Team Content & Production",
+    role_id: "Tim Konten & Produksi",
+    organization: "SMK Telkom Purwokerto",
+    organization_id: "SMK Telkom Purwokerto",
+    summary:
+      "Creative production team responsible for social media design and campaign planning for institutional & external clients.",
+    summary_id:
+      "Tim produksi kreatif yang menangani desain visual media sosial dan perencanaan konten bagi instansi maupun klien eksternal.",
+    highlights: [
+      "Designed visual Instagram feed assets with clean typography and consistent layouts.",
+      "Planned monthly content calendars for partner institutions and client campaigns.",
+    ],
+    highlights_id: [
+      "Merancang desain konten feed Instagram dengan komposisi visual yang konsisten.",
+      "Menyusun perencanaan jadwal konten media sosial untuk instansi dan perusahaan klien.",
+    ],
+    photos: [],
+  },
+];
+
+export const educationData = [
+  {
+    period: "2024 — Present",
+    period_id: "2024 — Sekarang",
+    institution: "Telkom University Purwokerto",
+    institution_id: "Universitas Telkom Purwokerto",
+    major: "B.Sc. in Informatics Engineering (S1 Teknik Informatika)",
+    major_id: "S1 Teknik Informatika",
+    note: "Recipient of Aperti BUMN Partial Scholarship (August 2024)",
+    note_id: "Penerima Beasiswa Parsial Aperti BUMN (Agustus 2024)",
+  },
+  {
+    period: "2021 — 2024",
+    period_id: "2021 — 2024",
+    institution: "SMK Telkom Purwokerto",
+    institution_id: "SMK Telkom Purwokerto",
+    major: "Software Engineering (Rekayasa Perangkat Lunak)",
+    major_id: "Rekayasa Perangkat Lunak (RPL)",
+    note: "Active in UI/UX national competitions & creative production team",
+    note_id: "Aktif di kompetisi nasional UI/UX & tim produksi kreatif",
+  },
+];
+
+export const certificatesData = [
+  {
+    id: "cert-mia-upnvj-2026",
+    category: "competition",
+    title: "Multimedia In Action (MIA) 2026 — Web In Action",
+    title_id: "Multimedia In Action (MIA) 2026 — Web In Action",
+    issuer: 'KSM Multimedia, Faculty of Computer Science, UPN "Veteran" Jakarta',
+    date: "2026",
+    date_id: "2026",
+    badge: "Finalist • Web In Action",
+    badge_id: "Finalis • Web In Action",
+    credentialNo: "4458.760/UN61/STF/FIK/2026",
+    description:
+      'Awarded Certificate of Achievement as Finalist in Web In Action (WIA) for demonstrating creativity, problem-solving, and technical excellence at Multimedia In Action (MIA) 2026: "From Visionaries to Architects of Change".',
+    description_id:
+      'Meraih Certificate of Achievement sebagai Finalis cabang Web In Action (WIA) atas kreativitas, pemecahan masalah, dan keunggulan teknis pada ajang Multimedia In Action (MIA) 2026 oleh KSM Multimedia UPN "Veteran" Jakarta.',
+    image: "/sertifikat/sertif9.jpg",
+  },
+  {
+    id: "cert-icicyta",
+    category: "internship",
+    title: "ICICyTA 2024 — Multimedia Designer Internship",
+    title_id: "ICICyTA 2024 — Magang Multimedia Designer",
+    issuer: "HUMIC Engineering & IEEE Indonesia Section",
+    date: "December 2024",
+    date_id: "Desember 2024",
+    badge: "Certificate of Appreciation",
+    badge_id: "Sertifikat Apresiasi",
+    credentialNo: "The 4th ICICyTA 2024",
+    description:
+      "Awarded for contributing as a Multimedia Designer Intern at The 4th International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA) 2024.",
+    description_id:
+      "Diberikan atas kontribusi sebagai Multimedia Designer Internship pada The 4th International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA) 2024.",
+    image: "/sertifikat/magang 1.png",
+  },
+  {
+    id: "cert-unram-uiux",
+    category: "competition",
+    title: "INFORNATION UI/UX Design National Competition",
+    title_id: "Kompetisi Nasional UI/UX Design INFORNATION",
+    issuer: "HMIF Faculty of Engineering, Universitas Mataram",
+    date: "July 2024",
+    date_id: "Juli 2024",
+    badge: "Semifinalist",
+    badge_id: "Semifinalis",
+    credentialNo: "245/Pan-INF/HMIF/FT-UNRAM/e/VII/2024",
+    description:
+      "Achieved Semifinalist recognition in the 2024 INFORNATION National UI/UX Design Competition organized by Universitas Mataram.",
+    description_id:
+      "Meraih predikat Semifinalis dalam Kompetisi Nasional UI/UX Design INFORNATION 2024 yang diselenggarakan oleh Fakultas Teknik Universitas Mataram.",
+    image: "/sertifikat/sertif3.jpg",
+  },
+  {
+    id: "cert-onpa-silver",
+    category: "competition",
+    title: "National Academic Olympiad (ONPA) — Informatics",
+    title_id: "Olimpiade Nasional Prestasi Akademik (ONPA) — Informatika",
+    issuer: "Lembaga Prestige (ONPA)",
+    date: "December 2023",
+    date_id: "Desember 2023",
+    badge: "Silver Medalist • Grade A",
+    badge_id: "Medali Perak • Predikat A",
+    credentialNo: "1391781/P/PIG/ONPA/XII/2023",
+    description:
+      "Awarded Silver Medal with Grade A distinction in Informatics at the 2023 National Academic Achievement Olympiad (ONPA).",
+    description_id:
+      "Peraih Medali Perak dengan Predikat A bidang Informatika pada ajang Olimpiade Nasional Prestasi Akademik (ONPA) 2023.",
+    image: "/sertifikat/sertif5.png",
+  },
+  {
+    id: "cert-telkom-uiux",
+    category: "training",
+    title: "UI/UX Designer Training Class",
+    title_id: "Pelatihan Profesional UI/UX Designer",
+    issuer: "PT Telkom Indonesia (Persero) Tbk & Telkom PCC",
+    date: "November 2023",
+    date_id: "November 2023",
+    badge: "Industry Training",
+    badge_id: "Pelatihan Industri",
+    credentialNo: "Telkom Prima Cipta Certifia",
+    description:
+      "Completed the intensive UI/UX Designer training program hosted by PT Telkom Indonesia (Persero) Tbk and PT Telkom Prima Cipta Certifia.",
+    description_id:
+      "Menyelesaikan kelas pelatihan intensif UI/UX Designer yang diselenggarakan oleh PT Telkom Indonesia (Persero) Tbk & PT Telkom Prima Cipta Certifia.",
+    image: "/sertifikat/sertif4.png",
+  },
+  {
+    id: "cert-puskomedia-pkl",
+    category: "internship",
+    title: "Industrial Field Practice (PKL) — 6 Months",
+    title_id: "Sertifikat Praktik Kerja Lapangan (PKL) — 6 Bulan",
+    issuer: "PT Puskomedia Indonesia Kreatif",
+    date: "September 2023",
+    date_id: "September 2023",
+    badge: "Internship • Good Distinction",
+    badge_id: "Magang • Predikat BAIK",
+    credentialNo: "055/PUSKO/V-01/IX/2023",
+    description:
+      "Successfully completed a 6-month industrial internship (April–September 2023) at PT Puskomedia Indonesia Kreatif with Good distinction.",
+    description_id:
+      "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan (April–September 2023) di PT Puskomedia Indonesia Kreatif dengan hasil BAIK.",
+    image: "/sertifikat/sertif2.png",
+  },
+  {
+    id: "cert-festida-web",
+    category: "competition",
+    title: "FESTIDA — Web Landing Page Competition",
+    title_id: "FESTIDA — Kompetisi Web Landing Page",
+    issuer: "University of Darussalam Gontor (UNIDA)",
+    date: "January 2024",
+    date_id: "Januari 2024",
+    badge: "Competition Participant",
+    badge_id: "Peserta Kompetisi",
+    credentialNo: "535/UNIDA/FST-h/I/2024",
+    description:
+      "Participated in the Web Landing Page competition at the Informatics Engineering Festival (FESTIDA), University of Darussalam Gontor.",
+    description_id:
+      "Berpartisipasi pada cabang lomba Web Landing Page dalam Festival Teknik Informatika (FESTIDA) Universitas Darussalam Gontor.",
+    image: "/sertifikat/sertif6.png",
+  },
+  {
+    id: "cert-ub-taxation",
+    category: "training",
+    title: "International Taxation Seminar",
+    title_id: "Seminar Internasional Perpajakan",
+    issuer: "HIMAPAJAK, Faculty of Administrative Science, Universitas Brawijaya",
+    date: "September 2025",
+    date_id: "September 2025",
+    badge: "International Seminar",
+    badge_id: "Seminar Internasional",
+    credentialNo: "1544/SPS/PAN.INTERNATIONALTAXATIONSEMINAR/A.I/HIMAPAJAK/X/2025",
+    description:
+      "Participated in the International Taxation Seminar 'Optimizing Customs Systems to Boost Revenue and Facilitate Trade' hosted by Universitas Brawijaya.",
+    description_id:
+      "Peserta International Taxation Seminar bertema 'Optimizing Customs Systems to Boost Revenue and Facilitate Trade' oleh FIA Universitas Brawijaya.",
+    image: "/sertifikat/sertif8.png",
+  },
+  {
+    id: "cert-amikom-uiux",
+    category: "competition",
+    title: "UI/UX Design Competition AMIKOM Surakarta",
+    title_id: "Kompetisi UI/UX Design AMIKOM Surakarta",
+    issuer: "UKM Cyber STMIK AMIKOM Surakarta",
+    date: "August 2022",
+    date_id: "Agustus 2022",
+    badge: "Competition Participant",
+    badge_id: "Peserta Kompetisi",
+    credentialNo: "STMIK AMIKOM Surakarta",
+    description:
+      "Participated in the UI/UX Design Competition organized by UKM Cyber STMIK AMIKOM Surakarta.",
+    description_id:
+      "Berpartisipasi sebagai peserta dalam ajang UI/UX Design Competition yang diselenggarakan oleh UKM Cyber STMIK AMIKOM Surakarta.",
+    image: "/sertifikat/sertif7.png",
+  },
+];
