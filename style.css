@@ -3526,26 +3526,29 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
     display: flex;
     align-items: flex-end;
     justify-content: center;
+    overflow: hidden;
   }
 
   .hero-portrait {
-    height: clamp(270px, 44svh, 400px);
-    max-width: 84vw;
-    width: auto;
+    width: 118vw;
+    max-width: 520px;
+    height: auto;
+    max-height: 60svh;
     object-fit: contain;
     object-position: bottom center;
   }
 
   .hero-vignette {
     display: block;
-    height: 22%;
+    inset: 0;
+    height: auto;
   }
 
   .hanger {
     display: inline-flex;
-    top: 12.5%;
-    height: 4.6em;
-    padding: 0 0.65em 0 1.5em;
+    top: 15%;
+    height: 4.5em;
+    padding: 0 0.65em 0 1.45em;
     gap: 1em;
   }
 
@@ -3554,27 +3557,27 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
   }
 
   .digital-ball {
-    width: 3.35em;
-    height: 3.35em;
+    width: 3.3em;
+    height: 3.3em;
   }
 
   .globe {
-    width: 1.8em;
-    height: 1.8em;
+    width: 1.75em;
+    height: 1.75em;
   }
 
   .hero-role-block {
     position: absolute;
     left: var(--gap-padding);
     right: auto;
-    top: 25.5%;
+    top: 33%;
     padding: 0;
     gap: 0.85em;
     z-index: 6;
   }
 
   .hero-role-title {
-    font-size: 1.55em;
+    font-size: 1.6em;
   }
 
   .big-name {
