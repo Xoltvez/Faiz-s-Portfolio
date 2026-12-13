@@ -1003,16 +1003,18 @@
               img.onload = () => {
                 try {
                   const c = document.createElement("canvas");
-                  c.width = 840;
-                  c.height = 594;
+                  c.width = 1440;
+                  c.height = 1018;
                   const ctx = c.getContext("2d");
+                  ctx.imageSmoothingEnabled = true;
+                  ctx.imageSmoothingQuality = "high";
                   ctx.fillStyle = "#0b0e13";
                   ctx.fillRect(0, 0, c.width, c.height);
                   const sc = Math.min(c.width / img.naturalWidth, c.height / img.naturalHeight);
                   const dw = img.naturalWidth * sc;
                   const dh = img.naturalHeight * sc;
                   ctx.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
-                  thumbMap.set(idx, c.toDataURL("image/jpeg", 0.92));
+                  thumbMap.set(idx, c.toDataURL("image/jpeg", 0.95));
                 } catch {
                   thumbMap.set(idx, encodeURI(cert.src));
                 }
