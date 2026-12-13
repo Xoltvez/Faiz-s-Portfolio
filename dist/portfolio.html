@@ -39,7 +39,7 @@
       } catch (e) {}
     })();
   </script>
-  <script type="module" crossorigin src="/assets/portfolio-C6TcqGCQ.js"></script>
+  <script type="module" crossorigin src="/assets/portfolio-DEWOnyju.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/core-BU-QmKmM.js">
   <link rel="stylesheet" crossorigin href="/assets/core-ComZ_-M3.css">
 </head>
@@ -332,23 +332,7 @@
           </div>
 
           <div class="portfolio-views" id="portfolio-views">
-            <div class="btn btn-circle active" data-view="museum">
-              <button class="btn-click magnetic" data-strength="22" data-strength-text="11" aria-label="3D Museum View"
-                title="3D Museum Gallery">
-                <div class="btn-fill"></div>
-                <span class="btn-text">
-                  <span class="btn-text-inner">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"></path>
-                      <path d="M3 7.5V16.5L12 21L21 16.5V7.5"></path>
-                      <path d="M12 12V21"></path>
-                    </svg>
-                  </span>
-                </span>
-              </button>
-            </div>
-            <div class="btn btn-circle" data-view="list">
+            <div class="btn btn-circle active" data-view="list">
               <button class="btn-click magnetic" data-strength="22" data-strength-text="11" aria-label="List View"
                 title="List View">
                 <div class="btn-fill"></div>
@@ -386,59 +370,11 @@
       </div>
     </section>
 
-    <!-- Work Catalog (3D Museum, List & Grid Modes) -->
+    <!-- Work Catalog (List & Grid Modes) -->
     <section class="work-catalog-section">
-      <!-- 3D Curved Museum Exhibition Hall (Default) -->
-      <div id="work-museum-view" class="museum-wrapper">
-        <div class="museum-stage" id="museum-stage">
-          <!-- Architectural Museum Hall Backdrop (Wall seams, Ceiling Spotlights & Perspective Floor) -->
-          <div class="museum-architecture" aria-hidden="true">
-            <div class="museum-wall-bg"></div>
-            <div class="museum-wall-ribs" id="museum-wall-ribs"></div>
-            <div class="museum-ceiling-lights">
-              <span class="museum-spot spot-left"></span>
-              <span class="museum-spot spot-center"></span>
-              <span class="museum-spot spot-right"></span>
-            </div>
-            <div class="museum-floor-wrap">
-              <div class="museum-floor-plane" id="museum-floor-plane"></div>
-            </div>
-            <div class="museum-side-vignette"></div>
-          </div>
-
-          <!-- 3D Perspective Camera & Curved Rotunda Track -->
-          <div class="museum-viewport" id="museum-viewport">
-            <div class="museum-camera" id="museum-camera">
-              <div class="museum-rotunda" id="museum-rotunda">
-                <!-- Dynamically populated 3D framed exhibits -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Curatorial Plaque & Progress Compass -->
-          <div class="museum-hud-bottom">
-            <div class="museum-active-caption">
-              <div class="museum-caption-meta">
-                <span class="museum-caption-num" id="museum-active-num">EXHIBIT 01</span>
-                <span class="museum-caption-sep">&bull;</span>
-                <span class="museum-caption-role" id="museum-active-role">UI/UX &amp; Backend Dev</span>
-                <span class="museum-caption-sep">&bull;</span>
-                <span class="museum-caption-year" id="museum-active-year">June 2026</span>
-              </div>
-              <h3 class="museum-caption-title" id="museum-active-title">MACABAE</h3>
-              <p class="museum-caption-desc" id="museum-active-desc"></p>
-            </div>
-
-            <div class="museum-compass-wrap">
-              <div class="museum-dots" id="museum-dots" role="tablist" aria-label="Museum Exhibits"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="container">
-        <!-- List Mode -->
-        <div id="work-list-view" class="work-catalog-list" style="display: none;">
+        <!-- List Mode (Default) -->
+        <div id="work-list-view" class="work-catalog-list">
           <div class="work-list-columns-head">
             <h5 class="micro-label" data-i18n="portfolio_page.col_client">Project</h5>
             <h5 class="micro-label" data-i18n="portfolio_page.col_services">Services</h5>
