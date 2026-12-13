@@ -213,8 +213,10 @@ export const experienceData = [
     type_id: "Freelance",
     role: "Freelance Designer & Web Developer",
     role_id: "Freelance Jasa Desain & Web",
-    organization: "Independent Studio",
-    organization_id: "Independen",
+    organization: "Winafa Works — Independent Studio",
+    organization_id: "Winafa Works — Studio Independen",
+    link: "https://www.winafaworks.my.id/",
+    linkLabel: "winafaworks.my.id",
     summary:
       "Delivering custom UI/UX design, interactive websites, and full-stack digital products tailored to client briefs.",
     summary_id:

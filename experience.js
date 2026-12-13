@@ -102,6 +102,17 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>`
           : "";
 
+        const linkHtml = item.link
+          ? `<div class="exp-row-link-wrap">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="exp-row-link">
+                <span>${isId ? "Kunjungi" : "Visit"} ${item.linkLabel || item.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
+                <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>`
+          : "";
+
         return `
           <li class="exp-row">
             <div class="exp-row-left">
@@ -120,6 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <ul class="exp-row-bullets">
                 ${bullets.map((b) => `<li>${b}</li>`).join("")}
               </ul>
+              ${linkHtml}
               ${photosHtml}
             </div>
           </li>
