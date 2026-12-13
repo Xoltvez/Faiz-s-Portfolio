@@ -1181,8 +1181,8 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
 }
 
 .hero-portrait {
-  height: 126vh;
-  max-height: 1240px;
+  height: min(94vh, 880px);
+  max-width: 92vw;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
@@ -1495,7 +1495,7 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
   white-space: nowrap;
   letter-spacing: -0.025em;
   padding-right: 0;
-  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.28);
 }
 
 .big-name .spacer {
@@ -3507,66 +3507,84 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
     padding-top: 1.5em;
   }
 
-  /* Hero Mobile Layout (Clean Typographic Editorial — No Portrait, Grid Only) */
+  /* Hero Mobile Layout (Compact Portrait + Clean Grid, Zero Overlap) */
   .home-header {
     height: 100vh;
     height: 100svh;
-    min-height: 580px;
+    min-height: 620px;
     justify-content: flex-end;
-    padding-bottom: 1.5em;
+    padding-bottom: 1.2em;
   }
 
   .hero-arch-rings .arch-ring,
-  .hero-portrait-wrap,
   .hero-portrait-hitbox,
-  .hero-skills-stage,
-  .hero-vignette {
+  .hero-skills-stage {
     display: none;
+  }
+
+  .hero-portrait-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-portrait {
+    height: clamp(270px, 44svh, 400px);
+    max-width: 84vw;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .hero-vignette {
+    display: block;
+    height: 22%;
   }
 
   .hanger {
     display: inline-flex;
-    top: 25%;
-    height: 4.8em;
-    padding: 0 0.65em 0 1.6em;
-    gap: 1.1em;
+    top: 12.5%;
+    height: 4.6em;
+    padding: 0 0.65em 0 1.5em;
+    gap: 1em;
   }
 
   .hanger p {
-    font-size: 0.82em;
+    font-size: 0.8em;
   }
 
   .digital-ball {
-    width: 3.5em;
-    height: 3.5em;
+    width: 3.35em;
+    height: 3.35em;
   }
 
   .globe {
-    width: 1.9em;
-    height: 1.9em;
+    width: 1.8em;
+    height: 1.8em;
   }
 
   .hero-role-block {
-    position: relative;
+    position: absolute;
+    left: var(--gap-padding);
     right: auto;
-    top: auto;
-    padding: 0 var(--gap-padding) 1.8em var(--gap-padding);
-    gap: 1.05em;
-    order: 2;
+    top: 25.5%;
+    padding: 0;
+    gap: 0.85em;
+    z-index: 6;
   }
 
   .hero-role-title {
-    font-size: 1.75em;
+    font-size: 1.55em;
   }
 
   .big-name {
-    padding-bottom: 1.2em;
+    padding-bottom: 0.85em;
     order: 3;
   }
 
   .big-name h1,
   .big-name .h1-clone {
-    font-size: 25vw;
+    font-size: 24vw;
   }
 
   .hero-skill-node.node-l1 {
@@ -4016,7 +4034,7 @@ html[data-theme="dark"] .hero-arrow {
 html[data-theme="dark"] .big-name h1,
 html[data-theme="dark"] .big-name .h1-clone {
   color: #ffffff;
-  text-shadow: 0 6px 32px rgba(6, 10, 20, 0.55);
+  text-shadow: 0 4px 20px rgba(6, 10, 20, 0.28);
 }
 
 html[data-theme="dark"] .big-name .spacer {
