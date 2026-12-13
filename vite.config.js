@@ -30,6 +30,11 @@ function cleanUrlsPlugin() {
 
 export default defineConfig({
   plugins: [cleanUrlsPlugin()],
+  server: {
+    watch: {
+      ignored: ['**/.figma-export*'],
+    },
+  },
   build: {
     rollupOptions: {
       input: {

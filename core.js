@@ -141,7 +141,7 @@ function runCircularThemeTransition(nextTheme, triggerEl) {
     veil.className = "theme-ripple-fallback";
     veil.style.left = `${x}px`;
     veil.style.top = `${y}px`;
-    veil.style.backgroundColor = nextTheme === "dark" ? "#0a0a0c" : "#ffffff";
+    veil.style.backgroundColor = nextTheme === "dark" ? "#131b2b" : "#ffffff";
     document.body.appendChild(veil);
 
     const targetScale = (maxRadius * 2.1) / 20;
