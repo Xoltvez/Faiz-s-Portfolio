@@ -10,4 +10,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://faiz-azzahra-portfolio.vercel.app/sitemap.xml
+Sitemap: https://www.faizportfolio.my.id/sitemap.xml

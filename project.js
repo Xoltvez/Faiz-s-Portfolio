@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (el) el.setAttribute(attr, val);
     };
 
-    const siteOrigin = "https://faiz-azzahra-portfolio.vercel.app";
+    const siteOrigin = "https://www.faizportfolio.my.id";
     const projectUrl = `${siteOrigin}/portfolio/${project.slug}`;
     const imgPath = project.image?.startsWith("/") ? project.image : `/${project.image || "profile.png"}`;
     const fullImg = `${siteOrigin}${imgPath}`;
