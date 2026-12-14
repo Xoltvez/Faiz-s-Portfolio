@@ -756,20 +756,20 @@ function initHorizontalShowcase() {
   const cardBg = getMatteColor();
   const upperItems = [
     { src: "/macabae/macabaeplay.mp4", type: "video", bg: cardBg, slug: "macabae", title: "MACABAE" },
-    { src: "/hematcuy/hematcuy1.png", type: "image", bg: cardBg, slug: "hematcuy", title: "HEMATCUY" },
-    { src: "/taksibarang/taksibarang.png", type: "image", bg: cardBg, slug: "taksi-barang", title: "TAKSI BARANG" },
-    { src: "/thriftspace/thriftspace.png", type: "image", bg: cardBg, slug: "thrift-space", title: "THRIFT SPACE" },
-    { src: "/makaronilestari/makaronilestari.png", type: "image", bg: cardBg, slug: "makaroni-lestari", title: "MAKARONI KEJU LESTARI" },
-    { src: "/humic/humic.png", type: "image", bg: cardBg, slug: "internship-humic-engineering", title: "INTERNSHIP HUMIC ENGINEERING" },
+    { src: "/hematcuy/hematcuy1.webp", type: "image", bg: cardBg, slug: "hematcuy", title: "HEMATCUY" },
+    { src: "/taksibarang/taksibarang.webp", type: "image", bg: cardBg, slug: "taksi-barang", title: "TAKSI BARANG" },
+    { src: "/thriftspace/thriftspace.webp", type: "image", bg: cardBg, slug: "thrift-space", title: "THRIFT SPACE" },
+    { src: "/makaronilestari/makaronilestari.webp", type: "image", bg: cardBg, slug: "makaroni-lestari", title: "MAKARONI KEJU LESTARI" },
+    { src: "/humic/humic.webp", type: "image", bg: cardBg, slug: "internship-humic-engineering", title: "INTERNSHIP HUMIC ENGINEERING" },
   ];
 
   const lowerItems = [
-    { src: "/wedoraerawaluyo/wedoraerawaluyo.png", type: "image", bg: cardBg, slug: "wedora-era-waluyo", title: "WEDORA ERA WALUYO" },
-    { src: "/akurapartyplanner/akurapartyplanner.png", type: "image", bg: cardBg, slug: "akura-party-planner", title: "AKURA PARTY PLANNER" },
+    { src: "/wedoraerawaluyo/wedoraerawaluyo.webp", type: "image", bg: cardBg, slug: "wedora-era-waluyo", title: "WEDORA ERA WALUYO" },
+    { src: "/akurapartyplanner/akurapartyplanner.webp", type: "image", bg: cardBg, slug: "akura-party-planner", title: "AKURA PARTY PLANNER" },
     { src: "/macabae/macabaeplay1.mp4", type: "video", bg: cardBg, slug: "macabae", title: "MACABAE" },
-    { src: "/nextdesign/nextdesign.png", type: "image", bg: cardBg, slug: "next-design", title: "NEXT DESIGN" },
-    { src: "/reesen/reesen.png", type: "image", bg: cardBg, slug: "reesen", title: "REESEN" },
-    { src: "/blindpix/blindpix.png", type: "image", bg: cardBg, slug: "blindpix", title: "BLINDPIX" },
+    { src: "/nextdesign/nextdesign.webp", type: "image", bg: cardBg, slug: "next-design", title: "NEXT DESIGN" },
+    { src: "/reesen/reesen.webp", type: "image", bg: cardBg, slug: "reesen", title: "REESEN" },
+    { src: "/blindpix/blindpix.webp", type: "image", bg: cardBg, slug: "blindpix", title: "BLINDPIX" },
   ];
 
   const renderTile = (item) => {

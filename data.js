@@ -11,11 +11,11 @@ export const projectsData = [
     description_id:
       "Makaroni Keju Lestari adalah produk UMKM yang menjual camilan makaroni dengan sistem pemesanan via website terintegrasi langsung ke WhatsApp.",
     link: "https://makaroni-lestari-purwokerto.vercel.app/",
-    image: "/makaronilestari/makaronilestari.png",
+    image: "/makaronilestari/makaronilestari.webp",
     mockupType: "laptop",
     detailImages: [
       "/makaronilestari/makaroni-demo.mp4",
-      "/makaronilestari/makaronilestari.png",
+      "/makaronilestari/makaronilestari.webp",
     ],
   },
   {
@@ -30,9 +30,9 @@ export const projectsData = [
     description_id:
       "Website manajemen booking pernikahan terintegrasi untuk mengelola data pelanggan, jadwal acara, dan checklist inventaris perlengkapan guna memastikan operasional acara yang praktis dan terorganisir.",
     link: "",
-    image: "/wedoraerawaluyo/wedoraerawaluyo.png",
+    image: "/wedoraerawaluyo/wedoraerawaluyo.webp",
     mockupType: "laptop",
-    detailImages: ["/wedoraerawaluyo/wedoraerawaluyo.png"],
+    detailImages: ["/wedoraerawaluyo/wedoraerawaluyo.webp"],
   },
   {
     title: "HEMATCUY",
@@ -46,9 +46,9 @@ export const projectsData = [
     description_id:
       "Pengembangan website manajemen keuangan pribadi untuk mencatat dan melacak pemasukan serta pengeluaran harian.",
     link: "https://www.hematcuy.com",
-    image: "/hematcuy/hematcuy1.png",
+    image: "/hematcuy/hematcuy1.webp",
     mockupType: "laptop",
-    detailImages: ["/hematcuy/hematcuy2.png"],
+    detailImages: ["/hematcuy/hematcuy2.webp"],
   },
   {
     title: "MACABAE",
@@ -62,12 +62,12 @@ export const projectsData = [
     description_id:
       "Pengembangan aplikasi perpustakaan digital untuk memfasilitasi peminjaman dan pengelolaan buku secara efisien.",
     link: "",
-    image: "/macabae/macabae.png",
+    image: "/macabae/macabae.webp",
     mockupType: "laptop",
     detailImages: [
-      "/macabae/macabae.png",
+      "/macabae/macabae.webp",
       "/macabae/macabaeplay1.mp4",
-      "/macabae/macabae1.png",
+      "/macabae/macabae1.webp",
     ],
   },
   {
@@ -81,12 +81,12 @@ export const projectsData = [
       "Designing user interface and user experience for a clothing thrift marketplace application.",
     description_id:
       "Perancangan UI/UX menyeluruh untuk aplikasi marketplace belanja pakaian bekas (thrifting) yang ramah pengguna.",
-    image: "/thriftspace/thriftspace.png",
+    image: "/thriftspace/thriftspace.webp",
     mockupType: "phone",
     detailImages: [
-      "/thriftspace/Onboarding.png",
-      "/thriftspace/Detail Produk.png",
-      "/thriftspace/Payment.png",
+      "/thriftspace/Onboarding.webp",
+      "/thriftspace/Detail Produk.webp",
+      "/thriftspace/Payment.webp",
     ],
   },
   {
@@ -101,12 +101,12 @@ export const projectsData = [
     description_id:
       "Desain antarmuka pengguna dan pengujian kualitas (QA) untuk aplikasi logistik pengiriman kargo dan angkutan barang.",
     link: "https://play.google.com/store/apps/details?id=com.taksibarang&pcampaignid=web_share",
-    image: "/taksibarang/taksibarang.png",
+    image: "/taksibarang/taksibarang.webp",
     mockupType: "phone",
     detailImages: [
-      "/taksibarang/taksibarang1.png",
-      "/taksibarang/taksibarang2.png",
-      "/taksibarang/taksibarang3.png",
+      "/taksibarang/taksibarang1.webp",
+      "/taksibarang/taksibarang2.webp",
+      "/taksibarang/taksibarang3.webp",
     ],
   },
   {
@@ -121,7 +121,7 @@ export const projectsData = [
     description_id:
       "Akura Party Planner adalah penyedia jasa dekorasi acara pesta dan ulang tahun. Saya merancang desain visual feed Instagram profesional untuk Akura Party Planner.",
     link: "https://www.instagram.com/akura.partyplanner/",
-    image: "/akurapartyplanner/akurapartyplanner.png",
+    image: "/akurapartyplanner/akurapartyplanner.webp",
     detailImages: [],
   },
   {
@@ -136,7 +136,7 @@ export const projectsData = [
     description_id:
       "Jeruji Inspirasi adalah kampanye humas berkolaborasi dengan Fakultas Ilmu Komunikasi Universitas Jenderal Soedirman, di mana saya berperan sebagai tim kreatif desain.",
     link: "https://www.instagram.com/jerujinspirasi_/",
-    image: "/jerujiinspirasi/jerujiinspirasi.png",
+    image: "/jerujiinspirasi/jerujiinspirasi.webp",
     detailImages: [],
   },
   {
@@ -151,7 +151,7 @@ export const projectsData = [
     description_id:
       "Next Design adalah akun media sosial personal yang membagikan konten tutorial Figma serta panduan pembuatan komponen antarmuka modern.",
     link: "https://www.instagram.com/next.design.id/",
-    image: "/nextdesign/nextdesign.png",
+    image: "/nextdesign/nextdesign.webp",
     mockupType: "laptop",
     detailImages: [],
   },
@@ -166,7 +166,7 @@ export const projectsData = [
       "A remote internship within the multimedia designer division, where my responsibilities included designing book covers, certificates, billboards, and other related materials.",
     description_id:
       "Program magang remote divisi multimedia designer, dengan tanggung jawab merancang sampul buku, sertifikat, baliho, serta materi publikasi visual lainnya.",
-    image: "/humic/humic.png",
+    image: "/humic/humic.webp",
     mockupType: "laptop",
     detailImages: [],
   },
@@ -181,7 +181,7 @@ export const projectsData = [
       "Blindpix is an innovative mobile application designed to allow users to easily and accurately test and understand their color vision capabilities.",
     description_id:
       "Blindpix adalah aplikasi mobile inovatif yang dirancang untuk membantu pengguna menguji dan memahami kemampuan persepsi penglihatan warna secara akurat.",
-    image: "/blindpix/blindpix.png",
+    image: "/blindpix/blindpix.webp",
     mockupType: "laptop",
     detailImages: [],
   },
@@ -196,7 +196,7 @@ export const projectsData = [
       "Reesen is a mobile travel application that assists users with their trips, including booking hotels, purchasing flight tickets, and more.",
     description_id:
       "Reesen adalah aplikasi perjalanan mobile yang membantu wisatawan merencanakan liburan, mulai dari pemesanan hotel hingga tiket transportasi.",
-    image: "/reesen/reesen.png",
+    image: "/reesen/reesen.webp",
     mockupType: "laptop",
     detailImages: [],
   },
@@ -206,8 +206,8 @@ export const experienceData = [
   {
     id: "freelance-design-web",
     category: "freelance",
-    period: "Dec 2025 — Present",
-    period_id: "Des 2025 — Sekarang",
+    period: "Dec 2025 â€” Present",
+    period_id: "Des 2025 â€” Sekarang",
     location: "Purwokerto, ID",
     type: "Freelance",
     type_id: "Freelance",
@@ -238,32 +238,32 @@ export const experienceData = [
     ],
     photos: [
       {
-        src: "/pengalaman/winafaworks.png",
-        caption: "Winafa Works — Official Freelance Studio Website",
-        caption_id: "Winafa Works — Website Resmi Studio Freelance",
+        src: "/pengalaman/winafaworks.webp",
+        caption: "Winafa Works â€” Official Freelance Studio Website",
+        caption_id: "Winafa Works â€” Website Resmi Studio Freelance",
       },
       {
-        src: "/makaronilestari/makaronilestari.png",
-        caption: "Client Web App — Makaroni Keju Lestari Purwokerto",
-        caption_id: "Website Klien — Makaroni Keju Lestari Purwokerto",
+        src: "/makaronilestari/makaronilestari.webp",
+        caption: "Client Web App â€” Makaroni Keju Lestari Purwokerto",
+        caption_id: "Website Klien â€” Makaroni Keju Lestari Purwokerto",
       },
       {
-        src: "/wedoraerawaluyo/wedoraerawaluyo.png",
-        caption: "Client Platform — Wedora Era Waluyo Booking System",
-        caption_id: "Platform Klien — Sistem Booking Wedora Era Waluyo",
+        src: "/wedoraerawaluyo/wedoraerawaluyo.webp",
+        caption: "Client Platform â€” Wedora Era Waluyo Booking System",
+        caption_id: "Platform Klien â€” Sistem Booking Wedora Era Waluyo",
       },
       {
-        src: "/hematcuy/hematcuy1.png",
-        caption: "Fullstack Laravel App — HematCuy Finance Tracker",
-        caption_id: "Aplikasi Fullstack Laravel — HematCuy",
+        src: "/hematcuy/hematcuy1.webp",
+        caption: "Fullstack Laravel App â€” HematCuy Finance Tracker",
+        caption_id: "Aplikasi Fullstack Laravel â€” HematCuy",
       },
     ],
   },
   {
     id: "akura-creative",
     category: "freelance",
-    period: "Sep 2025 — Present",
-    period_id: "Sep 2025 — Sekarang",
+    period: "Sep 2025 â€” Present",
+    period_id: "Sep 2025 â€” Sekarang",
     location: "Purwokerto, ID",
     type: "Freelance",
     type_id: "Freelance",
@@ -294,18 +294,18 @@ export const experienceData = [
     ],
     photos: [
       {
-        src: "/akurapartyplanner/akurapartyplanner.png",
-        caption: "Instagram Visual Feed — @akura.partyplanner",
-        caption_id: "Desain Feed Instagram — @akura.partyplanner",
+        src: "/akurapartyplanner/akurapartyplanner.webp",
+        caption: "Instagram Visual Feed â€” @akura.partyplanner",
+        caption_id: "Desain Feed Instagram â€” @akura.partyplanner",
       },
     ],
   },
   {
     id: "humic-intern",
     category: "internship",
-    period: "Sep 2024 — Dec 2024",
-    period_id: "Sep 2024 — Des 2024",
-    location: "Remote • Bandung",
+    period: "Sep 2024 â€” Dec 2024",
+    period_id: "Sep 2024 â€” Des 2024",
+    location: "Remote â€¢ Bandung",
     type: "Internship",
     type_id: "Magang Remote",
     role: "UI/UX & Multimedia Designer Intern",
@@ -334,37 +334,37 @@ export const experienceData = [
     ],
     photos: [
       {
-        src: "/humic/humic.png",
+        src: "/humic/humic.webp",
         caption: "ICICyTA 2024 Visual Collateral & HUMIC Multimedia Works",
         caption_id: "Karya Publikasi Visual ICICyTA 2024 & HUMIC Engineering",
       },
       {
-        src: "/sertifikat/magang 1.png",
-        caption: "Official Certificate of Appreciation — ICICyTA 2024",
-        caption_id: "Sertifikat Apresiasi Resmi — ICICyTA 2024",
+        src: "/sertifikat/magang 1.webp",
+        caption: "Official Certificate of Appreciation â€” ICICyTA 2024",
+        caption_id: "Sertifikat Apresiasi Resmi â€” ICICyTA 2024",
       },
     ],
   },
   {
     id: "blindpix-backend",
     category: "project",
-    period: "Jan 2024 — Mar 2024",
-    period_id: "Jan 2024 — Mar 2024",
+    period: "Jan 2024 â€” Mar 2024",
+    period_id: "Jan 2024 â€” Mar 2024",
     location: "Purwokerto, ID",
     type: "Project",
     type_id: "Proyek Tim",
     role: "Back-End Developer",
     role_id: "Back-End Developer",
-    organization: "BlindPix — Color Blind Test Application",
-    organization_id: "BlindPix — Aplikasi Uji Buta Warna",
+    organization: "BlindPix â€” Color Blind Test Application",
+    organization_id: "BlindPix â€” Aplikasi Uji Buta Warna",
     summary:
       "Engineered backend architecture and user testing workflow for an accessible color-vision screening mobile application.",
     summary_id:
       "Mengembangkan arsitektur backend, API, dan alur pengujian pengguna untuk aplikasi mobile tes buta warna.",
     details:
-      "Served as Back-End Developer in a cross-functional engineering team building BlindPix — a mobile application empowering users to perform accessible Ishihara color-vision tests and receive structured diagnostic summaries.",
+      "Served as Back-End Developer in a cross-functional engineering team building BlindPix â€” a mobile application empowering users to perform accessible Ishihara color-vision tests and receive structured diagnostic summaries.",
     details_id:
-      "Berperan sebagai Back-End Developer dalam tim pengembangan lintas disiplin untuk membangun BlindPix — aplikasi mobile yang memudahkan pengguna melakukan tes persepsi warna berbasis metode Ishihara secara akurat dan mudah dipahami.",
+      "Berperan sebagai Back-End Developer dalam tim pengembangan lintas disiplin untuk membangun BlindPix â€” aplikasi mobile yang memudahkan pengguna melakukan tes persepsi warna berbasis metode Ishihara secara akurat dan mudah dipahami.",
     skills: ["REST API", "Backend Architecture", "MySQL", "API Integration", "User Testing"],
     highlights: [
       "Built REST APIs and data flows powering Ishihara color-vision assessments.",
@@ -378,7 +378,7 @@ export const experienceData = [
     ],
     photos: [
       {
-        src: "/blindpix/blindpix.png",
+        src: "/blindpix/blindpix.webp",
         caption: "BlindPix Mobile Application Showcase",
         caption_id: "Tampilan Aplikasi Mobile BlindPix",
       },
@@ -387,8 +387,8 @@ export const experienceData = [
   {
     id: "puskomedia-intern",
     category: "internship",
-    period: "Apr 2023 — Sep 2023",
-    period_id: "Apr 2023 — Sep 2023",
+    period: "Apr 2023 â€” Sep 2023",
+    period_id: "Apr 2023 â€” Sep 2023",
     location: "Purwokerto, ID",
     type: "Internship (PKL)",
     type_id: "Magang (PKL)",
@@ -418,17 +418,17 @@ export const experienceData = [
     ],
     photos: [
       {
-        src: "/sertifikat/sertif2.png",
-        caption: "Official 6-Month Internship Certificate — PT Puskomedia Indonesia Kreatif",
-        caption_id: "Sertifikat PKL 6 Bulan — PT Puskomedia Indonesia Kreatif",
+        src: "/sertifikat/sertif2.webp",
+        caption: "Official 6-Month Internship Certificate â€” PT Puskomedia Indonesia Kreatif",
+        caption_id: "Sertifikat PKL 6 Bulan â€” PT Puskomedia Indonesia Kreatif",
       },
     ],
   },
   {
     id: "smk-telkom-content",
     category: "project",
-    period: "Jul 2022 — Jun 2023",
-    period_id: "Jul 2022 — Jun 2023",
+    period: "Jul 2022 â€” Jun 2023",
+    period_id: "Jul 2022 â€” Jun 2023",
     location: "Purwokerto, ID",
     type: "Organization",
     type_id: "Organisasi",
@@ -441,9 +441,9 @@ export const experienceData = [
     summary_id:
       "Tim produksi kreatif yang menangani desain visual media sosial dan perencanaan konten bagi instansi maupun klien eksternal.",
     details:
-      "Part of SMK Telkom Purwokerto's creative production unit managing institutional storytelling, editorial social feeds, and external client visual campaigns — building strong fundamentals in layout grids, typography, and consistent content scheduling.",
+      "Part of SMK Telkom Purwokerto's creative production unit managing institutional storytelling, editorial social feeds, and external client visual campaigns â€” building strong fundamentals in layout grids, typography, and consistent content scheduling.",
     details_id:
-      "Bagian dari unit produksi kreatif SMK Telkom Purwokerto yang mengelola konten visual instansi serta kampanye media sosial bagi klien eksternal — mengasah fondasi kuat di bidang grid tata letak, tipografi, dan manajemen kalender konten.",
+      "Bagian dari unit produksi kreatif SMK Telkom Purwokerto yang mengelola konten visual instansi serta kampanye media sosial bagi klien eksternal â€” mengasah fondasi kuat di bidang grid tata letak, tipografi, dan manajemen kalender konten.",
     skills: ["Content Production", "Social Media Design", "Editorial Calendar", "Photoshop & Canva"],
     highlights: [
       "Designed visual Instagram feed assets with clean typography and consistent layouts.",
@@ -461,8 +461,8 @@ export const experienceData = [
 
 export const educationData = [
   {
-    period: "2024 — Present",
-    period_id: "2024 — Sekarang",
+    period: "2024 â€” Present",
+    period_id: "2024 â€” Sekarang",
     institution: "Telkom University Purwokerto",
     institution_id: "Universitas Telkom Purwokerto",
     major: "B.Sc. in Informatics Engineering (S1 Teknik Informatika)",
@@ -471,8 +471,8 @@ export const educationData = [
     note_id: "Penerima Beasiswa Parsial Aperti BUMN (Agustus 2024)",
   },
   {
-    period: "2021 — 2024",
-    period_id: "2021 — 2024",
+    period: "2021 â€” 2024",
+    period_id: "2021 â€” 2024",
     institution: "SMK Telkom Purwokerto",
     institution_id: "SMK Telkom Purwokerto",
     major: "Software Engineering (Rekayasa Perangkat Lunak)",
@@ -486,26 +486,26 @@ export const certificatesData = [
   {
     id: "cert-mia-upnvj-2026",
     category: "competition",
-    title: "Multimedia In Action (MIA) 2026 — Web In Action",
-    title_id: "Multimedia In Action (MIA) 2026 — Web In Action",
+    title: "Multimedia In Action (MIA) 2026 â€” Web In Action",
+    title_id: "Multimedia In Action (MIA) 2026 â€” Web In Action",
     issuer: 'KSM Multimedia, Faculty of Computer Science, UPN "Veteran" Jakarta',
     date: "2026",
     date_id: "2026",
-    badge: "Finalist • Web In Action",
-    badge_id: "Finalis • Web In Action",
+    badge: "Finalist â€¢ Web In Action",
+    badge_id: "Finalis â€¢ Web In Action",
     credentialNo: "4458.760/UN61/STF/FIK/2026",
     description:
       'Awarded Certificate of Achievement as Finalist in Web In Action (WIA) for demonstrating creativity, problem-solving, and technical excellence at Multimedia In Action (MIA) 2026: "From Visionaries to Architects of Change".',
     description_id:
       'Meraih Certificate of Achievement sebagai Finalis cabang Web In Action (WIA) atas kreativitas, pemecahan masalah, dan keunggulan teknis pada ajang Multimedia In Action (MIA) 2026 oleh KSM Multimedia UPN "Veteran" Jakarta.',
-    image: "/sertifikat/sertif9.jpg",
+    image: "/sertifikat/sertif9.webp",
     photos: [],
   },
   {
     id: "cert-icicyta",
     category: "internship",
-    title: "ICICyTA 2024 — Multimedia Designer Internship",
-    title_id: "ICICyTA 2024 — Magang Multimedia Designer",
+    title: "ICICyTA 2024 â€” Multimedia Designer Internship",
+    title_id: "ICICyTA 2024 â€” Magang Multimedia Designer",
     issuer: "HUMIC Engineering & IEEE Indonesia Section",
     date: "December 2024",
     date_id: "Desember 2024",
@@ -516,10 +516,10 @@ export const certificatesData = [
       "Awarded for contributing as a Multimedia Designer Intern at The 4th International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA) 2024.",
     description_id:
       "Diberikan atas kontribusi sebagai Multimedia Designer Internship pada The 4th International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA) 2024.",
-    image: "/sertifikat/magang 1.png",
+    image: "/sertifikat/magang 1.webp",
     photos: [
       {
-        src: "/humic/humic.png",
+        src: "/humic/humic.webp",
         caption: "ICICyTA 2024 Conference Visual Collateral & HUMIC Works",
         caption_id: "Dokumentasi Karya Visual Konferensi ICICyTA 2024 & HUMIC",
       },
@@ -540,25 +540,25 @@ export const certificatesData = [
       "Achieved Semifinalist recognition in the 2024 INFORNATION National UI/UX Design Competition organized by Universitas Mataram.",
     description_id:
       "Meraih predikat Semifinalis dalam Kompetisi Nasional UI/UX Design INFORNATION 2024 yang diselenggarakan oleh Fakultas Teknik Universitas Mataram.",
-    image: "/sertifikat/sertif3.jpg",
+    image: "/sertifikat/sertif3.webp",
     photos: [],
   },
   {
     id: "cert-onpa-silver",
     category: "competition",
-    title: "National Academic Olympiad (ONPA) — Informatics",
-    title_id: "Olimpiade Nasional Prestasi Akademik (ONPA) — Informatika",
+    title: "National Academic Olympiad (ONPA) â€” Informatics",
+    title_id: "Olimpiade Nasional Prestasi Akademik (ONPA) â€” Informatika",
     issuer: "Lembaga Prestige (ONPA)",
     date: "December 2023",
     date_id: "Desember 2023",
-    badge: "Silver Medalist • Grade A",
-    badge_id: "Medali Perak • Predikat A",
+    badge: "Silver Medalist â€¢ Grade A",
+    badge_id: "Medali Perak â€¢ Predikat A",
     credentialNo: "1391781/P/PIG/ONPA/XII/2023",
     description:
       "Awarded Silver Medal with Grade A distinction in Informatics at the 2023 National Academic Achievement Olympiad (ONPA).",
     description_id:
       "Peraih Medali Perak dengan Predikat A bidang Informatika pada ajang Olimpiade Nasional Prestasi Akademik (ONPA) 2023.",
-    image: "/sertifikat/sertif5.png",
+    image: "/sertifikat/sertif5.webp",
     photos: [],
   },
   {
@@ -576,32 +576,32 @@ export const certificatesData = [
       "Completed the intensive UI/UX Designer training program hosted by PT Telkom Indonesia (Persero) Tbk and PT Telkom Prima Cipta Certifia.",
     description_id:
       "Menyelesaikan kelas pelatihan intensif UI/UX Designer yang diselenggarakan oleh PT Telkom Indonesia (Persero) Tbk & PT Telkom Prima Cipta Certifia.",
-    image: "/sertifikat/sertif4.png",
+    image: "/sertifikat/sertif4.webp",
     photos: [],
   },
   {
     id: "cert-puskomedia-pkl",
     category: "internship",
-    title: "Industrial Field Practice (PKL) — 6 Months",
-    title_id: "Sertifikat Praktik Kerja Lapangan (PKL) — 6 Bulan",
+    title: "Industrial Field Practice (PKL) â€” 6 Months",
+    title_id: "Sertifikat Praktik Kerja Lapangan (PKL) â€” 6 Bulan",
     issuer: "PT Puskomedia Indonesia Kreatif",
     date: "September 2023",
     date_id: "September 2023",
-    badge: "Internship • Good Distinction",
-    badge_id: "Magang • Predikat BAIK",
+    badge: "Internship â€¢ Good Distinction",
+    badge_id: "Magang â€¢ Predikat BAIK",
     credentialNo: "055/PUSKO/V-01/IX/2023",
     description:
-      "Successfully completed a 6-month industrial internship (April–September 2023) at PT Puskomedia Indonesia Kreatif with Good distinction.",
+      "Successfully completed a 6-month industrial internship (Aprilâ€“September 2023) at PT Puskomedia Indonesia Kreatif with Good distinction.",
     description_id:
-      "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan (April–September 2023) di PT Puskomedia Indonesia Kreatif dengan hasil BAIK.",
-    image: "/sertifikat/sertif2.png",
+      "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan (Aprilâ€“September 2023) di PT Puskomedia Indonesia Kreatif dengan hasil BAIK.",
+    image: "/sertifikat/sertif2.webp",
     photos: [],
   },
   {
     id: "cert-festida-web",
     category: "competition",
-    title: "FESTIDA — Web Landing Page Competition",
-    title_id: "FESTIDA — Kompetisi Web Landing Page",
+    title: "FESTIDA â€” Web Landing Page Competition",
+    title_id: "FESTIDA â€” Kompetisi Web Landing Page",
     issuer: "University of Darussalam Gontor (UNIDA)",
     date: "January 2024",
     date_id: "Januari 2024",
@@ -612,7 +612,7 @@ export const certificatesData = [
       "Participated in the Web Landing Page competition at the Informatics Engineering Festival (FESTIDA), University of Darussalam Gontor.",
     description_id:
       "Berpartisipasi pada cabang lomba Web Landing Page dalam Festival Teknik Informatika (FESTIDA) Universitas Darussalam Gontor.",
-    image: "/sertifikat/sertif6.png",
+    image: "/sertifikat/sertif6.webp",
     photos: [],
   },
   {
@@ -630,7 +630,7 @@ export const certificatesData = [
       "Participated in the International Taxation Seminar 'Optimizing Customs Systems to Boost Revenue and Facilitate Trade' hosted by Universitas Brawijaya.",
     description_id:
       "Peserta International Taxation Seminar bertema 'Optimizing Customs Systems to Boost Revenue and Facilitate Trade' oleh FIA Universitas Brawijaya.",
-    image: "/sertifikat/sertif8.png",
+    image: "/sertifikat/sertif8.webp",
     photos: [],
   },
   {
@@ -648,7 +648,7 @@ export const certificatesData = [
       "Participated in the UI/UX Design Competition organized by UKM Cyber STMIK AMIKOM Surakarta.",
     description_id:
       "Berpartisipasi sebagai peserta dalam ajang UI/UX Design Competition yang diselenggarakan oleh UKM Cyber STMIK AMIKOM Surakarta.",
-    image: "/sertifikat/sertif7.png",
+    image: "/sertifikat/sertif7.webp",
     photos: [],
   },
 ];

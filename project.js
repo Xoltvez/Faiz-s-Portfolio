@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const siteOrigin = "https://www.faizportfolio.my.id";
     const projectUrl = `${siteOrigin}/portfolio/${project.slug}`;
-    const imgPath = project.image?.startsWith("/") ? project.image : `/${project.image || "profile.png"}`;
+    const imgPath = project.image?.startsWith("/") ? project.image : `/${project.image || "og-preview.jpg"}`;
     const fullImg = `${siteOrigin}${imgPath}`;
 
     setMeta("meta-desc", "content", `${projectDesc} — Karya Faiz (Faiz Az-Zahra Winanto Putra).`);
