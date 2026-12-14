@@ -238,6 +238,11 @@ export const experienceData = [
     ],
     photos: [
       {
+        src: "/pengalaman/winafaworks.png",
+        caption: "Winafa Works — Official Freelance Studio Website",
+        caption_id: "Winafa Works — Website Resmi Studio Freelance",
+      },
+      {
         src: "/makaronilestari/makaronilestari.png",
         caption: "Client Web App — Makaroni Keju Lestari Purwokerto",
         caption_id: "Website Klien — Makaroni Keju Lestari Purwokerto",

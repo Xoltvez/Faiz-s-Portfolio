@@ -187,11 +187,11 @@
     }
     .title-sub {
       margin-top: 14px;
-      font-size: 74px;
+      font-size: 68px;
       font-weight: 800;
       letter-spacing: 0.16em;
-      color: transparent;
-      -webkit-text-stroke: 2.4px #38bdf8;
+      color: #38bdf8;
+      text-shadow: 0 12px 42px rgba(14, 116, 144, 0.45);
       text-transform: uppercase;
     }
     .title-badges {
@@ -593,38 +593,37 @@
       top: 50%;
       transform: translate(-50%, -50%);
       z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      padding: 38px 68px;
-      border-radius: 32px;
-      background: rgba(6, 11, 18, 0.88);
-      border: 2px solid rgba(56, 189, 248, 0.52);
-      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.88), 0 0 60px rgba(14, 116, 144, 0.32);
-      backdrop-filter: blur(14px);
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       will-change: transform, opacity;
     }
-    .vortex-center-badge .vk {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.34em;
-      color: #38bdf8;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
     .vortex-center-badge h2 {
-      font-size: 86px;
+      font-size: 96px;
       font-weight: 800;
       letter-spacing: -0.042em;
       color: #ffffff;
       white-space: nowrap;
       line-height: 1.02;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.92), 0 0 38px rgba(14, 116, 144, 0.45);
     }
     .vortex-center-badge .vs {
-      margin-top: 16px;
-      font-size: 21px;
+      margin-top: 18px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(7, 13, 22, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.28em;
       color: #38bdf8;
       text-transform: uppercase;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     /* =========================================================================
@@ -709,7 +708,6 @@
         <div class="shockwave" id="sw-1" style="width:360px;height:360px;"></div>
         <div class="shockwave" id="sw-2" style="width:560px;height:560px;border-color:rgba(56,189,248,0.6);"></div>
         <div class="title-stack" id="title-stack">
-          <div class="title-kicker">VERIFIED TRACK RECORD &bull; 2022 — 2026</div>
           <div class="title-main">FAIZ AZ-ZAHRA</div>
           <div class="title-sub">EXPERIENCE &amp; AWARDS</div>
           <div class="title-badges">
@@ -739,9 +737,8 @@
           <div class="vortex-rig" id="vortex-rig"></div>
         </div>
         <div class="vortex-center-badge" id="vortex-badge">
-          <div class="vk">VERIFIED CREDENTIALS</div>
           <h2>06 ROLES &bull; 09 AWARDS</h2>
-          <div class="vs">INTERNSHIPS &bull; NATIONAL FINALIST &bull; ENGINEERING</div>
+          <div class="vs">EXPERIENCE &amp; CERTIFICATES</div>
         </div>
       </div>
 
@@ -888,9 +885,9 @@
         num: "ROLE 01", type: "FREELANCE STUDIO", year: "2026",
         period: "DEC 2025 — PRESENT • PURWOKERTO",
         role: "Freelance Designer & Web Dev",
-        org: "Independent Digital Studio",
+        org: "Winafa Works",
         impact: "10+ client web platforms, landing pages & Figma UI/UX systems delivered end-to-end.",
-        visual: "/hematcuy/hematcuy1.png", contain: false, dir: 1,
+        visual: "/pengalaman/winafaworks.png", contain: false, dir: 1,
       },
       {
         num: "ROLE 02", type: "CREATIVE DIRECTION", year: "2025",
