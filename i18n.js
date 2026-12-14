@@ -121,6 +121,14 @@ export const translations = {
       activity_photo: "Activity Documentation",
       view_certificate: "View Related Certificate",
     },
+    not_found: {
+      kicker: "Error 404 • Route Not Found",
+      title: "This page doesn’t exist.",
+      desc: "The link you followed may be mistyped, moved, or no longer available. Let’s get you back to exploring my work.",
+      btn_home: "Back to Home",
+      btn_work: "Explore Work",
+      btn_exp: "Experience",
+    },
     footer: {
       line1: "Let’s work",
       line2: "together",
@@ -254,6 +262,14 @@ export const translations = {
       official_certificate: "Sertifikat Resmi",
       activity_photo: "Dokumentasi Kegiatan",
       view_certificate: "Lihat Sertifikat Terkait",
+    },
+    not_found: {
+      kicker: "Error 404 • Halaman Tidak Ditemukan",
+      title: "Halaman ini tidak ditemukan.",
+      desc: "Alamat URL yang kamu buka mungkin salah ketik, sudah dipindahkan, atau tidak tersedia. Yuk kembali ke beranda atau lihat karya saya.",
+      btn_home: "Kembali ke Beranda",
+      btn_work: "Lihat Karya",
+      btn_exp: "Pengalaman",
     },
     footer: {
       line1: "Mari bekerja",

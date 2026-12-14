@@ -5504,3 +5504,192 @@ html[data-theme="dark"] .cert-lb-close-btn {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   CUSTOM 404 PAGE (404.html — Editorial Studio Light & Dark #131B2B)
+   ========================================================================== */
+.nf-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #fbfdfe;
+  background-image: radial-gradient(ellipse 84% 74% at 50% 42%,
+      #ffffff 0%,
+      #fafcfd 54%,
+      #f2f7fa 100%);
+  color: var(--color-dark);
+  padding: clamp(6.5em, 14vh, 9em) 0 clamp(4.5em, 10vh, 6em);
+}
+
+.nf-content {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9em;
+}
+
+.nf-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45em 1.2em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  background: rgba(14, 116, 144, 0.08);
+  border: 1px solid rgba(14, 116, 144, 0.22);
+}
+
+.nf-code {
+  font-size: clamp(6.5em, 18vw, 13.5em);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  color: var(--color-dark);
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  margin-top: 0.04em;
+}
+
+.nf-code .nf-zero {
+  color: var(--color-blue);
+}
+
+.nf-heading {
+  font-size: clamp(1.6em, 3vw, 2.55em);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--color-dark);
+  margin-top: 0.1em;
+}
+
+.nf-desc {
+  max-width: 34em;
+  font-size: clamp(0.95em, 1.15vw, 1.08em);
+  line-height: 1.65;
+  color: rgba(28, 29, 32, 0.68);
+}
+
+.nf-path-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.48em 1.1em;
+  border-radius: 999px;
+  background: rgba(28, 29, 32, 0.045);
+  border: 1px solid var(--color-border);
+  margin-top: 0.25em;
+}
+
+.nf-path-dot {
+  width: 0.48em;
+  height: 0.48em;
+  border-radius: 50%;
+  background: var(--color-blue);
+}
+
+.nf-path-chip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  color: var(--color-dark);
+  word-break: break-all;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  margin-top: 1.15em;
+}
+
+.nf-actions .btn-normal .btn-click {
+  font-size: 0.98rem;
+  height: 3.95em;
+  padding: 0 2.15em;
+  border-radius: 999px;
+}
+
+.nf-mini-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: 1.4em 0;
+}
+
+.nf-mini-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82em;
+  color: rgba(28, 29, 32, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark Mode (#131B2B) for Custom 404 Page */
+html[data-theme="dark"] .nf-section {
+  background-color: #131b2b;
+  background-image: radial-gradient(ellipse 80% 72% at 50% 42%,
+      #1a253b 0%,
+      #131b2b 56%,
+      #0f1624 100%);
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .nf-kicker {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+html[data-theme="dark"] .nf-code,
+html[data-theme="dark"] .nf-heading {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nf-code .nf-zero {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .nf-desc,
+html[data-theme="dark"] .nf-mini-footer-inner {
+  color: rgba(241, 245, 249, 0.65);
+}
+
+html[data-theme="dark"] .nf-path-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .nf-path-dot {
+  background: #38bdf8;
+}
+
+html[data-theme="dark"] .nf-path-chip code {
+  color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+  .nf-actions .btn-normal .btn-click {
+    font-size: 0.92rem;
+    height: 3.6em;
+    padding: 0 1.75em;
+  }
+}
