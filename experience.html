@@ -668,7 +668,28 @@
 
       <div class="cert-lightbox-body">
         <div class="cert-lightbox-media">
-          <img id="cert-lb-img" src="" alt="" />
+          <div class="lb-slider-stage" id="cert-slider-stage">
+            <img id="cert-lb-img" src="" alt="" />
+            <button type="button" class="lb-slide-arrow lb-slide-prev" id="cert-slide-prev"
+              aria-label="Previous photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="lb-slide-arrow lb-slide-next" id="cert-slide-next"
+              aria-label="Next photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="lb-slider-bar">
+            <span class="lb-slider-caption" id="cert-slide-caption">Official Certificate</span>
+            <span class="lb-slider-count" id="cert-slide-count">01 / 01</span>
+          </div>
+          <div class="lb-slider-thumbs" id="cert-slide-thumbs" aria-label="Certificate and activity photos"></div>
         </div>
         <div class="cert-lightbox-info">
           <span class="cert-badge" id="cert-lb-badge"></span>
@@ -689,6 +710,99 @@
               <p id="cert-lb-cred"></p>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Career & Experience Detail Modal with Activity Photo Slider -->
+  <div class="cert-lightbox-backdrop" id="exp-detail-modal" role="dialog" aria-modal="true"
+    aria-labelledby="exp-dm-title" aria-hidden="true" data-lenis-prevent>
+    <div class="cert-lightbox-card exp-detail-card" data-lenis-prevent>
+      <div class="cert-lightbox-header">
+        <div class="cert-lightbox-counter" id="exp-dm-counter">01 / 06</div>
+        <div class="cert-lightbox-actions">
+          <button type="button" class="cert-lb-nav-btn" id="exp-dm-prev" aria-label="Previous experience">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" class="cert-lb-nav-btn" id="exp-dm-next" aria-label="Next experience">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button type="button" class="cert-lb-close-btn" id="exp-dm-close" aria-label="Close experience detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cert-lightbox-body exp-detail-body">
+        <div class="cert-lightbox-media">
+          <div class="lb-slider-stage" id="exp-slider-stage">
+            <img id="exp-dm-img" src="" alt="" />
+            <div class="exp-slide-fallback" id="exp-slide-fallback" hidden>
+              <span class="exp-fallback-badge" id="exp-fallback-badge"></span>
+              <h4 class="exp-fallback-role" id="exp-fallback-role"></h4>
+              <p class="exp-fallback-org" id="exp-fallback-org"></p>
+              <span class="exp-fallback-period" id="exp-fallback-period"></span>
+            </div>
+            <button type="button" class="lb-slide-arrow lb-slide-prev" id="exp-slide-prev"
+              aria-label="Previous photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="lb-slide-arrow lb-slide-next" id="exp-slide-next"
+              aria-label="Next photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="lb-slider-bar" id="exp-slider-bar">
+            <span class="lb-slider-caption" id="exp-slide-caption"></span>
+            <span class="lb-slider-count" id="exp-slide-count">01 / 01</span>
+          </div>
+          <div class="lb-slider-thumbs" id="exp-slide-thumbs" aria-label="Experience photos"></div>
+        </div>
+
+        <div class="cert-lightbox-info exp-detail-info">
+          <span class="cert-badge" id="exp-dm-type"></span>
+          <h3 class="cert-lb-title" id="exp-dm-title"></h3>
+          <p class="exp-dm-org" id="exp-dm-org"></p>
+          <p class="cert-lb-desc" id="exp-dm-desc"></p>
+
+          <div class="exp-dm-section">
+            <span class="micro-label" data-i18n="experience_page.responsibilities">Key Contributions &amp; Impact</span>
+            <ul class="exp-row-bullets exp-dm-bullets" id="exp-dm-bullets"></ul>
+          </div>
+
+          <div class="exp-dm-section" id="exp-dm-skills-wrap">
+            <span class="micro-label" data-i18n="experience_page.skills_used">Skills &amp; Tools</span>
+            <div class="exp-dm-skills" id="exp-dm-skills"></div>
+          </div>
+
+          <div class="cert-lb-meta-grid exp-dm-meta-row">
+            <div class="cert-lb-meta-item">
+              <span class="micro-label" data-i18n="experience_page.period_label">Period</span>
+              <p id="exp-dm-period"></p>
+            </div>
+            <div class="cert-lb-meta-item">
+              <span class="micro-label" data-i18n="experience_page.location_label">Location</span>
+              <p id="exp-dm-location"></p>
+            </div>
+          </div>
+
+          <div class="exp-dm-actions" id="exp-dm-actions"></div>
         </div>
       </div>
     </div>

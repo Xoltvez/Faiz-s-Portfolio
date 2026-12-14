@@ -1,23 +1,38 @@
 export const projectsData = [
   {
-    title: "MACABAE",
-    slug: "macabae",
-    date: "June 2026",
-    date_id: "Juni 2026",
-    role: "UI/UX & Backend Dev",
-    role_id: "Desain UI/UX & Backend Dev",
+    title: "MAKARONI KEJU LESTARI",
+    slug: "makaroni-lestari",
+    date: "October 2026",
+    date_id: "Oktober 2026",
+    role: "Web Dev",
+    role_id: "Web Developer",
     description:
-      "Development of a library application to facilitate digital book borrowing and management.",
+      "Makaroni Keju Lestari is a UMKM culinary business that sells macaroni snacks, featuring a web-based ordering system seamlessly integrated with WhatsApp for direct customer transactions.",
     description_id:
-      "Pengembangan aplikasi perpustakaan digital untuk memfasilitasi peminjaman dan pengelolaan buku secara efisien.",
-    link: "",
-    image: "/macabae/macabae.png",
+      "Makaroni Keju Lestari adalah produk UMKM yang menjual camilan makaroni dengan sistem pemesanan via website terintegrasi langsung ke WhatsApp.",
+    link: "https://makaroni-lestari-purwokerto.vercel.app/",
+    image: "/makaronilestari/makaronilestari.png",
     mockupType: "laptop",
     detailImages: [
-      "/macabae/macabae.png",
-      "/macabae/macabaeplay1.mp4",
-      "/macabae/macabae1.png",
+      "/makaronilestari/makaroni-demo.mp4",
+      "/makaronilestari/makaronilestari.png",
     ],
+  },
+  {
+    title: "WEDORA ERA WALUYO",
+    slug: "wedora-era-waluyo",
+    date: "October 2026",
+    date_id: "Oktober 2026",
+    role: "Web Developer",
+    role_id: "Web Developer",
+    description:
+      "An integrated wedding booking management platform for tracking client bookings, event schedules, and equipment logistics checklists to ensure seamless event coordination.",
+    description_id:
+      "Website manajemen booking pernikahan terintegrasi untuk mengelola data pelanggan, jadwal acara, dan checklist inventaris perlengkapan guna memastikan operasional acara yang praktis dan terorganisir.",
+    link: "",
+    image: "/wedoraerawaluyo/wedoraerawaluyo.png",
+    mockupType: "laptop",
+    detailImages: ["/wedoraerawaluyo/wedoraerawaluyo.png"],
   },
   {
     title: "HEMATCUY",
@@ -36,23 +51,23 @@ export const projectsData = [
     detailImages: ["/hematcuy/hematcuy2.png"],
   },
   {
-    title: "TAKSI BARANG",
-    slug: "taksi-barang",
-    date: "April 2026",
-    date_id: "April 2026",
-    role: "UI/UX & QA",
-    role_id: "UI/UX & QA",
+    title: "MACABAE",
+    slug: "macabae",
+    date: "June 2026",
+    date_id: "Juni 2026",
+    role: "UI/UX & Backend Dev",
+    role_id: "Desain UI/UX & Backend Dev",
     description:
-      "Interface design and quality testing of a logistics application for freight transportation.",
+      "Development of a library application to facilitate digital book borrowing and management.",
     description_id:
-      "Desain antarmuka pengguna dan pengujian kualitas (QA) untuk aplikasi logistik pengiriman kargo dan angkutan barang.",
-    link: "https://play.google.com/store/apps/details?id=com.taksibarang&pcampaignid=web_share",
-    image: "/taksibarang/taksibarang.png",
-    mockupType: "phone",
+      "Pengembangan aplikasi perpustakaan digital untuk memfasilitasi peminjaman dan pengelolaan buku secara efisien.",
+    link: "",
+    image: "/macabae/macabae.png",
+    mockupType: "laptop",
     detailImages: [
-      "/taksibarang/taksibarang1.png",
-      "/taksibarang/taksibarang2.png",
-      "/taksibarang/taksibarang3.png",
+      "/macabae/macabae.png",
+      "/macabae/macabaeplay1.mp4",
+      "/macabae/macabae1.png",
     ],
   },
   {
@@ -75,6 +90,26 @@ export const projectsData = [
     ],
   },
   {
+    title: "TAKSI BARANG",
+    slug: "taksi-barang",
+    date: "April 2026",
+    date_id: "April 2026",
+    role: "UI/UX & QA",
+    role_id: "UI/UX & QA",
+    description:
+      "Interface design and quality testing of a logistics application for freight transportation.",
+    description_id:
+      "Desain antarmuka pengguna dan pengujian kualitas (QA) untuk aplikasi logistik pengiriman kargo dan angkutan barang.",
+    link: "https://play.google.com/store/apps/details?id=com.taksibarang&pcampaignid=web_share",
+    image: "/taksibarang/taksibarang.png",
+    mockupType: "phone",
+    detailImages: [
+      "/taksibarang/taksibarang1.png",
+      "/taksibarang/taksibarang2.png",
+      "/taksibarang/taksibarang3.png",
+    ],
+  },
+  {
     title: "AKURA PARTY PLANNER",
     slug: "akura-party-planner",
     date: "November 2025",
@@ -87,6 +122,21 @@ export const projectsData = [
       "Akura Party Planner adalah penyedia jasa dekorasi acara pesta dan ulang tahun. Saya merancang desain visual feed Instagram profesional untuk Akura Party Planner.",
     link: "https://www.instagram.com/akura.partyplanner/",
     image: "/akurapartyplanner/akurapartyplanner.png",
+    detailImages: [],
+  },
+  {
+    title: "JERUJI INSPIRASI",
+    slug: "jeruji-inspirasi",
+    date: "November 2025",
+    date_id: "November 2025",
+    role: "Graphic Designer",
+    role_id: "Desainer Grafis",
+    description:
+      "Jeruji Inspirasi is a public relations campaign in collaboration with the Faculty of Communication Sciences at Jenderal Soedirman University, where I served as part of the creative team.",
+    description_id:
+      "Jeruji Inspirasi adalah kampanye humas berkolaborasi dengan Fakultas Ilmu Komunikasi Universitas Jenderal Soedirman, di mana saya berperan sebagai tim kreatif desain.",
+    link: "https://www.instagram.com/jerujinspirasi_/",
+    image: "/jerujiinspirasi/jerujiinspirasi.png",
     detailImages: [],
   },
   {
@@ -103,21 +153,6 @@ export const projectsData = [
     link: "https://www.instagram.com/next.design.id/",
     image: "/nextdesign/nextdesign.png",
     mockupType: "laptop",
-    detailImages: [],
-  },
-  {
-    title: "JERUJI INSPIRASI",
-    slug: "jeruji-inspirasi",
-    date: "November 2025",
-    date_id: "November 2025",
-    role: "Graphic Designer",
-    role_id: "Desainer Grafis",
-    description:
-      "Jeruji Inspirasi is a public relations campaign in collaboration with the Faculty of Communication Sciences at Jenderal Soedirman University, where I served as part of the creative team.",
-    description_id:
-      "Jeruji Inspirasi adalah kampanye humas berkolaborasi dengan Fakultas Ilmu Komunikasi Universitas Jenderal Soedirman, di mana saya berperan sebagai tim kreatif desain.",
-    link: "https://www.instagram.com/jerujinspirasi_/",
-    image: "/jerujiinspirasi/jerujiinspirasi.png",
     detailImages: [],
   },
   {
@@ -165,41 +200,6 @@ export const projectsData = [
     mockupType: "laptop",
     detailImages: [],
   },
-  {
-    title: "MAKARONI KEJU LESTARI",
-    slug: "makaroni-lestari",
-    date: "October 2026",
-    date_id: "Oktober 2026",
-    role: "Web Dev",
-    role_id: "Web Developer",
-    description:
-      "Makaroni Keju Lestari is a UMKM culinary business that sells macaroni snacks, featuring a web-based ordering system seamlessly integrated with WhatsApp for direct customer transactions.",
-    description_id:
-      "Makaroni Keju Lestari adalah produk UMKM yang menjual camilan makaroni dengan sistem pemesanan via website terintegrasi langsung ke WhatsApp.",
-    link: "https://makaroni-lestari-purwokerto.vercel.app/",
-    image: "/makaronilestari/makaronilestari.png",
-    mockupType: "laptop",
-    detailImages: [
-      "/makaronilestari/makaroni-demo.mp4",
-      "/makaronilestari/makaronilestari.png",
-    ],
-  },
-  {
-    title: "WEDORA ERA WALUYO",
-    slug: "wedora-era-waluyo",
-    date: "October 2026",
-    date_id: "Oktober 2026",
-    role: "Web Developer",
-    role_id: "Web Developer",
-    description:
-      "An integrated wedding booking management platform for tracking client bookings, event schedules, and equipment logistics checklists to ensure seamless event coordination.",
-    description_id:
-      "Website manajemen booking pernikahan terintegrasi untuk mengelola data pelanggan, jadwal acara, dan checklist inventaris perlengkapan guna memastikan operasional acara yang praktis dan terorganisir.",
-    link: "",
-    image: "/wedoraerawaluyo/wedoraerawaluyo.png",
-    mockupType: "laptop",
-    detailImages: ["/wedoraerawaluyo/wedoraerawaluyo.png"],
-  },
 ];
 
 export const experienceData = [
@@ -221,15 +221,38 @@ export const experienceData = [
       "Delivering custom UI/UX design, interactive websites, and full-stack digital products tailored to client briefs.",
     summary_id:
       "Menangani jasa desain UI/UX, pengembangan website interaktif, dan proyek digital sesuai kebutuhan klien.",
+    details:
+      "Operating independently under Winafa Works to help UMKM brands, startups, and individual founders launch modern digital products. Covering the complete lifecycle from discovery workshops, wireframing, high-fidelity Figma prototypes, and responsive frontend motion to full-stack Laravel & Vercel deployments.",
+    details_id:
+      "Beroperasi secara independen melalui Winafa Works untuk membantu bisnis UMKM, startup, dan klien personal meluncurkan produk digital modern. Menangani seluruh siklus kerja mulai dari riset kebutuhan, wireframe, prototipe Figma presisi tinggi, animasi frontend responsif, hingga deployment full-stack Laravel & Vercel.",
+    skills: ["UI/UX Design", "Figma", "React & Vite", "Laravel", "Tailwind CSS", "GSAP"],
     highlights: [
       "Completed 10+ client projects spanning web platforms, landing pages, and UI/UX systems.",
       "Handled end-to-end discovery, visual design in Figma, frontend interaction, and deployment.",
+      "Built live client web apps including Makaroni Keju Lestari, HematCuy, and Wedora Era Waluyo.",
     ],
     highlights_id: [
       "Menyelesaikan 10+ proyek klien mencakup website bisnis, landing page, hingga sistem UI/UX.",
       "Menangani proses menyeluruh mulai dari perancangan desain Figma, frontend interaktif, hingga deployment.",
+      "Membangun website live klien termasuk Makaroni Keju Lestari, HematCuy, dan Wedora Era Waluyo.",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/makaronilestari/makaronilestari.png",
+        caption: "Client Web App — Makaroni Keju Lestari Purwokerto",
+        caption_id: "Website Klien — Makaroni Keju Lestari Purwokerto",
+      },
+      {
+        src: "/wedoraerawaluyo/wedoraerawaluyo.png",
+        caption: "Client Platform — Wedora Era Waluyo Booking System",
+        caption_id: "Platform Klien — Sistem Booking Wedora Era Waluyo",
+      },
+      {
+        src: "/hematcuy/hematcuy1.png",
+        caption: "Fullstack Laravel App — HematCuy Finance Tracker",
+        caption_id: "Aplikasi Fullstack Laravel — HematCuy",
+      },
+    ],
   },
   {
     id: "akura-creative",
@@ -243,19 +266,34 @@ export const experienceData = [
     role_id: "Creative Designer",
     organization: "Team Akura Party Planner",
     organization_id: "Team Akura Party Planner",
+    link: "https://www.instagram.com/akura.partyplanner/",
+    linkLabel: "@akura.partyplanner",
     summary:
       "Crafting cohesive visual identity, social media feed campaigns, and curated event styling for private celebrations.",
     summary_id:
       "Merancang identitas visual feed Instagram dan konsep dekorasi acara untuk berbagai perayaan klien.",
+    details:
+      "Collaborating with Team Akura Party Planner to elevate their digital brand presence on Instagram while actively supporting creative direction and on-site visual styling for birthday celebrations, anniversary setups, and romantic dinner events in Purwokerto.",
+    details_id:
+      "Berkolaborasi bersama Team Akura Party Planner untuk membangun identitas visual Instagram yang konsisten dan premium, sekaligus terlibat langsung dalam pengarahan kreatif serta penataan dekorasi acara ulang tahun, anniversary, dan romantic dinner di Purwokerto.",
+    skills: ["Graphic Design", "Social Media Branding", "Visual Direction", "Canva & Photoshop"],
     highlights: [
       "Designed brand-consistent Instagram feed visuals for @akura.partyplanner.",
       "Collaborated on birthday & romantic dinner styling tailored to client themes.",
+      "Maintained visual templates and promotional assets for seasonal event packages.",
     ],
     highlights_id: [
       "Mendesain tampilan feed Instagram yang konsisten dan menarik untuk @akura.partyplanner.",
       "Berpartisipasi dalam penataan dekorasi ulang tahun dan romantic dinner sesuai permintaan klien.",
+      "Menyusun template visual dan materi promosi untuk paket dekorasi acara musiman.",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/akurapartyplanner/akurapartyplanner.png",
+        caption: "Instagram Visual Feed — @akura.partyplanner",
+        caption_id: "Desain Feed Instagram — @akura.partyplanner",
+      },
+    ],
   },
   {
     id: "humic-intern",
@@ -269,19 +307,38 @@ export const experienceData = [
     role_id: "Magang UI/UX & Multimedia Designer",
     organization: "HUMIC Engineering Research Center, Telkom University",
     organization_id: "HUMIC Engineering Research Center, Telkom University",
+    relatedCertId: "cert-icicyta",
     summary:
       "Remote multimedia & UI/UX internship supporting research center web platforms and international IEEE conference branding.",
     summary_id:
       "Program magang remote divisi UI/UX & multimedia untuk pengembangan website pusat riset dan materi konferensi internasional IEEE.",
+    details:
+      "Selected for a remote internship within Telkom University's Human Centric Engineering (HUMIC) Research Center. Contributed to modernizing the research center web presence and producing official international visual deliverables for The 4th International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA) 2024 backed by IEEE Indonesia Section.",
+    details_id:
+      "Terpilih mengikuti magang remote di pusat riset Human Centric Engineering (HUMIC) Telkom University. Berkontribusi dalam perancangan ulang website resmi pusat riset serta memproduksi materi publikasi visual resmi untuk konferensi internasional The 4th ICICyTA 2024 bersama IEEE Indonesia Section.",
+    skills: ["UI/UX Redesign", "Multimedia Design", "Figma", "Conference Branding", "Print Collateral"],
     highlights: [
       "Redesigned the official research center website (humic.telkomuniversity.ac.id).",
       "Designed official certificates, billboards, banners, book covers, and event collateral for ICICyTA 2024.",
+      "Awarded Certificate of Appreciation from HUMIC Engineering & IEEE Indonesia Section.",
     ],
     highlights_id: [
       "Mendesain ulang tampilan website resmi humic.telkomuniversity.ac.id.",
       "Merancang sertifikat resmi, baliho, banner, sampul buku, serta poster konferensi internasional ICICyTA 2024.",
+      "Meraih Certificate of Appreciation resmi dari HUMIC Engineering & IEEE Indonesia Section.",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/humic/humic.png",
+        caption: "ICICyTA 2024 Visual Collateral & HUMIC Multimedia Works",
+        caption_id: "Karya Publikasi Visual ICICyTA 2024 & HUMIC Engineering",
+      },
+      {
+        src: "/sertifikat/magang 1.png",
+        caption: "Official Certificate of Appreciation — ICICyTA 2024",
+        caption_id: "Sertifikat Apresiasi Resmi — ICICyTA 2024",
+      },
+    ],
   },
   {
     id: "blindpix-backend",
@@ -299,15 +356,28 @@ export const experienceData = [
       "Engineered backend architecture and user testing workflow for an accessible color-vision screening mobile application.",
     summary_id:
       "Mengembangkan arsitektur backend, API, dan alur pengujian pengguna untuk aplikasi mobile tes buta warna.",
+    details:
+      "Served as Back-End Developer in a cross-functional engineering team building BlindPix — a mobile application empowering users to perform accessible Ishihara color-vision tests and receive structured diagnostic summaries.",
+    details_id:
+      "Berperan sebagai Back-End Developer dalam tim pengembangan lintas disiplin untuk membangun BlindPix — aplikasi mobile yang memudahkan pengguna melakukan tes persepsi warna berbasis metode Ishihara secara akurat dan mudah dipahami.",
+    skills: ["REST API", "Backend Architecture", "MySQL", "API Integration", "User Testing"],
     highlights: [
       "Built REST APIs and data flows powering Ishihara color-vision assessments.",
       "Collaborated across interface integration and usability testing with real users.",
+      "Ensured reliable scoring persistence and structured test history retrieval.",
     ],
     highlights_id: [
       "Membangun API dan alur data untuk fitur pengujian persepsi warna berbasis Ishihara.",
       "Berkolaborasi dalam integrasi antarmuka dan pengujian pengguna (user testing).",
+      "Memastikan penyimpanan skor hasil tes dan riwayat pemeriksaan berjalan stabil.",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/blindpix/blindpix.png",
+        caption: "BlindPix Mobile Application Showcase",
+        caption_id: "Tampilan Aplikasi Mobile BlindPix",
+      },
+    ],
   },
   {
     id: "puskomedia-intern",
@@ -321,19 +391,33 @@ export const experienceData = [
     role_id: "Digital Marketing & Web Design Intern (PKL)",
     organization: "PT Puskomedia Indonesia Kreatif",
     organization_id: "PT Puskomedia Indonesia Kreatif",
+    relatedCertId: "cert-puskomedia-pkl",
     summary:
       "Completed a 6-month industrial field practice focused on SEO editorial publishing and WordPress web design with Good distinction.",
     summary_id:
       "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan pada optimasi artikel SEO dan desain website WordPress dengan predikat BAIK.",
+    details:
+      "Completed an intensive 6-month industrial internship (Praktik Kerja Lapangan) in the Application & Web division at PT Puskomedia Indonesia Kreatif, Purwokerto. Gained real-world agency experience combining on-page search engine optimization (SEO) with WordPress website layout customization.",
+    details_id:
+      "Menyelesaikan Praktik Kerja Lapangan (PKL) intensif selama 6 bulan di divisi Aplikasi dan Web PT Puskomedia Indonesia Kreatif, Purwokerto. Mendapatkan pengalaman agensi nyata dalam memadukan penulisan artikel SEO on-page dengan perancangan tata letak website WordPress.",
+    skills: ["On-Page SEO", "WordPress Design", "Digital Marketing", "Content Strategy"],
     highlights: [
       "Produced and optimized digital articles using structured on-page SEO techniques.",
       "Designed and customized responsive websites using WordPress.",
+      "Graduated the 6-month internship program with official 'BAIK' (Good) distinction.",
     ],
     highlights_id: [
       "Menulis dan mengoptimasi artikel digital menggunakan teknik SEO.",
       "Merancang dan menyesuaikan desain website menggunakan platform WordPress.",
+      "Menyelesaikan program magang 6 bulan dengan predikat resmi BAIK.",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/sertifikat/sertif2.png",
+        caption: "Official 6-Month Internship Certificate — PT Puskomedia Indonesia Kreatif",
+        caption_id: "Sertifikat PKL 6 Bulan — PT Puskomedia Indonesia Kreatif",
+      },
+    ],
   },
   {
     id: "smk-telkom-content",
@@ -351,13 +435,20 @@ export const experienceData = [
       "Creative production team responsible for social media design and campaign planning for institutional & external clients.",
     summary_id:
       "Tim produksi kreatif yang menangani desain visual media sosial dan perencanaan konten bagi instansi maupun klien eksternal.",
+    details:
+      "Part of SMK Telkom Purwokerto's creative production unit managing institutional storytelling, editorial social feeds, and external client visual campaigns — building strong fundamentals in layout grids, typography, and consistent content scheduling.",
+    details_id:
+      "Bagian dari unit produksi kreatif SMK Telkom Purwokerto yang mengelola konten visual instansi serta kampanye media sosial bagi klien eksternal — mengasah fondasi kuat di bidang grid tata letak, tipografi, dan manajemen kalender konten.",
+    skills: ["Content Production", "Social Media Design", "Editorial Calendar", "Photoshop & Canva"],
     highlights: [
       "Designed visual Instagram feed assets with clean typography and consistent layouts.",
       "Planned monthly content calendars for partner institutions and client campaigns.",
+      "Collaborated across design and copywriting workflows to meet tight campaign deadlines.",
     ],
     highlights_id: [
       "Merancang desain konten feed Instagram dengan komposisi visual yang konsisten.",
       "Menyusun perencanaan jadwal konten media sosial untuk instansi dan perusahaan klien.",
+      "Berkolaborasi dalam alur desain dan copywriting untuk memenuhi tenggat kampanye rutin.",
     ],
     photos: [],
   },
@@ -403,6 +494,7 @@ export const certificatesData = [
     description_id:
       'Meraih Certificate of Achievement sebagai Finalis cabang Web In Action (WIA) atas kreativitas, pemecahan masalah, dan keunggulan teknis pada ajang Multimedia In Action (MIA) 2026 oleh KSM Multimedia UPN "Veteran" Jakarta.',
     image: "/sertifikat/sertif9.jpg",
+    photos: [],
   },
   {
     id: "cert-icicyta",
@@ -420,6 +512,13 @@ export const certificatesData = [
     description_id:
       "Diberikan atas kontribusi sebagai Multimedia Designer Internship pada The 4th International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA) 2024.",
     image: "/sertifikat/magang 1.png",
+    photos: [
+      {
+        src: "/humic/humic.png",
+        caption: "ICICyTA 2024 Conference Visual Collateral & HUMIC Works",
+        caption_id: "Dokumentasi Karya Visual Konferensi ICICyTA 2024 & HUMIC",
+      },
+    ],
   },
   {
     id: "cert-unram-uiux",
@@ -437,6 +536,7 @@ export const certificatesData = [
     description_id:
       "Meraih predikat Semifinalis dalam Kompetisi Nasional UI/UX Design INFORNATION 2024 yang diselenggarakan oleh Fakultas Teknik Universitas Mataram.",
     image: "/sertifikat/sertif3.jpg",
+    photos: [],
   },
   {
     id: "cert-onpa-silver",
@@ -454,6 +554,7 @@ export const certificatesData = [
     description_id:
       "Peraih Medali Perak dengan Predikat A bidang Informatika pada ajang Olimpiade Nasional Prestasi Akademik (ONPA) 2023.",
     image: "/sertifikat/sertif5.png",
+    photos: [],
   },
   {
     id: "cert-telkom-uiux",
@@ -471,6 +572,7 @@ export const certificatesData = [
     description_id:
       "Menyelesaikan kelas pelatihan intensif UI/UX Designer yang diselenggarakan oleh PT Telkom Indonesia (Persero) Tbk & PT Telkom Prima Cipta Certifia.",
     image: "/sertifikat/sertif4.png",
+    photos: [],
   },
   {
     id: "cert-puskomedia-pkl",
@@ -488,6 +590,7 @@ export const certificatesData = [
     description_id:
       "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan (April–September 2023) di PT Puskomedia Indonesia Kreatif dengan hasil BAIK.",
     image: "/sertifikat/sertif2.png",
+    photos: [],
   },
   {
     id: "cert-festida-web",
@@ -505,6 +608,7 @@ export const certificatesData = [
     description_id:
       "Berpartisipasi pada cabang lomba Web Landing Page dalam Festival Teknik Informatika (FESTIDA) Universitas Darussalam Gontor.",
     image: "/sertifikat/sertif6.png",
+    photos: [],
   },
   {
     id: "cert-ub-taxation",
@@ -522,6 +626,7 @@ export const certificatesData = [
     description_id:
       "Peserta International Taxation Seminar bertema 'Optimizing Customs Systems to Boost Revenue and Facilitate Trade' oleh FIA Universitas Brawijaya.",
     image: "/sertifikat/sertif8.png",
+    photos: [],
   },
   {
     id: "cert-amikom-uiux",
@@ -539,5 +644,6 @@ export const certificatesData = [
     description_id:
       "Berpartisipasi sebagai peserta dalam ajang UI/UX Design Competition yang diselenggarakan oleh UKM Cyber STMIK AMIKOM Surakarta.",
     image: "/sertifikat/sertif7.png",
+    photos: [],
   },
 ];

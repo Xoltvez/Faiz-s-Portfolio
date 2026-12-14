@@ -40,10 +40,131 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let activeExpFilter = "all";
   let activeCertFilter = "all";
+  let filteredExps = [...experienceData];
   let filteredCerts = [...certificatesData];
+  let activeExpModalIdx = 0;
   let activeLightboxIdx = 0;
 
   const pad2 = (n) => String(n).padStart(2, "0");
+
+  // Reusable Photo Slider Controller (supports string paths or { src, caption, caption_id })
+  function createMediaSlider({ stageEl, imgEl, prevBtn, nextBtn, captionEl, countEl, thumbsEl, barEl, fallbackEl }) {
+    let slides = [];
+    let currentIdx = 0;
+    let touchStartX = 0;
+
+    const renderSlide = (direction = 0) => {
+      const hasSlides = slides.length > 0;
+      if (fallbackEl) fallbackEl.hidden = hasSlides;
+      if (imgEl) imgEl.style.display = hasSlides ? "block" : "none";
+      if (barEl) barEl.style.display = hasSlides ? "flex" : "none";
+
+      const showArrows = slides.length > 1;
+      if (prevBtn) prevBtn.style.display = showArrows ? "inline-flex" : "none";
+      if (nextBtn) nextBtn.style.display = showArrows ? "inline-flex" : "none";
+
+      if (!hasSlides) {
+        if (thumbsEl) {
+          thumbsEl.innerHTML = "";
+          thumbsEl.style.display = "none";
+        }
+        return;
+      }
+
+      const slide = slides[currentIdx];
+      if (imgEl) {
+        imgEl.src = encodeURI(slide.src);
+        imgEl.alt = slide.caption || "";
+        if (direction !== 0) {
+          gsap.killTweensOf(imgEl);
+          gsap.fromTo(
+            imgEl,
+            { x: direction * 46, opacity: 0.15, scale: 0.985 },
+            { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "power3.out", clearProps: "transform" }
+          );
+        }
+      }
+      if (captionEl) captionEl.textContent = slide.caption || "";
+      if (countEl) countEl.textContent = `${pad2(currentIdx + 1)} / ${pad2(slides.length)}`;
+
+      if (thumbsEl) {
+        thumbsEl.style.display = "flex";
+        thumbsEl.innerHTML = slides
+          .map(
+            (s, i) => `
+              <button type="button" class="lb-thumb-btn ${i === currentIdx ? "active" : ""}" data-slide-i="${i}" aria-label="${s.caption || `Slide ${i + 1}`}">
+                <img src="${encodeURI(s.src)}" alt="${s.caption || `Slide ${i + 1}`}" loading="lazy" />
+              </button>
+            `
+          )
+          .join("");
+        thumbsEl.querySelectorAll(".lb-thumb-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-slide-i") || "0", 10);
+            if (idx !== currentIdx) {
+              const dir = idx > currentIdx ? 1 : -1;
+              currentIdx = idx;
+              renderSlide(dir);
+            }
+          });
+        });
+      }
+    };
+
+    const go = (delta) => {
+      if (slides.length <= 1) return;
+      currentIdx = (currentIdx + delta + slides.length) % slides.length;
+      renderSlide(delta >= 0 ? 1 : -1);
+    };
+
+    if (prevBtn) prevBtn.addEventListener("click", (e) => { e.stopPropagation(); go(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", (e) => { e.stopPropagation(); go(1); });
+
+    if (stageEl) {
+      stageEl.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        },
+        { passive: true }
+      );
+      stageEl.addEventListener(
+        "touchend",
+        (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 42) go(dx < 0 ? 1 : -1);
+        },
+        { passive: true }
+      );
+    }
+
+    return {
+      setSlides(nextSlides, startIndex = 0) {
+        slides = nextSlides || [];
+        currentIdx = slides.length ? Math.max(0, Math.min(startIndex, slides.length - 1)) : 0;
+        renderSlide(0);
+      },
+      go,
+      hasMultiple: () => slides.length > 1,
+    };
+  }
+
+  function normalizePhotos(photos, isId, fallbackLabel) {
+    if (!Array.isArray(photos)) return [];
+    return photos
+      .filter(Boolean)
+      .map((entry, idx) => {
+        if (typeof entry === "string") {
+          return { src: entry, caption: `${fallbackLabel} ${pad2(idx + 1)}` };
+        }
+        return {
+          src: entry.src,
+          caption: (isId ? entry.caption_id : entry.caption) || `${fallbackLabel} ${pad2(idx + 1)}`,
+        };
+      })
+      .filter((s) => Boolean(s.src));
+  }
 
   // Populate editorial counts
   const setTxt = (id, val) => {
@@ -77,12 +198,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderExperience(lang = getSavedLanguage()) {
     if (!expListEl) return;
     const isId = lang === "id";
-    const items =
+    const tExp = (translations[lang] || translations.en).experience_page;
+    filteredExps =
       activeExpFilter === "all"
-        ? experienceData
+        ? [...experienceData]
         : experienceData.filter((e) => e.category === activeExpFilter);
 
-    expListEl.innerHTML = items
+    expListEl.innerHTML = filteredExps
       .map((item, idx) => {
         const period = isId ? item.period_id : item.period;
         const type = isId ? item.type_id : item.type;
@@ -90,21 +212,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const org = isId ? item.organization_id : item.organization;
         const summary = isId ? item.summary_id : item.summary;
         const bullets = isId ? item.highlights_id : item.highlights;
-        const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
-        const photosHtml = photos.length
-          ? `<div class="exp-row-photos">
-              ${photos
-                .map(
-                  (src, pIdx) =>
-                    `<div class="exp-photo-thumb"><img src="${encodeURI(src)}" alt="${role} ${pIdx + 1}" loading="lazy" /></div>`
-                )
-                .join("")}
-            </div>`
-          : "";
-
-        const linkHtml = item.link
+        const extLinkHtml = item.link
           ? `<div class="exp-row-link-wrap">
-              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="exp-row-link">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="exp-row-link exp-row-ext-link">
                 <span>${isId ? "Kunjungi" : "Visit"} ${item.linkLabel || item.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
                 <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -114,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
           : "";
 
         return `
-          <li class="exp-row">
+          <li class="exp-row exp-row-clickable" data-exp-index="${idx}" tabindex="0" role="button" aria-label="${role} — ${org}">
             <div class="exp-row-left">
               <span class="exp-row-num">${pad2(idx + 1)}</span>
               <div class="exp-row-time-wrap">
@@ -125,19 +235,50 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
 
             <div class="exp-row-right">
-              <h3 class="exp-row-role">${role}</h3>
-              <p class="exp-row-org">${org}</p>
+              <div class="exp-row-title-bar">
+                <div>
+                  <h3 class="exp-row-role">${role}</h3>
+                  <p class="exp-row-org">${org}</p>
+                </div>
+                <span class="exp-row-arrow-btn" aria-hidden="true">
+                  <span class="cert-arrow-track">
+                    <svg class="cert-arrow-svg arrow-main" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="cert-arrow-svg arrow-clone" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </span>
+              </div>
               <p class="exp-row-summary">${summary}</p>
               <ul class="exp-row-bullets">
-                ${bullets.map((b) => `<li>${b}</li>`).join("")}
+                ${bullets.slice(0, 2).map((b) => `<li>${b}</li>`).join("")}
               </ul>
-              ${linkHtml}
-              ${photosHtml}
+              ${extLinkHtml}
             </div>
           </li>
         `;
       })
       .join("");
+
+    expListEl.querySelectorAll(".exp-row-clickable").forEach((row) => {
+      const openHandler = () => {
+        const idx = parseInt(row.getAttribute("data-exp-index") || "0", 10);
+        openExpDetailModal(idx);
+      };
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".exp-row-ext-link")) return;
+        openHandler();
+      });
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (document.activeElement && document.activeElement.closest(".exp-row-ext-link")) return;
+          e.preventDefault();
+          openHandler();
+        }
+      });
+    });
 
     bindBidirectionalReveals(expListEl.querySelectorAll(".exp-row"), {
       yDown: 32,
@@ -245,7 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ScrollTrigger.refresh();
   }
 
-  // Lightbox Controller
+  // Certificate Lightbox + Activity Photo Slider Controller
   const lightbox = document.getElementById("cert-lightbox");
   const lbImg = document.getElementById("cert-lb-img");
   const lbBadge = document.getElementById("cert-lb-badge");
@@ -259,14 +400,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const lbNext = document.getElementById("cert-lb-next");
   const lbClose = document.getElementById("cert-lb-close");
 
+  const certSlider = createMediaSlider({
+    stageEl: document.getElementById("cert-slider-stage"),
+    imgEl: lbImg,
+    prevBtn: document.getElementById("cert-slide-prev"),
+    nextBtn: document.getElementById("cert-slide-next"),
+    captionEl: document.getElementById("cert-slide-caption"),
+    countEl: document.getElementById("cert-slide-count"),
+    thumbsEl: document.getElementById("cert-slide-thumbs"),
+    barEl: lightbox?.querySelector(".lb-slider-bar"),
+  });
+
   function updateLightboxContent() {
     const cert = filteredCerts[activeLightboxIdx];
     if (!cert) return;
-    const isId = getSavedLanguage() === "id";
-    if (lbImg) {
-      lbImg.src = encodeURI(cert.image);
-      lbImg.alt = isId ? cert.title_id : cert.title;
-    }
+    const lang = getSavedLanguage();
+    const isId = lang === "id";
+    const tExp = (translations[lang] || translations.en).experience_page;
+
+    const certSlides = [
+      {
+        src: cert.image,
+        caption: tExp.official_certificate,
+      },
+      ...normalizePhotos(cert.photos, isId, tExp.activity_photo),
+    ];
+    certSlider.setSlides(certSlides, 0);
+
     if (lbBadge) lbBadge.textContent = isId ? cert.badge_id : cert.badge;
     if (lbTitle) lbTitle.textContent = isId ? cert.title_id : cert.title;
     if (lbDesc) lbDesc.textContent = isId ? cert.description_id : cert.description;
@@ -280,6 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openLightbox(index) {
     if (!lightbox || !filteredCerts.length) return;
+    if (expModal && expModal.classList.contains("open")) closeExpDetailModal(true);
     activeLightboxIdx = (index + filteredCerts.length) % filteredCerts.length;
     updateLightboxContent();
     lightbox.classList.add("open");
@@ -288,43 +449,225 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lenis) lenis.stop();
   }
 
-  function closeLightbox() {
+  function closeLightbox(keepScrollLocked = false) {
     if (!lightbox) return;
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    if (lenis) lenis.start();
+    if (!keepScrollLocked) {
+      document.body.classList.remove("modal-open");
+      if (lenis) lenis.start();
+    }
   }
 
-  if (lbPrev) {
-    lbPrev.addEventListener("click", () => {
-      activeLightboxIdx = (activeLightboxIdx - 1 + filteredCerts.length) % filteredCerts.length;
-      updateLightboxContent();
+  // Smooth Directional Modal Body Slide (direction: 1 = from right, -1 = from left)
+  function slideModalTransition(modalEl, direction, updateFn) {
+    const bodyEl = modalEl?.querySelector(".cert-lightbox-body");
+    if (!bodyEl || !direction) {
+      updateFn();
+      return;
+    }
+    gsap.killTweensOf(bodyEl);
+    gsap.to(bodyEl, {
+      x: -direction * 34,
+      opacity: 0,
+      duration: 0.16,
+      ease: "power2.in",
+      onComplete: () => {
+        updateFn();
+        gsap.fromTo(
+          bodyEl,
+          { x: direction * 46, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.36,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      },
     });
   }
-  if (lbNext) {
-    lbNext.addEventListener("click", () => {
-      activeLightboxIdx = (activeLightboxIdx + 1) % filteredCerts.length;
-      updateLightboxContent();
-    });
+
+  function stepCertificate(delta) {
+    if (!filteredCerts.length) return;
+    activeLightboxIdx = (activeLightboxIdx + delta + filteredCerts.length) % filteredCerts.length;
+    slideModalTransition(lightbox, delta >= 0 ? 1 : -1, updateLightboxContent);
   }
-  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+
+  if (lbPrev) lbPrev.addEventListener("click", () => stepCertificate(-1));
+  if (lbNext) lbNext.addEventListener("click", () => stepCertificate(1));
+  if (lbClose) lbClose.addEventListener("click", () => closeLightbox(false));
   if (lightbox) {
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox) closeLightbox(false);
+    });
+  }
+
+  // Career & Experience Detail Modal + Photo Slider Controller
+  const expModal = document.getElementById("exp-detail-modal");
+  const expDmCounter = document.getElementById("exp-dm-counter");
+  const expDmPrev = document.getElementById("exp-dm-prev");
+  const expDmNext = document.getElementById("exp-dm-next");
+  const expDmClose = document.getElementById("exp-dm-close");
+  const expDmType = document.getElementById("exp-dm-type");
+  const expDmTitle = document.getElementById("exp-dm-title");
+  const expDmOrg = document.getElementById("exp-dm-org");
+  const expDmDesc = document.getElementById("exp-dm-desc");
+  const expDmBullets = document.getElementById("exp-dm-bullets");
+  const expDmSkillsWrap = document.getElementById("exp-dm-skills-wrap");
+  const expDmSkills = document.getElementById("exp-dm-skills");
+  const expDmPeriod = document.getElementById("exp-dm-period");
+  const expDmLocation = document.getElementById("exp-dm-location");
+  const expDmActions = document.getElementById("exp-dm-actions");
+  const expFallbackBadge = document.getElementById("exp-fallback-badge");
+  const expFallbackRole = document.getElementById("exp-fallback-role");
+  const expFallbackOrg = document.getElementById("exp-fallback-org");
+  const expFallbackPeriod = document.getElementById("exp-fallback-period");
+
+  const expSlider = createMediaSlider({
+    stageEl: document.getElementById("exp-slider-stage"),
+    imgEl: document.getElementById("exp-dm-img"),
+    prevBtn: document.getElementById("exp-slide-prev"),
+    nextBtn: document.getElementById("exp-slide-next"),
+    captionEl: document.getElementById("exp-slide-caption"),
+    countEl: document.getElementById("exp-slide-count"),
+    thumbsEl: document.getElementById("exp-slide-thumbs"),
+    barEl: document.getElementById("exp-slider-bar"),
+    fallbackEl: document.getElementById("exp-slide-fallback"),
+  });
+
+  function updateExpModalContent() {
+    const item = filteredExps[activeExpModalIdx];
+    if (!item) return;
+    const lang = getSavedLanguage();
+    const isId = lang === "id";
+    const tExp = (translations[lang] || translations.en).experience_page;
+
+    const period = isId ? item.period_id : item.period;
+    const type = isId ? item.type_id : item.type;
+    const role = isId ? item.role_id : item.role;
+    const org = isId ? item.organization_id : item.organization;
+    const desc = (isId ? item.details_id : item.details) || (isId ? item.summary_id : item.summary);
+    const bullets = isId ? item.highlights_id : item.highlights;
+    const skills = Array.isArray(item.skills) ? item.skills : [];
+
+    const slides = normalizePhotos(item.photos, isId, tExp.activity_photo);
+    expSlider.setSlides(slides, 0);
+
+    if (expFallbackBadge) expFallbackBadge.textContent = type;
+    if (expFallbackRole) expFallbackRole.textContent = role;
+    if (expFallbackOrg) expFallbackOrg.textContent = org;
+    if (expFallbackPeriod) expFallbackPeriod.textContent = `${period} • ${item.location}`;
+
+    if (expDmCounter) expDmCounter.textContent = `${pad2(activeExpModalIdx + 1)} / ${pad2(filteredExps.length)}`;
+    if (expDmType) expDmType.textContent = type;
+    if (expDmTitle) expDmTitle.textContent = role;
+    if (expDmOrg) expDmOrg.textContent = org;
+    if (expDmDesc) expDmDesc.textContent = desc;
+    if (expDmBullets) expDmBullets.innerHTML = bullets.map((b) => `<li>${b}</li>`).join("");
+    if (expDmSkillsWrap) expDmSkillsWrap.style.display = skills.length ? "flex" : "none";
+    if (expDmSkills) expDmSkills.innerHTML = skills.map((s) => `<span class="exp-skill-chip">${s}</span>`).join("");
+    if (expDmPeriod) expDmPeriod.textContent = period;
+    if (expDmLocation) expDmLocation.textContent = item.location;
+
+    if (expDmActions) {
+      const actions = [];
+      if (item.link) {
+        actions.push(`
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="exp-row-link">
+            <span>${isId ? "Kunjungi" : "Visit"} ${item.linkLabel || item.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>
+            <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        `);
+      }
+      if (item.relatedCertId) {
+        actions.push(`
+          <button type="button" class="exp-row-detail-btn" id="exp-open-related-cert" data-cert-id="${item.relatedCertId}">
+            <span>${tExp.view_certificate}</span>
+            <svg class="inline-ext-arrow" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1 13L13 1M13 1H3.5M13 1V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        `);
+      }
+      expDmActions.innerHTML = actions.join("");
+      expDmActions.style.display = actions.length ? "flex" : "none";
+
+      const relCertBtn = document.getElementById("exp-open-related-cert");
+      if (relCertBtn) {
+        relCertBtn.addEventListener("click", () => {
+          const targetId = relCertBtn.getAttribute("data-cert-id");
+          let certIdx = filteredCerts.findIndex((c) => c.id === targetId);
+          if (certIdx === -1) {
+            activeCertFilter = "all";
+            document.querySelectorAll("[data-cert-filter]").forEach((b) => {
+              b.classList.toggle("active", b.getAttribute("data-cert-filter") === "all");
+            });
+            renderCertificates(getSavedLanguage());
+            certIdx = filteredCerts.findIndex((c) => c.id === targetId);
+          }
+          if (certIdx !== -1) openLightbox(certIdx);
+        });
+      }
+    }
+
+    const dmCard = expModal?.querySelector(".cert-lightbox-card");
+    if (dmCard) dmCard.scrollTop = 0;
+  }
+
+  function openExpDetailModal(index) {
+    if (!expModal || !filteredExps.length) return;
+    if (lightbox && lightbox.classList.contains("open")) closeLightbox(true);
+    activeExpModalIdx = (index + filteredExps.length) % filteredExps.length;
+    updateExpModalContent();
+    expModal.classList.add("open");
+    expModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    if (lenis) lenis.stop();
+  }
+
+  function closeExpDetailModal(keepScrollLocked = false) {
+    if (!expModal) return;
+    expModal.classList.remove("open");
+    expModal.setAttribute("aria-hidden", "true");
+    if (!keepScrollLocked) {
+      document.body.classList.remove("modal-open");
+      if (lenis) lenis.start();
+    }
+  }
+
+  function stepExperience(delta) {
+    if (!filteredExps.length) return;
+    activeExpModalIdx = (activeExpModalIdx + delta + filteredExps.length) % filteredExps.length;
+    slideModalTransition(expModal, delta >= 0 ? 1 : -1, updateExpModalContent);
+  }
+
+  if (expDmPrev) expDmPrev.addEventListener("click", () => stepExperience(-1));
+  if (expDmNext) expDmNext.addEventListener("click", () => stepExperience(1));
+  if (expDmClose) expDmClose.addEventListener("click", () => closeExpDetailModal(false));
+  if (expModal) {
+    expModal.addEventListener("click", (e) => {
+      if (e.target === expModal) closeExpDetailModal(false);
     });
   }
 
   document.addEventListener("keydown", (e) => {
-    if (!lightbox || !lightbox.classList.contains("open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") {
-      activeLightboxIdx = (activeLightboxIdx - 1 + filteredCerts.length) % filteredCerts.length;
-      updateLightboxContent();
-    }
-    if (e.key === "ArrowRight") {
-      activeLightboxIdx = (activeLightboxIdx + 1) % filteredCerts.length;
-      updateLightboxContent();
+    const certOpen = lightbox && lightbox.classList.contains("open");
+    const expOpen = expModal && expModal.classList.contains("open");
+    if (!certOpen && !expOpen) return;
+
+    if (e.key === "Escape") {
+      if (certOpen) closeLightbox(false);
+      if (expOpen) closeExpDetailModal(false);
+    } else if (e.key === "ArrowLeft") {
+      if (certOpen) stepCertificate(-1);
+      else if (expOpen) stepExperience(-1);
+    } else if (e.key === "ArrowRight") {
+      if (certOpen) stepCertificate(1);
+      else if (expOpen) stepExperience(1);
     }
   });
 
@@ -367,6 +710,9 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCertificates(lang);
     if (lightbox && lightbox.classList.contains("open")) {
       updateLightboxContent();
+    }
+    if (expModal && expModal.classList.contains("open")) {
+      updateExpModalContent();
     }
   });
 
