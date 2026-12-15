@@ -52,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let slides = [];
     let currentIdx = 0;
     let touchStartX = 0;
+    let loadToken = 0;
 
     const renderSlide = (direction = 0) => {
       const hasSlides = slides.length > 0;
@@ -64,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (nextBtn) nextBtn.style.display = showArrows ? "inline-flex" : "none";
 
       if (!hasSlides) {
+        if (stageEl) stageEl.classList.remove("is-loading");
         if (thumbsEl) {
           thumbsEl.innerHTML = "";
           thumbsEl.style.display = "none";
@@ -73,15 +75,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const slide = slides[currentIdx];
       if (imgEl) {
-        imgEl.src = encodeURI(slide.src);
+        const nextSrc = encodeURI(slide.src);
+        const token = ++loadToken;
         imgEl.alt = slide.caption || "";
-        if (direction !== 0) {
-          gsap.killTweensOf(imgEl);
-          gsap.fromTo(
-            imgEl,
-            { x: direction * 46, opacity: 0.15, scale: 0.985 },
-            { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "power3.out", clearProps: "transform" }
-          );
+
+        const finishReveal = () => {
+          if (token !== loadToken) return;
+          if (stageEl) stageEl.classList.remove("is-loading");
+          if (direction !== 0) {
+            gsap.killTweensOf(imgEl);
+            gsap.fromTo(
+              imgEl,
+              { x: direction * 46, opacity: 0.15, scale: 0.985 },
+              { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "power3.out", clearProps: "transform,opacity" }
+            );
+          } else {
+            gsap.killTweensOf(imgEl);
+            gsap.set(imgEl, { clearProps: "transform,opacity" });
+          }
+        };
+
+        if (imgEl.getAttribute("src") === nextSrc && imgEl.complete && imgEl.naturalWidth > 0) {
+          finishReveal();
+        } else {
+          if (stageEl) stageEl.classList.add("is-loading");
+          imgEl.onload = finishReveal;
+          imgEl.onerror = finishReveal;
+          imgEl.src = nextSrc;
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            finishReveal();
+          }
         }
       }
       if (captionEl) captionEl.textContent = slide.caption || "";
@@ -92,13 +115,22 @@ document.addEventListener("DOMContentLoaded", () => {
         thumbsEl.innerHTML = slides
           .map(
             (s, i) => `
-              <button type="button" class="lb-thumb-btn ${i === currentIdx ? "active" : ""}" data-slide-i="${i}" aria-label="${s.caption || `Slide ${i + 1}`}">
-                <img src="${encodeURI(s.src)}" alt="${s.caption || `Slide ${i + 1}`}" loading="lazy" />
+              <button type="button" class="lb-thumb-btn is-loading ${i === currentIdx ? "active" : ""}" data-slide-i="${i}" aria-label="${s.caption || `Slide ${i + 1}`}">
+                <img src="${encodeURI(s.src)}" alt="${s.caption || `Slide ${i + 1}`}" loading="lazy" decoding="async" />
               </button>
             `
           )
           .join("");
         thumbsEl.querySelectorAll(".lb-thumb-btn").forEach((btn) => {
+          const tImg = btn.querySelector("img");
+          if (tImg) {
+            const done = () => btn.classList.remove("is-loading");
+            if (tImg.complete && tImg.naturalWidth > 0) done();
+            else {
+              tImg.addEventListener("load", done, { once: true });
+              tImg.addEventListener("error", done, { once: true });
+            }
+          }
           btn.addEventListener("click", () => {
             const idx = parseInt(btn.getAttribute("data-slide-i") || "0", 10);
             if (idx !== currentIdx) {
@@ -337,8 +369,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return `
           <article class="cert-card" data-cert-index="${idx}" tabindex="0" role="button" aria-label="${title}">
-            <div class="cert-card-thumb">
-              <img src="${encodedImg}" alt="${title}" loading="lazy" />
+            <div class="cert-card-thumb is-loading">
+              <div class="cert-skeleton" aria-hidden="true">
+                <div class="cert-skeleton-sheet">
+                  <span class="cert-skeleton-seal"></span>
+                  <span class="cert-skeleton-line w-lg"></span>
+                  <span class="cert-skeleton-line w-md"></span>
+                  <span class="cert-skeleton-line w-sm"></span>
+                </div>
+              </div>
+              <img src="${encodedImg}" alt="${title}" loading="lazy" decoding="async" />
               <span class="cert-card-arrow-btn" aria-hidden="true">
                 <span class="cert-arrow-track">
                   <svg class="cert-arrow-svg arrow-main" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -362,6 +402,21 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
       })
       .join("");
+
+    certGridEl.querySelectorAll(".cert-card-thumb").forEach((thumb) => {
+      const img = thumb.querySelector("img");
+      if (!img) return;
+      const markLoaded = () => {
+        thumb.classList.remove("is-loading");
+        thumb.classList.add("is-loaded");
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        img.addEventListener("load", markLoaded, { once: true });
+        img.addEventListener("error", markLoaded, { once: true });
+      }
+    });
 
     certGridEl.querySelectorAll(".cert-card").forEach((card) => {
       const openHandler = () => {
