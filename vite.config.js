@@ -39,7 +39,7 @@ export default defineConfig({
   plugins: [cleanUrlsPlugin()],
   server: {
     watch: {
-      ignored: ['**/.figma-export*', '**/*.tmp', '**/*.crdownload', '**/*.part'],
+      ignored: ['**/.figma-export*', '**/*.tmp', '**/*.crdownload', '**/*.part', '**/public/cv/**'],
       awaitWriteFinish: {
         stabilityThreshold: 300,
         pollInterval: 100,

@@ -301,6 +301,62 @@ export const experienceData = [
     ],
   },
   {
+    id: "taksi-barang-qa",
+    category: "project",
+    period: "Dec 2025 — May 2026",
+    period_id: "Des 2025 — Mei 2026",
+    location: "Purwokerto, ID",
+    type: "Project",
+    type_id: "Proyek Klien",
+    role: "UI/UX Designer & QA",
+    role_id: "UI/UX Designer & QA",
+    organization: "Taksi Barang Indonesia (Freight Logistics App)",
+    organization_id: "Aplikasi Taksi Barang Indonesia (Angkutan Barang)",
+    link: "https://play.google.com/store/apps/details?id=com.taksibarang&pcampaignid=web_share",
+    linkLabel: "Google Play Store",
+    summary:
+      "Designed the mobile user interface and executed quality assurance testing for a live freight & cargo logistics application.",
+    summary_id:
+      "Merancang antarmuka aplikasi mobile dan melakukan pengujian kualitas (Testing & QA) untuk aplikasi logistik angkutan barang.",
+    details:
+      "Contributed as UI/UX Designer and Quality Assurance (QA) specialist for Taksi Barang Indonesia — a live logistics and freight-delivery mobile application published on the Google Play Store. Focused on crafting intuitive booking flows and validating application stability prior to production releases.",
+    details_id:
+      "Berperan sebagai UI/UX Designer dan Quality Assurance (QA) untuk Taksi Barang Indonesia — aplikasi mobile logistik dan angkutan barang yang telah rilis resmi di Google Play Store. Fokus pada perancangan alur pemesanan yang intuitif serta memastikan stabilitas dan kualitas fitur sebelum rilis produksi.",
+    skills: ["UI/UX Design", "Mobile App Design", "Quality Assurance (QA)", "Usability Testing", "Figma"],
+    highlights: [
+      "Designed the end-to-end mobile interface for Taksi Barang Indonesia freight booking flows.",
+      "Conducted functional testing and Quality Assurance (QA) to ensure smooth release stability on Google Play.",
+      "Refined user journey usability for customers booking cargo and freight transportation.",
+    ],
+    highlights_id: [
+      "Merancang tampilan antarmuka aplikasi mobile Taksi Barang Indonesia secara menyeluruh.",
+      "Melakukan pengujian fungsional dan Quality Assurance (QA) untuk menjaga stabilitas aplikasi saat rilis di Google Play.",
+      "Menyempurnakan kemudahan alur pemesanan bagi pengguna layanan angkutan dan pengiriman barang.",
+    ],
+    photos: [
+      {
+        src: "/taksibarang/taksibarang.webp",
+        caption: "Taksi Barang Indonesia — Mobile Application Showcase",
+        caption_id: "Taksi Barang Indonesia — Tampilan Utama Aplikasi Mobile",
+      },
+      {
+        src: "/taksibarang/taksibarang1.webp",
+        caption: "UI/UX Flow — Freight Booking & Order Interface",
+        caption_id: "Alur UI/UX — Antarmuka Pemesanan Angkutan Barang",
+      },
+      {
+        src: "/taksibarang/taksibarang2.webp",
+        caption: "Mobile Interface — Delivery Tracking & Cargo Details",
+        caption_id: "Antarmuka Mobile — Detail Pengiriman & Pelacakan Kargo",
+      },
+      {
+        src: "/taksibarang/taksibarang3.webp",
+        caption: "QA Verification — Production Mobile Screen Layouts",
+        caption_id: "Verifikasi QA — Tampilan Layar Aplikasi Produksi",
+      },
+    ],
+  },
+  {
     id: "humic-intern",
     category: "internship",
     period: "Sep 2024 — Dec 2024",
@@ -357,45 +413,6 @@ export const experienceData = [
         src: "/sertifikat/magang 1.webp",
         caption: "Official Certificate of Appreciation — ICICyTA 2024",
         caption_id: "Sertifikat Apresiasi Resmi — ICICyTA 2024",
-      },
-    ],
-  },
-  {
-    id: "blindpix-backend",
-    category: "project",
-    period: "Jan 2024 — Mar 2024",
-    period_id: "Jan 2024 — Mar 2024",
-    location: "Purwokerto, ID",
-    type: "Project",
-    type_id: "Proyek Tim",
-    role: "Back-End Developer",
-    role_id: "Back-End Developer",
-    organization: "BlindPix — Color Blind Test Application",
-    organization_id: "BlindPix — Aplikasi Uji Buta Warna",
-    summary:
-      "Engineered backend architecture and user testing workflow for an accessible color-vision screening mobile application.",
-    summary_id:
-      "Mengembangkan arsitektur backend, API, dan alur pengujian pengguna untuk aplikasi mobile tes buta warna.",
-    details:
-      "Served as Back-End Developer in a cross-functional engineering team building BlindPix — a mobile application empowering users to perform accessible Ishihara color-vision tests and receive structured diagnostic summaries.",
-    details_id:
-      "Berperan sebagai Back-End Developer dalam tim pengembangan lintas disiplin untuk membangun BlindPix — aplikasi mobile yang memudahkan pengguna melakukan tes persepsi warna berbasis metode Ishihara secara akurat dan mudah dipahami.",
-    skills: ["REST API", "Backend Architecture", "MySQL", "API Integration", "User Testing"],
-    highlights: [
-      "Built REST APIs and data flows powering Ishihara color-vision assessments.",
-      "Collaborated across interface integration and usability testing with real users.",
-      "Ensured reliable scoring persistence and structured test history retrieval.",
-    ],
-    highlights_id: [
-      "Membangun API dan alur data untuk fitur pengujian persepsi warna berbasis Ishihara.",
-      "Berkolaborasi dalam integrasi antarmuka dan pengujian pengguna (user testing).",
-      "Memastikan penyimpanan skor hasil tes dan riwayat pemeriksaan berjalan stabil.",
-    ],
-    photos: [
-      {
-        src: "/blindpix/blindpix.webp",
-        caption: "BlindPix Mobile Application Showcase",
-        caption_id: "Tampilan Aplikasi Mobile BlindPix",
       },
     ],
   },
