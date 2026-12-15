@@ -39,7 +39,7 @@ export default defineConfig({
   plugins: [cleanUrlsPlugin()],
   server: {
     watch: {
-      ignored: ['**/.figma-export*'],
+      ignored: ['**/.figma-export*', '**/public/**'],
     },
   },
   build: {

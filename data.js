@@ -499,7 +499,28 @@ export const certificatesData = [
     description_id:
       'Meraih Certificate of Achievement sebagai Finalis cabang Web In Action (WIA) atas kreativitas, pemecahan masalah, dan keunggulan teknis pada ajang Multimedia In Action (MIA) 2026 oleh KSM Multimedia UPN "Veteran" Jakarta.',
     image: "/sertifikat/sertif9.webp",
-    photos: [],
+    photos: [
+      {
+        src: "/pengalaman/finalist-mia/mia-presentation-closeup.webp",
+        caption: "Live Pitching Presentation — Web In Action Finalist at UPN \"Veteran\" Jakarta",
+        caption_id: "Presentasi Langsung Finalis Web In Action — UPN \"Veteran\" Jakarta",
+      },
+      {
+        src: "/pengalaman/finalist-mia/mia-pitching-stage.webp",
+        caption: "Final Round Judging Session — Multimedia In Action (MIA) 2026",
+        caption_id: "Sesi Penjurian Babak Final — Multimedia In Action (MIA) 2026",
+      },
+      {
+        src: "/pengalaman/finalist-mia/mia-team-upnvj.webp",
+        caption: "Team Documentation at Multimedia In Action 2026 — UPN \"Veteran\" Jakarta",
+        caption_id: "Foto Bersama Tim di Multimedia In Action 2026 — UPN \"Veteran\" Jakarta",
+      },
+      {
+        src: "/pengalaman/finalist-mia/mia-auditorium-upnvj.webp",
+        caption: "Main Auditorium Stage — Multimedia In Action (MIA) 2026, UPNVJ",
+        caption_id: "Auditorium Utama Multimedia In Action (MIA) 2026 — UPN \"Veteran\" Jakarta",
+      },
+    ],
   },
   {
     id: "cert-icicyta",
