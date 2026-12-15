@@ -339,6 +339,21 @@ export const experienceData = [
         caption_id: "Karya Publikasi Visual ICICyTA 2024 & HUMIC Engineering",
       },
       {
+        src: "/pengalaman/humicinternship/humic-figma-workspace.webp",
+        caption: "Live Figma Workspace — ICICyTA 2024 Multimedia Designer Review",
+        caption_id: "Workspace Figma — Review Desain Multimedia ICICyTA 2024",
+      },
+      {
+        src: "/pengalaman/humicinternship/humic-deliverables-briefing.webp",
+        caption: "Remote Task Briefing — Conference Assets & Visual Deliverables",
+        caption_id: "Briefing Tugas Remote — Materi Visual & Aset Konferensi",
+      },
+      {
+        src: "/pengalaman/humicinternship/humic-remote-meeting.webp",
+        caption: "Remote Team Sync — HUMIC Engineering Multimedia Division",
+        caption_id: "Rapat Koordinasi Tim Remote — Divisi Multimedia HUMIC Engineering",
+      },
+      {
         src: "/sertifikat/magang 1.webp",
         caption: "Official Certificate of Appreciation — ICICyTA 2024",
         caption_id: "Sertifikat Apresiasi Resmi — ICICyTA 2024",
@@ -417,6 +432,16 @@ export const experienceData = [
       "Menyelesaikan program magang 6 bulan dengan predikat resmi BAIK.",
     ],
     photos: [
+      {
+        src: "/pengalaman/puskomedia/puskomedia-team-1.webp",
+        caption: "Industrial Internship Team — PT Puskomedia Indonesia Kreatif, Purwokerto",
+        caption_id: "Foto Bersama Tim & Pembimbing PKL — PT Puskomedia Indonesia Kreatif, Purwokerto",
+      },
+      {
+        src: "/pengalaman/puskomedia/puskomedia-team-2.webp",
+        caption: "6-Month Field Practice Documentation — PT Puskomedia Indonesia Kreatif",
+        caption_id: "Dokumentasi Kebersamaan Magang 6 Bulan — PT Puskomedia Indonesia Kreatif",
+      },
       {
         src: "/sertifikat/sertif2.webp",
         caption: "Official 6-Month Internship Certificate — PT Puskomedia Indonesia Kreatif",
@@ -544,6 +569,21 @@ export const certificatesData = [
         caption: "ICICyTA 2024 Conference Visual Collateral & HUMIC Works",
         caption_id: "Dokumentasi Karya Visual Konferensi ICICyTA 2024 & HUMIC",
       },
+      {
+        src: "/pengalaman/humicinternship/humic-figma-workspace.webp",
+        caption: "Live Figma Workspace — ICICyTA 2024 Multimedia Designer Review",
+        caption_id: "Workspace Figma — Review Desain Multimedia ICICyTA 2024",
+      },
+      {
+        src: "/pengalaman/humicinternship/humic-deliverables-briefing.webp",
+        caption: "Remote Task Briefing — Conference Assets & Visual Deliverables",
+        caption_id: "Briefing Tugas Remote — Materi Visual & Aset Konferensi",
+      },
+      {
+        src: "/pengalaman/humicinternship/humic-remote-meeting.webp",
+        caption: "Remote Team Sync — HUMIC Engineering Multimedia Division",
+        caption_id: "Rapat Koordinasi Tim Remote — Divisi Multimedia HUMIC Engineering",
+      },
     ],
   },
   {
@@ -616,7 +656,18 @@ export const certificatesData = [
     description_id:
       "Menyelesaikan Praktik Kerja Lapangan selama 6 bulan (April–September 2023) di PT Puskomedia Indonesia Kreatif dengan hasil BAIK.",
     image: "/sertifikat/sertif2.webp",
-    photos: [],
+    photos: [
+      {
+        src: "/pengalaman/puskomedia/puskomedia-team-1.webp",
+        caption: "Industrial Internship Team — PT Puskomedia Indonesia Kreatif, Purwokerto",
+        caption_id: "Foto Bersama Tim & Pembimbing PKL — PT Puskomedia Indonesia Kreatif, Purwokerto",
+      },
+      {
+        src: "/pengalaman/puskomedia/puskomedia-team-2.webp",
+        caption: "6-Month Field Practice Documentation — PT Puskomedia Indonesia Kreatif",
+        caption_id: "Dokumentasi Kebersamaan Magang 6 Bulan — PT Puskomedia Indonesia Kreatif",
+      },
+    ],
   },
   {
     id: "cert-festida-web",
