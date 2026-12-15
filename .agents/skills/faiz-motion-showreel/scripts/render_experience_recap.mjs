@@ -8,7 +8,7 @@ const WORKSPACE = "d:\\Faiz Az-Zahra Website";
 const PUBLIC_DIR = path.join(WORKSPACE, "public");
 const MOTION_DIR = path.join(WORKSPACE, "motion");
 const SCRATCH_DIR = "C:\\Users\\Faizzz\\.gemini\\antigravity\\brain\\a9f4d486-8ded-4c0a-bca8-28be75d96c4e\\scratch";
-const SCENE_HTML = path.join(SCRATCH_DIR, "experience_recap_scene.html");
+const SCENE_HTML = path.join(WORKSPACE, ".agents", "skills", "faiz-motion-showreel", "scripts", "experience_recap_scene.html");
 const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 
 const FPS = 30;
