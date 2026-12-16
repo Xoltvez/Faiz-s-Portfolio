@@ -32,6 +32,18 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Project 00: SIGAP BUMI (Finalist MIA 2026) -->
+  <url>
+    <loc>https://www.faizportfolio.my.id/portfolio/sigap-bumi</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.faizportfolio.my.id/sigapbumi/sigapbumi.webp</image:loc>
+      <image:title>SigapBumi — Platform Pelaporan Bencana Terpadu (Finalis MIA 2026) oleh Faiz Az-Zahra</image:title>
+    </image:image>
+  </url>
+
   <!-- Project 0: MACABAE -->
   <url>
     <loc>https://www.faizportfolio.my.id/portfolio/macabae</loc>

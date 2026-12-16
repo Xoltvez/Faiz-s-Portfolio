@@ -755,6 +755,7 @@ function initHorizontalShowcase() {
 
   const cardBg = getMatteColor();
   const upperItems = [
+    { src: "/sigapbumi/sigapbumi.webp", type: "image", bg: cardBg, slug: "sigap-bumi", title: "SIGAP BUMI" },
     { src: "/macabae/macabaeplay.mp4", type: "video", bg: cardBg, slug: "macabae", title: "MACABAE" },
     { src: "/hematcuy/hematcuy1.webp", type: "image", bg: cardBg, slug: "hematcuy", title: "HEMATCUY" },
     { src: "/taksibarang/taksibarang.webp", type: "image", bg: cardBg, slug: "taksi-barang", title: "TAKSI BARANG" },

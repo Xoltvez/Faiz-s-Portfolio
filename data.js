@@ -1,5 +1,25 @@
 export const projectsData = [
   {
+    title: "SIGAP BUMI",
+    slug: "sigap-bumi",
+    date: "November 2026",
+    date_id: "November 2026",
+    role: "Web Dev",
+    role_id: "Web Developer",
+    description:
+      'National Finalist entry for Web In Action (WIA) — Multimedia In Action (MIA) 2026 at UPN "Veteran" Jakarta. SigapBumi is an integrated community-driven disaster reporting platform featuring live BMKG early warnings, an interactive nationwide incident map, emergency SOS escalation, transparent status tracking, and a 3D interactive Disaster Preparedness Bag (Tas Siaga Bencana) guide.',
+    description_id:
+      'Karya Finalis Nasional cabang Web In Action (WIA) — Multimedia In Action (MIA) 2026 di UPN "Veteran" Jakarta. SigapBumi adalah platform pelaporan bencana terpadu berbasis masyarakat yang dilengkapi peringatan dini BMKG real-time, peta situasi bencana interaktif, panggilan darurat SOS, pelacakan status penanganan transparan, serta panduan mitigasi interaktif 3D Tas Siaga Bencana.',
+    link: "https://sigapbumi.my.id/",
+    image: "/sigapbumi/sigapbumi.webp",
+    mockupType: "laptop",
+    detailImages: [
+      "/sigapbumi/sigapbumi.webp",
+      "/sigapbumi/sigapbumi-peta.webp",
+      "/sigapbumi/sigapbumi-mitigasi.webp",
+    ],
+  },
+  {
     title: "MAKARONI KEJU LESTARI",
     slug: "makaroni-lestari",
     date: "October 2026",
@@ -537,9 +557,9 @@ export const certificatesData = [
     badge_id: "Finalis • Web In Action",
     credentialNo: "4458.760/UN61/STF/FIK/2026",
     description:
-      'Awarded Certificate of Achievement as Finalist in Web In Action (WIA) for demonstrating creativity, problem-solving, and technical excellence at Multimedia In Action (MIA) 2026: "From Visionaries to Architects of Change".',
+      'Awarded Certificate of Achievement as Finalist in Web In Action (WIA) for building SigapBumi (sigapbumi.my.id) — an integrated disaster reporting platform — demonstrating creativity, problem-solving, and technical excellence at Multimedia In Action (MIA) 2026: "From Visionaries to Architects of Change".',
     description_id:
-      'Meraih Certificate of Achievement sebagai Finalis cabang Web In Action (WIA) atas kreativitas, pemecahan masalah, dan keunggulan teknis pada ajang Multimedia In Action (MIA) 2026 oleh KSM Multimedia UPN "Veteran" Jakarta.',
+      'Meraih Certificate of Achievement sebagai Finalis cabang Web In Action (WIA) lewat karya SigapBumi (sigapbumi.my.id) — platform pelaporan bencana terpadu — pada ajang Multimedia In Action (MIA) 2026 oleh KSM Multimedia UPN "Veteran" Jakarta.',
     image: "/sertifikat/sertif9.webp",
     photos: [
       {
