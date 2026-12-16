@@ -1,11 +1,30 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "faiz-azzahra-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://www.faizportfolio.my.id/:path*",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     { "source": "/portfolio/:slug", "destination": "/project" }
   ],
   "headers": [
     {
       "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.faizportfolio.my.id"
+        }
+      ],
       "headers": [
         {
           "key": "X-Robots-Tag",
