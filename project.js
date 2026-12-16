@@ -182,10 +182,10 @@ document.addEventListener("DOMContentLoaded", () => {
     ).filter(Boolean);
 
     const isVideoFile = (src) => /\.(mp4|webm|ogg)$/i.test(src);
-    const makeMediaTag = (src, alt) =>
+    const makeMediaTag = (src, alt, eager = false) =>
       isVideoFile(src)
         ? `<video src="${src}" autoplay loop muted playsinline></video>`
-        : `<img src="${src}" alt="${alt}" loading="lazy" />`;
+        : `<img src="${src}" alt="${alt}"${eager ? "" : ' loading="lazy"'} decoding="async" />`;
 
     const mockupType = project.mockupType || "laptop";
 
@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="laptop-screen">
                 <div class="laptop-camera"></div>
                 <div class="laptop-content">
-                  ${makeMediaTag(src, `${project.title} Preview`)}
+                  ${makeMediaTag(src, `${project.title} Preview`, true)}
                 </div>
               </div>
               <div class="laptop-base">

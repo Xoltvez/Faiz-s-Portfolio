@@ -725,13 +725,45 @@ export function createProjectHoverPreview() {
 }
 
 /**
- * Bidirectional Scroll Fade-In Animations (Animates on BOTH scroll down & scroll up)
+ * Reliable Scroll Reveal Animations (Reveals smoothly without ever hiding visible sections)
  */
 const activeRevealTriggers = new WeakMap();
+let scrollRefreshBound = false;
+let scrollRefreshTimer = null;
 
-export function bindBidirectionalReveals(elements, { yDown = 44, yUp = -34, duration = 0.85, staggerStep = 0.05 } = {}) {
+function scheduleScrollTriggerRefresh() {
+  if (scrollRefreshTimer) clearTimeout(scrollRefreshTimer);
+  scrollRefreshTimer = setTimeout(() => {
+    ScrollTrigger.refresh();
+  }, 120);
+}
+
+function ensureDynamicScrollRefresh() {
+  if (scrollRefreshBound) return;
+  scrollRefreshBound = true;
+
+  window.addEventListener("load", scheduleScrollTriggerRefresh, { once: true });
+  document.addEventListener(
+    "load",
+    (e) => {
+      if (e.target && e.target.tagName === "IMG") {
+        scheduleScrollTriggerRefresh();
+      }
+    },
+    true
+  );
+
+  if (typeof ResizeObserver !== "undefined" && document.body) {
+    const ro = new ResizeObserver(() => scheduleScrollTriggerRefresh());
+    ro.observe(document.body);
+  }
+}
+
+export function bindBidirectionalReveals(elements, { yDown = 44, duration = 0.85, staggerStep = 0.05 } = {}) {
   const els = Array.from(elements || []).filter(Boolean);
   if (!els.length) return;
+
+  ensureDynamicScrollRefresh();
 
   els.forEach((el, idx) => {
     // Clean up any prior trigger attached to this element
@@ -742,12 +774,15 @@ export function bindBidirectionalReveals(elements, { yDown = 44, yUp = -34, dura
     }
 
     const delay = Math.min(idx * staggerStep, 0.22);
+    let revealed = false;
 
-    const animateIn = (fromY) => {
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
       gsap.killTweensOf(el);
       gsap.fromTo(
         el,
-        { y: fromY, opacity: 0 },
+        { y: yDown, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -755,36 +790,28 @@ export function bindBidirectionalReveals(elements, { yDown = 44, yUp = -34, dura
           delay,
           ease: "power3.out",
           overwrite: "auto",
-          clearProps: "transform",
+          clearProps: "transform,opacity",
         }
       );
     };
 
-    const animateOut = (toY) => {
-      gsap.killTweensOf(el);
-      gsap.to(el, {
-        y: toY,
-        opacity: 0,
-        duration: 0.35,
-        ease: "power2.in",
-        overwrite: "auto",
-      });
-    };
-
-    // Hide initially only if element starts below the viewport
+    // If element is already inside or above the viewport, keep it visible immediately
     const rect = el.getBoundingClientRect();
-    if (rect.top > window.innerHeight * 0.95) {
-      gsap.set(el, { y: yDown, opacity: 0 });
+    if (rect.top <= window.innerHeight * 0.96) {
+      revealed = true;
+      gsap.killTweensOf(el);
+      gsap.set(el, { y: 0, opacity: 1, clearProps: "transform,opacity" });
+      return;
     }
+
+    gsap.set(el, { y: yDown, opacity: 0 });
 
     const trigger = ScrollTrigger.create({
       trigger: el,
-      start: "top 92%",
-      end: "bottom 8%",
-      onEnter: () => animateIn(yDown),
-      onEnterBack: () => animateIn(yUp),
-      onLeave: () => animateOut(-20),
-      onLeaveBack: () => animateOut(24),
+      start: "top 95%",
+      once: true,
+      onEnter: reveal,
+      onEnterBack: reveal,
     });
 
     activeRevealTriggers.set(el, trigger);
@@ -792,47 +819,12 @@ export function bindBidirectionalReveals(elements, { yDown = 44, yUp = -34, dura
 }
 
 /**
- * Bind standard page sections + subtle hero re-entrance when scrolling back up to top
+ * Bind standard below-the-fold page sections to smooth one-way scroll reveals
  */
 export function initPageScrollReveals() {
-  // Subtle fade-in when scrolling back up into the top hero/header section
-  const topHeroEls = document.querySelectorAll(
-    ".home-header .hanger, .home-header .hero-role-block, .work-page-hero .work-hero-title, .work-page-hero .portfolio-controls, .case-hero .case-title, .case-hero .case-meta-col"
-  );
+  ensureDynamicScrollRefresh();
 
-  topHeroEls.forEach((el) => {
-    const prev = activeRevealTriggers.get(el);
-    if (prev) prev.kill();
-
-    const isHanger = el.classList.contains("hanger");
-
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: "top 95%",
-      end: "bottom 5%",
-      onEnterBack: () => {
-        gsap.fromTo(
-          el,
-          isHanger ? { x: -32, yPercent: -50, opacity: 0 } : { y: -28, opacity: 0 },
-          isHanger
-            ? { x: 0, yPercent: -50, opacity: 1, duration: 0.85, ease: "power3.out", overwrite: "auto" }
-            : { y: 0, opacity: 1, duration: 0.85, ease: "power3.out", overwrite: "auto", clearProps: "transform" }
-        );
-      },
-      onLeave: () => {
-        gsap.to(
-          el,
-          isHanger
-            ? { opacity: 0, x: -20, yPercent: -50, duration: 0.3, ease: "power2.in", overwrite: "auto" }
-            : { opacity: 0, y: -16, duration: 0.3, ease: "power2.in", overwrite: "auto" }
-        );
-      },
-    });
-
-    activeRevealTriggers.set(el, trigger);
-  });
-
-  // Main below-the-fold sections across all pages
+  // Main below-the-fold sections across all pages (avoid nested duplicate triggers)
   const sectionTargets = document.querySelectorAll(
     [
       ".work-section-header",
@@ -843,7 +835,7 @@ export function initPageScrollReveals() {
       ".work-list-columns-head",
       ".case-banner-frame",
       ".case-matte-stage",
-      ".case-flat-media",
+      ":not(.case-matte-stage) > .case-flat-media",
       ".footer-headline-row",
       ".footer-pills-row",
       ".next-case-trigger",
@@ -853,9 +845,8 @@ export function initPageScrollReveals() {
   );
 
   bindBidirectionalReveals(sectionTargets, {
-    yDown: 42,
-    yUp: -32,
-    duration: 0.85,
+    yDown: 38,
+    duration: 0.8,
     staggerStep: 0,
   });
 }
