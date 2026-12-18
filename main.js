@@ -222,9 +222,60 @@ function runHomePreloader(lenis) {
 function initHeroMotion() {
   const hero = document.getElementById("home");
   const track = document.getElementById("hero-marquee-track");
+  const trackInvert = document.getElementById("hero-marquee-track-invert");
+  const invertClip = document.getElementById("big-name-invert-clip");
   const portrait = document.getElementById("hero-portrait");
   const spotlight = document.getElementById("hero-spotlight");
   const archRings = document.getElementById("hero-arch-rings");
+
+  let lastMaskKey = "";
+  const syncPortraitMask = () => {
+    if (!invertClip || !portrait) return;
+    const natW = portrait.naturalWidth;
+    const natH = portrait.naturalHeight;
+    if (!natW || !natH) return;
+
+    const clipRect = invertClip.getBoundingClientRect();
+    const imgRect = portrait.getBoundingClientRect();
+    if (imgRect.width <= 0 || imgRect.height <= 0) return;
+
+    // Exact rendered rectangle for object-fit: contain + object-position: bottom center
+    const natRatio = natW / natH;
+    const boxRatio = imgRect.width / imgRect.height;
+    let drawW, drawH;
+    if (boxRatio > natRatio) {
+      drawH = imgRect.height;
+      drawW = drawH * natRatio;
+    } else {
+      drawW = imgRect.width;
+      drawH = drawW / natRatio;
+    }
+
+    const drawLeft = imgRect.left + (imgRect.width - drawW) / 2;
+    const drawTop = imgRect.bottom - drawH;
+    const maskX = drawLeft - clipRect.left;
+    const maskY = drawTop - clipRect.top;
+
+    const key = `${drawW.toFixed(1)},${drawH.toFixed(1)},${maskX.toFixed(1)},${maskY.toFixed(1)}`;
+    if (key === lastMaskKey) return;
+    lastMaskKey = key;
+
+    const sizeStr = `${drawW.toFixed(2)}px ${drawH.toFixed(2)}px`;
+    const posStr = `${maskX.toFixed(2)}px ${maskY.toFixed(2)}px`;
+    invertClip.style.webkitMaskSize = sizeStr;
+    invertClip.style.maskSize = sizeStr;
+    invertClip.style.webkitMaskPosition = posStr;
+    invertClip.style.maskPosition = posStr;
+  };
+
+  if (portrait) {
+    if (portrait.complete) syncPortraitMask();
+    else portrait.addEventListener("load", syncPortraitMask, { once: true });
+    window.addEventListener("resize", () => {
+      lastMaskKey = "";
+      syncPortraitMask();
+    });
+  }
 
   if (portrait) {
     gsap.to(portrait, {
@@ -316,6 +367,8 @@ function initHeroMotion() {
     }
 
     gsap.set(track, { xPercent });
+    if (trackInvert) gsap.set(trackInvert, { xPercent });
+    syncPortraitMask();
   });
 }
 

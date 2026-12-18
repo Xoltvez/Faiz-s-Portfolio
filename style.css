@@ -1495,7 +1495,7 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
   white-space: nowrap;
   letter-spacing: -0.025em;
   padding-right: 0;
-  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.28);
+  text-shadow: none;
 }
 
 .big-name .spacer {
@@ -1507,6 +1507,37 @@ body.nav-active .fixed-nav-links li:nth-child(5) {
   margin: 0 0.28em;
   transform: translateY(0.04em);
   flex-shrink: 0;
+}
+
+/* Adaptive Contrast Overlay: Turns Marquee Text Crisp White Precisely Over Portrait Silhouette */
+.big-name-invert-clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+  -webkit-mask-image: url("/profile2.webp?v=1");
+  mask-image: url("/profile2.webp?v=1");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 0px 0px;
+  mask-size: 0px 0px;
+  mask-mode: alpha;
+}
+
+.name-h1-invert {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.name-h1-invert .h1-clone {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
+}
+
+.name-h1-invert .spacer {
+  background-color: #ffffff;
 }
 
 /* ==========================================================================
@@ -4042,6 +4073,10 @@ html[data-theme="dark"] .big-name .h1-clone {
 
 html[data-theme="dark"] .big-name .spacer {
   background-color: #ffffff;
+}
+
+html[data-theme="dark"] .big-name-invert-clip {
+  display: none;
 }
 
 /* Home Intro, Recent Work, Showcase & GitHub Sections in Dark Mode */
